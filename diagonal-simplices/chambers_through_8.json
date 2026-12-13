@@ -1,0 +1,62 @@
+{
+  "5": {
+    "closed_minimum": 176,
+    "dimension": 5,
+    "forms": 75,
+    "groups": 17,
+    "largest_mass": 19,
+    "leaves": 36,
+    "max_depth": 8,
+    "max_vertices": 19,
+    "minimum": 50,
+    "nodes": 71,
+    "preorder_sha256": "0e4dd7e607d56de02ae1055557f1c909c7d881b6da7cae05ab295510a07a8930",
+    "target": 50,
+    "tau": 51
+  },
+  "6": {
+    "closed_minimum": 638,
+    "dimension": 6,
+    "forms": 321,
+    "groups": 50,
+    "largest_mass": 184,
+    "leaves": 1039,
+    "max_depth": 23,
+    "max_vertices": 50,
+    "minimum": 176,
+    "nodes": 2077,
+    "preorder_sha256": "179fbed4b432cbea003d1bc7c4f1d3577e1af34a71d3dbd370e1b1a7959c3b40",
+    "target": 176,
+    "tau": 141
+  },
+  "7": {
+    "closed_minimum": 2354,
+    "dimension": 7,
+    "forms": 1323,
+    "groups": 137,
+    "largest_mass": 896,
+    "leaves": 27325,
+    "max_depth": 45,
+    "max_vertices": 124,
+    "minimum": 638,
+    "nodes": 54649,
+    "preorder_sha256": "f843556d1366ab996b8ebdb6942f7383fef72b74984d492237f973976141450a",
+    "target": 638,
+    "tau": 393
+  },
+  "8": {
+    "closed_minimum": 8789,
+    "dimension": 8,
+    "forms": 5328,
+    "groups": 360,
+    "largest_mass": 5488,
+    "leaves": 919126,
+    "max_depth": 87,
+    "max_vertices": 307,
+    "minimum": 2354,
+    "nodes": 1838251,
+    "preorder_sha256": "41c56b3246e8d820aa2af38412e3c9e0a854b6cf266a1c40892bbf8679d97537",
+    "target": 2354,
+    "tau": 1107
+  }
+}

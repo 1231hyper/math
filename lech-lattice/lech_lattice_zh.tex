@@ -1,0 +1,710 @@
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=26mm,bottom=26mm,left=26mm,right=26mm]{geometry}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{unicode-math}\setmathfont{TeX Gyre Pagella Math}
+\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}
+\usepackage{xcolor,titlesec,enumitem}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{sea}{HTML}{076864}
+\definecolor{ink}{HTML}{1E2933}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={理想乘积的余长度与 Lech 不等式}]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .3ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .8ex minus .3ex}{.7ex}
+\newtheoremstyle{numbered}{8pt plus 2pt}{6pt plus 1pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}[section]
+\newtheorem{prop}[lemma]{命题}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\mm}{{\mathfrak m}}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\OO}{\mathbb R_{\ge0}}
+\newcommand{\la}{\lambda}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\e}{\mathrm e}
+\newtheorem{cor}[theorem]{推论}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\eld}[1]{\label{eq:#1}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\jot}{4pt}
+\ifdefined\VectorHeaders\pagestyle{empty}\else\pagestyle{plain}\fi
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\color{ink}
+\noindent{\small\bfseries\color{sea} 研究稿 \quad / \quad 2026 年 12 月 13 日}
+\par\vspace{.7em}
+\noindent{\fontsize{25}{28}\selectfont\bfseries\color{navy}
+理想乘积的余长度与 Lech 不等式\par}
+\vspace{.6em}
+\noindent{\small 本文使用人工智能辅助研究和写作，论证尚待独立审阅。}
+\par\vspace{.65em}
+\noindent{\color{sea}\rule{\textwidth}{.7pt}}
+\begingroup\small
+\noindent\textbf{摘要}\quad
+设 \(R\) 为 \(d\ge1\) 维 Noether 局部环，\(I\) 为余长度有限的准素理想，记 \(B_d(t)=\binom{t+d-1}{d}\)。我们证明余长度至少为 \(B_d((\e(I)/\e(R))^{1/d})\)，并用伴随分次环加强此界。这回答了 Huneke、Smirnov 和 Validashti 的问题 1.1，并推出他们关于混合重数和生成元个数的猜想。对部分和取整给出格点计数及稳定性估计。第二个证明利用压缩和影子定理，得到正则局部环中余长度经 \(B_d^{-1}\) 变换后对理想乘积满足次可加性，取等恰好对应于极大理想的幂。最后，当 \(d\ge2\) 且 \(I\) 可由 \(N\) 个元素生成时，将 Lech 不等式中的 \(d!\) 改进为 \(d!(1-N^{-1/(d-1)})^{d-1}\)，从而回答 Ma 和 Smirnov 的猜想 24。混合特征的证明用到有限扩张及归一化长度。
+\par\endgroup
+
+\section{重数上界}\label{sec:intro}
+设 \((R,\mm)\) 为 Noether 局部环，剩余域为 \(k\)，维数为 \(d\ge1\)。对 \(\mm\)-准素理想 \(I\)，记 \(R/I\) 的长度为 \(\la(R/I)\)，所用重数为 Hilbert--Samuel 重数
+\[
+   \e(I)=\lim_{q\to\infty}\frac{d!}{q^d}\la(R/I^q),
+              \qquad \e(R)=\e(\mm).
+\]
+Lech 不等式~\cite{Lech} 断言 \(\e(I)\le d!\,\e(R)\la(R/I)\)。定义
+\[
+   P_d(t)=t(t+1)\cdots(t+d-1)=\sum_{j=1}^d c(d,j)t^j,\qquad
+   B_d(t)=P_d(t)/d!=\binom{t+d-1}{d}.
+\]
+这里 \(c(d,j)\) 为无符号第一类 Stirling 数。Huneke、Smirnov 和 Validashti 在引用 H. Ananthnarayan 和 J. Validashti 的工作时提出问题~\cite[问题 1.1]{HSV}，是否总有 \(P_d(\e(I)^{1/d})\le d!\,\e(R)\la(R/I)\)。我们在任意维证明其归一化形式。
+
+对于 \(d\) 维线性子空间 \(W\subseteq\mm/\mm^2\)，记 \(A_W(I)\) 为 \(W\) 的像在 \(\gr_{\mm}(R/I)\) 中生成的含常数的分次 \(k\)-子代数。定义
+\[
+       C_d(I)=\max_{\dim W=d}\dim_k A_W(I).
+\]
+候选值均为不超过余长度的整数，故对任意剩余域最大值都存在。若环正则，则 \(C_d(I)=\la(R/I)\)。
+
+\begin{theorem}\label{thm:lech}
+令 \(r=(\e(I)/\e(R))^{1/d}\)，记 \(h_q=\dim_k((\mm^q+I)/(\mm^{q+1}+I))\)。则
+\begin{equation}\eld{lech}
+  B_d(r)\le C_d(I)\le
+   \sum_{q\ge0}\min\left\{h_q,\binom{q+d-1}{d-1}\right\}
+              \le \la(R/I).
+\end{equation}
+若 \(R\) 正则，则两端相等当且仅当 \(I=\mm^a\)，其中 \(a\) 是正整数。
+\end{theorem}
+
+由于 \(\e(R)\ge1\)，逐项比较有 \(P_d(\e(I)^{1/d})\le\e(R)P_d(r)\)，从而得到~\cite{HSV} 中所问的不等式。对特征及剩余域大小均不需要额外假设。即便在奇异环中，归一化的界也可取到。例如在 \(R=k[[x_1,\ldots,x_d,y]]/(y^b)\)，\(b\ge2\) 中，取 \(I=(y)+(x_1,\ldots,x_d)^a\)。其余长度为 \(B_d(a)\)。当 \(q\ge b\) 时按 \(y\) 的次数分层，得 \(\la(R/I^q)=\sum_{i=0}^{b-1}B_d(a(q-i))\)。故 \(\e(I)=b a^d\)，\(\e(R)=b\)。
+
+固定生成元个数会引出另一个问题。Ma 和 Smirnov 的猜想~\cite[猜想 24]{MS} 问，能否在 Lech 不等式右边乘上一个严格小于一的因子，使之只依赖于 \(d\) 和 \(\mu(I)=\dim_k I/\mm I\) 的上界。第二个结果在任意特征下给出相同的显式因子。
+
+\begin{theorem}\label{thm:uniform}
+若 \(d\ge2\) 且 \(\mu(I)\le N\)，则
+\begin{equation}\eld{uniform}
+ \e(I)\le d!\left(1-N^{-1/(d-1)}\right)^{d-1}\e(R)\la(R/I).
+\end{equation}
+\end{theorem}
+
+等特征情形是 Huneke、Ma、Quy 和 Smirnov~\cite[命题 5.7]{HMQS} 从 Hanes 的结果得到的界。Ma 和 Smirnov~\cite[定理 17、22]{MS} 在任意特征下给出了 \(\mm\)-满理想的一致界。本文处理混合特征时，先作有限扩张，添入一组参数的根，再利用 Rodríguez-Villalobos 和 Schwede~\cite{RVS} 的 Briançon--Skoda 定理，在另一个有限扩张中控制其余生成元关于这些根的次数。随后借助 Cai、Lee、Ma、Schwede 和 Tucker~\cite{CLMST} 的归一化长度公式对根的单项式计数。
+
+式~\eqn{lech} 中的低阶项可精确取到，式~\eqn{uniform} 中改进量的阶也无法提高。在正则局部环中取 \(I=\mm^a\)，此时 \(N=\binom{a+d-1}{d-1}\)，并且
+\[
+  \frac{\e(I)}{d!\,\e(R)\la(R/I)}
+   =\prod_{j=0}^{d-1}(1+j/a)^{-1}
+   =1-\frac{d(d-1)}{2a}+O_d(a^{-2}).
+\]
+因此固定 \(d\ge2\) 时，差距的阶为 \(N^{-1/(d-1)}\)。在二维中对每个 \(N\ge2\)，这个例子都使式~\eqn{uniform} 取等。两个界各有用处。第一个界在所有维数的正则局部环上对 \(\mm\) 的幂取等。第二个界在 \(N\) 有界而余长度趋于无穷时仍保留固定幅度的改进。
+
+同一个多项式也控制有限次乘积。记 \(B_d:[0,\infty)\to[0,\infty)\) 的反函数为 \(\sigma_d\)。例如 \(\sigma_2(z)=(\sqrt{8z+1}-1)/2\)。
+
+\begin{theorem}\label{thm:product}
+在维数 \(d\ge1\) 的正则局部环中，对任意两个 \(\mm\)-准素理想 \(I,J\) 都有
+\begin{equation}\eld{product}
+ \sigma_d(\la(R/IJ))\le \sigma_d(\la(R/I))+\sigma_d(\la(R/J)).
+\end{equation}
+等号成立当且仅当 \(I=\mm^a,\ J=\mm^b\)，其中 \(a,b\) 为正整数。
+\end{theorem}
+特别地，
+\begin{equation}\eld{finitepowers}
+       \la(R/I^q)\le B_d\big(q\,\sigma_d(\la(R/I))\big)\qquad(q\ge1).
+\end{equation}
+令 \(q\to\infty\)，取首项就得到~\eqn{lech} 的正则情形。取 \(I=\mm\) 时，右边为 \(\binom{q+d-1}{d}\)，每个有限次幂都取等。第~\ref{sec:product} 节通过压缩和影子定理证明定理~\ref{thm:product}，并给出奇异环的版本。
+
+下文的几何结论可独立于局部代数阅读。第~\ref{sec:round} 节用部分和取整证明求和公式，第~\ref{sec:faces} 节用正交象限内的平移控制各坐标面上的项。第~\ref{sec:ring} 节通过单项式计数将结论推广到任意局部环，第~\ref{sec:consequences} 节给出关于混合重数、生成元和稳定性的推论。本文引用~\cite{HSV} 的问题和定理编号均按 arXiv 第二版。第~\ref{sec:cube} 节独立证明定理~\ref{thm:uniform}。
+
+\section{部分和取整给出的求和公式}\label{sec:round}
+记 \(\OO=[0,\infty)\)，\(\N=\{0,1,2,\ldots\}\)，\([m]=\{1,\ldots,m\}\)。对于 \(J\subseteq[m]\)，将 \(\OO^J\) 视为 \(\OO^m\) 的坐标面，即令 \(J\) 以外的坐标为零。空指标集对应的积分表示在原点取值。
+
+\begin{lemma}\label{lem:round}
+设 \(f:\OO^m\to\OO\) 为有限值凸函数，在某个有界集外恒为零。则
+\begin{equation}\eld{round}
+ \sum_{a\in\N^m}f(a)\ \ge\
+ \frac1{(m+1)!}\sum_{j=0}^m
+  \frac{c(m+1,j+1)(j+1)!}{\binom{m}{j}}
+             \sum_{|J|=j}\int_{\OO^J} f(x)\,dx .
+\end{equation}
+若 \(t\) 为非负整数，则 \(f_t(x)=(t-\sum_i x_i)_+\) 取等。
+\end{lemma}
+\begin{proof}
+在一个维数为 \(j\) 的面上均匀随机排列坐标。按此顺序记 \(s_i=x_1+\cdots+x_i\)，\(s_0=0\)，只取一个在 \([0,1)\) 上均匀的随机数 \(U\)，令
+\[
+            Y_i(x)=\lfloor U+s_i\rfloor-\lfloor U+s_{i-1}\rfloor .
+\]
+再将坐标还原到原顺序。这类取整控制部分和，与 Knuth~\cite{Knuth} 所研究的取整问题相关。每个 \(Y_i\) 等于 \(x_i\) 的向上或向下取整，并且 \(\E Y_i=x_i\)。其总和也等于 \(\sum_i x_i\) 的向上或向下取整。记
+\[
+       T_J(f)=\int_{\OO^J}\E f(Y(x))\,dx,\qquad
+       T_j(f)=\binom mj^{-1}\sum_{|J|=j} T_J(f),
+\]
+其中 \(T_0(f)=f(0)\)。由 Jensen 不等式，\(T_J(f)\ge\int_{\OO^J}f\)。对于 \(f_t\) 取等，因为 \(s\mapsto(t-s)_+\) 在任意两个相邻整数之间都是仿射函数。
+
+为确定系数，对 \(0\le i\le m\)，令 \(S_i(f)\) 为 \(f(a)\) 在恰有 \(i\) 个正坐标的格点上的和。我们断言，\(T_j\) 是 \(S_0,\ldots,S_j\) 的固定线性组合，其中 \(S_j\) 的系数为 \(1/\binom mj\)。事实上，在面 \(J\) 上写 \(x=n+v\)，其中 \(n\in\N^J\)，\(v\in[0,1)^J\)。对每个 \(v,U\) 和次序有
+\[
+                 Y(n+v)=n+Y(v),\qquad Y(v)\in\{0,1\}^J.
+\]
+固定面上格点 \(a\)。若在 \(a\) 取零的坐标上 \(Y_i(v)\) 均为零，则恰有一个 \(n\) 产生输出 \(a\)，否则没有。因此，积分并平均后 \(f(a)\) 的系数只与零坐标个数有关，当 \(J\) 内坐标全正时系数为一。再对 \(J\) 平均即得断言。
+
+所得三角形线性方程组可逆。因此存在与 \(f\) 无关的常数 \(b_j\)，使
+\[
+                   \sum_{a\in\N^m} f(a)=\sum_{j=0}^m b_j T_j(f).
+\]
+这个恒等式对所有有限支撑的格点函数均成立，不需要凸性。将正整数 \(t\) 所对应的 \(f_t\) 代入，有
+\[
+      \binom{t+m}{m+1}=\sum_{j=0}^m b_j\,\frac{t^{j+1}}{(j+1)!}.
+\]
+左边计数总和小于 \(t\) 的非负整数 \((m+1)\) 元组，右边使用 \(j+1\) 维单纯形的体积。比较多项式系数，得到 \(b_j=c(m+1,j+1)(j+1)!/(m+1)!\)，全部为正。于是可对每个面使用 Jensen 不等式。
+\end{proof}
+
+例如 \(m=2\) 时，式~\eqn{round} 的右端是象限上的积分，加上两条坐标轴上积分各自的一半，再加 \(f(0)/3\)。若逐个变量分别套用一维梯形不等式，末项只能得到 \(f(0)/4\)。共用随机平移 \(U\) 使所有测试函数都能取等。
+
+\section{各坐标面上的体积}\label{sec:faces}
+设 \(P\subset\OO^d\) 是闭凸上集，即 \(P+\OO^d\subseteq P\)，且 \(C=\OO^d\setminus P\) 有界并包含原点。记
+\[
+  W_J=|J|!\vol_{|J|}(C\cap\OO^J),\quad
+  \overline W_j=\binom dj^{-1}\sum_{|J|=j}W_J,\quad
+  W=W_{[d]},\qquad \rho=W^{1/d}.
+\]
+各非空指标集对应的面在自身维数下体积均为正。简记 \(W_{-i}=W_{[d]\setminus\{i\}}\)。
+
+\begin{lemma}\label{lem:vol}
+当 \(d\ge2\) 时，每个 \(u\in P\) 满足
+\begin{equation}\eld{supporting}
+            \sum_{i=1}^d u_i W_{-i}\ge W,\qquad
+            \prod_{i=1}^d W_{-i}\ge W^{d-1}.
+\end{equation}
+任意维数下，对 \(1\le j\le d\) 均有 \(\overline W_j\ge\rho^j\)。
+\end{lemma}
+\begin{proof}
+固定 \(0<t<1\)。若 \(x\in C\)，且对每个 \(i\) 有 \(x_i\ge tu_i\)，则由 \(P\) 的凸性，\((x-tu)/(1-t)\in C\)。其余点被条带 \(x_i<tu_i\) 的并覆盖。由于 \(C\) 向下封闭，条带在 \(C\) 内的各截面投影后都包含在对应的坐标面截集中。故
+\[
+    \vol_d(C)\le (1-t)^d\vol_d(C)+
+        t\sum_i u_i\vol_{d-1}(C\cap\OO^{[d]\setminus\{i\}}).
+\]
+移项后除以 \(t\)，令 \(t\downarrow0\)，得到第一个不等式。于是 \(C\) 包含象限内的单纯形 \(\sum_i x_i W_{-i}<W\)。它的归一化体积 \(W^d/\prod_i W_{-i}\) 至多为 \(W\)，即得第二个不等式。
+
+在每个维数为 \(j+1\) 的面上使用乘积不等式。每个维数为 \(j\) 的面被计算 \(d-j\) 次，故
+\[
+   \frac1{j\binom dj}\sum_{|J|=j}\log W_J\ge
+   \frac1{(j+1)\binom d{j+1}}\sum_{|J|=j+1}\log W_J .
+\]
+从 \(d\) 递推到 \(j\)，再用算术平均不小于几何平均即可。
+\end{proof}
+
+\begin{theorem}[上集外的格点]\label{thm:lattice}
+在上述条件下，
+\begin{equation}\eld{lattice}
+     d!\,\#(C\cap\N^d)\ \ge\
+       \sum_{j=1}^d c(d,j)\overline W_j\ \ge\ P_d(\rho).
+\end{equation}
+两端相等当且仅当 \(P=\{x\in\OO^d:\sum_i x_i\ge a\}\)，其中 \(a\) 为正整数。
+\end{theorem}
+\begin{proof}
+对每个 \(i\)，在 \(x_i=0\) 的面上令 \(f_i(x)\) 为使 \(x+s e_i\in P\) 的最小 \(s\ge0\)，其中 \(e_i\) 是第 \(i\) 个坐标向量。由于上图集恰为 \(P\)，这是有限值凸函数。对整数点 \(x\)，相应直线上属于 \(C\) 的格点个数为 \(f_i(x)\) 的向上取整。故由引理~\ref{lem:round}，
+\[
+ d!\,\#(C\cap\N^d)\ge
+       d!\sum_{x\in\N^{[d]\setminus\{i\}}}f_i(x)
+       \ge \sum_{j=1}^d\frac{c(d,j)}{\binom{d-1}{j-1}}
+                 \sum_{\substack{|J|=j\\i\in J}}W_J.
+\]
+这里在 \(J\setminus\{i\}\) 对应的面上积分得到 \(W_J/j!\)。对 \(i\) 平均，再应用引理~\ref{lem:vol}。
+
+若取等，轴截距 \(a_i=W_{\{i\}}\) 的算术平均为 \(\rho\)，几何平均至少为 \(\rho\)，所以全部等于 \(\rho\)。由凸性与向上封闭性，\(P\) 包含区域 \(\sum x_i\ge\rho\)。若 \(P\) 中有点严格低于此超平面，向上封闭性会在下方给出正体积的盒子，违反体积相等。最后 \(f_i(0)=\rho\) 必须等于自身的向上取整。反过来，整数截距 \(a\) 对应的格点数为 \(B_d(a)\)。
+\end{proof}
+
+例如在三维中，格点数的六倍至少为 \(W+\sum_{|J|=2}W_J+\frac23\sum_i a_i\)。若 \(C\) 是单纯形 \(\sum x_i/a_i<1\)，则各面 \(W_J\) 恰为相应截距的乘积。在斜面含格点时，定义中的严格不等号会影响计数。
+
+\section{从单项式到局部环}\label{sec:ring}
+我们使用 Hilbert--Samuel 长度公式，见~\cite[第 43.15 节]{Stacks}。为保留各个次数的信息，并允许有限剩余域，下面给出约化细节。
+
+\subsection{单项式理想的幂}
+设 \(U\subset\N^d\) 是上集，补集有限非空。令 \(P=\conv(U)\)，记 \(qU\) 为 \(q\) 个 \(U\) 之和。因充分高次数的点都属于 \(U\)，可取有限多个生成元 \(u_1,\ldots,u_g\) 使 \(U=\bigcup_i(u_i+\N^d)\)。于是 \(P=\conv\{u_1,\ldots,u_g\}+\OO^d\)，并且
+\[
+                (q+g)P\cap\N^d\subseteq qU\subseteq qP\cap\N^d .
+\]
+第一个包含关系中，相应整数点逐坐标不小于某个 \(\sum_i b_i u_i\)，其中 \(b_i\) 为非负实数，总和等于 \(q+g\)。各 \(\lfloor b_i\rfloor\) 之和至少为 \(q\)，故可计重复地保留 \(q\) 个生成元。第二个包含关系直接成立。在有界多面体补集上取 Riemann 和，得到
+\begin{equation}\eld{power}
+     \e(U):=\lim_{q\to\infty}\frac{d!}{q^d}\#(\N^d\setminus qU)
+                =d!\vol_d(\OO^d\setminus P).
+\end{equation}
+这就是指数集为 \(U\) 的单项式理想的重数公式。由于 \(P\) 外的每个格点均在 \(U\) 外，定理~\ref{thm:lattice} 给出
+\begin{equation}\eld{monomial}
+              B_d\big(\e(U)^{1/d}\big)\le\#(\N^d\setminus U).
+\end{equation}
+取等既要求~\eqn{lattice} 取等，也要求 \(U=P\cap\N^d\)。因此取等恰好对应由某个正整数以上的所有次数组成的指数集，包括该正整数本身。
+
+\subsection{最高维部分的计数}
+令 \(G=\gr_{\mm}(R)\)，写成 \(G=S/J\)，其中 \(S=k[x_1,\ldots,x_b]\) 按标准方式分次，\(b=\dim_k\mm/\mm^2\)，\(J\) 齐次。记 \(I^*\) 为 \(G\) 中由 \(I\) 中各元素最低次非零形式生成的理想，令 \(K\) 为其在 \(S\) 中的原像。固定一个分次单项式序，记 \(\ini J,\ini K\) 的指数集分别为 \(V,U\subseteq\N^b\)。于是 \(V\subseteq U\)，且
+\begin{align}
+   \la(R/\mm^q)&=\#\{a\notin V:|a|_1<q\},\qquad
+      h_q=\#\{a\notin U:|a|_1=q\},\eld{initial}\\
+   \la(R/I^q)&\le \#\big(\N^b\setminus(V\cup qU)\big).\eld{initialpower}
+\end{align}
+式~\eqn{initial} 由取相伴分次商并在各次作行消元得到。为证明~\eqn{initialpower}，注意 \((I^*)^q\subseteq(I^q)^*\)，因为初始形式的乘积要么为零，要么为乘积的初始形式。因此长度至多为 \(\dim_k S/(J+K^q)\)。由首单项式的乘法性，\(J+K^q\) 的初始理想包含 \(\ini J+(\ini K)^q\)。这也处理了 \(R\) 有零因子的情形。
+
+选取整数 \(M\)，大于 \(V\) 的各极小生成元的所有坐标。若 \(V\) 为空则取 \(M=1\)。按照不小于 \(M\) 的坐标指标集 \(F\) 及其余坐标的具体值划分 \(\N^b\)。每块形如 \(a+\N^F\)，当 \(i\in F\) 时 \(a_i=M\)，其余 \(a_i<M\)。每块要么全在 \(V\) 内，要么全在 \(V\) 外。保留 \(V\) 外的各块。
+
+当 \(q\) 充分大时，一块满足 \(|F|=j\) 的集合含有 \(\binom{q-|a|_1+j-1}{j}\) 个次数小于 \(q\) 的点。将~\eqn{initial} 与 Hilbert--Samuel 多项式比较，得到最大的 \(j\) 为 \(d\)，且恰有 \(\e(R)\) 个这样的最高维块，允许多个块使用同一个 \(F\)。
+
+对每个保留块令 \(U_F=U\cap\N^F\)。若 \(y\in qU_F\)，则由向上封闭性 \(a+y\in qU\)。因此该块对~\eqn{initialpower} 的贡献至多为 \(\#(\N^F\setminus qU_F)\)，由 \(U\) 的补集有限知其为 \(O(q^{|F|})\)。零维时至多贡献一。对最高维块使用~\eqn{power} 得
+\begin{equation}\eld{average}
+     \e(I)\le
+     \e(I)\le\sum_{\substack{\text{保留块 }a+\N^F\\|F|=d}}\e(U_F).
+\end{equation}
+在这些面中选取一个满足 \(\e(U_F)\ge\e(I)/\e(R)\) 的面。令 \(W\) 为 \(\mm/\mm^2\) 中对应的 \(d\) 个变量张成的子空间。由~\eqn{initial}，\(\N^F\setminus U_F\) 对应的单项式在 \(A_W(I)\) 中线性无关。这个子代数的 \(q\) 次部分维数既不超过 \(h_q\)，也不超过 \(\binom{q+d-1}{d-1}\)。求和后使用~\eqn{monomial} 即得~\eqn{lech}。
+
+若 \(R\) 正则，则 \(b=d\)，\(G\) 是多项式环~\cite[引理 10.106.1]{Regular}，且只有一个 \(d\) 维面。若取等，则存在正整数 \(a\)，使 \(U\) 恰好由次数至少为 \(a\) 的全部指数构成。故 \(I\subseteq\mm^a\)，且两者余长度相同，所以 \(I=\mm^a\)。反之 \(\mm^a\) 的余长度为 \(B_d(a)\)，重数为 \(a^d\)。定理~\ref{thm:lech} 证毕。\hfill\qedsymbol
+
+\section{推论}\label{sec:consequences}
+\subsection{混合重数与生成元个数}
+采用~\cite[式 (2.0.1)]{HSV} 的混合重数记号，即
+\[
+  \e(\mm^u I^v)=
+   \sum_{i=0}^d\binom di u^iv^{d-i}e_i(\mm\mid I),\qquad
+   e_0(\mm\mid I)=\e(I),\quad e_d(\mm\mid I)=\e(R).
+\]
+这里 \(u,v\) 是和为正的非负整数。令 \(\mu(I)=\dim_k I/\mm I\)。若对某个 \(x\in\mm\) 有 \(\mm I:x=I\)，则称 \(I\) 是 \(\mm\)-满的，允许使用通常的无限剩余域扩张。
+
+\begin{cor}\label{cor:mixed}
+对任一维数 \(d\ge1\) 的 Noether 局部环及 \(\mm\)-准素理想 \(I\)，
+\begin{equation}\eld{mixed}
+ \sum_{i=0}^{d-1} c(d,d-i)e_i(\mm\mid I)
+        \le \e(R)\,d!\sum_{q\ge0}\min\left\{h_q,\binom{q+d-1}{d-1}\right\}.
+\end{equation}
+若 \(I\) 还是 \(\mm\)-满的，则
+\begin{equation}\eld{generator}
+       \sum_{i=1}^d c(d,d-i+1)e_i(\mm\mid I)
+                    \le \e(R)(d-1)!\,\mu(I).
+\end{equation}
+\end{cor}
+式~\eqn{mixed} 推出~\cite{HSV} 的猜想 2.4，而正则情形下的~\eqn{generator} 给出其中的猜想 7.1。正则情形中二者的蕴含关系是~\cite[定理 7.3]{HSV}。这里给出带 \(\e(R)\) 因子的推导。
+
+\begin{proof}
+由 Rees--Sharp 不等式~\cite[推论 2.5]{RS}，\(e_i(\mm\mid I)\le \e(R)^{i/d}\e(I)^{(d-i)/d}=\e(R)r^{d-i}\)。逐项比较后对所得多项式使用~\eqn{lech} 即得~\eqn{mixed}。
+
+对第二式，\(d=1\) 时由 \(\mu(I)\ge1\) 即得。设 \(d\ge2\)，可转到 \(R[t]_{\mm R[t]}\)，这保持扩张后有限长度模的长度、维数、重数和生成元个数。取一般的 \(x\in\mm\) 满足 \(\mm I:x=I\)。为说明这一条件是开条件，考虑从 \(R/I\) 到 \(R/\mm I\) 的乘 \(x\) 映射。单射性可在底模 \(0:_{R/I}\mm\) 上检验，因为每个非零子模都与它非零相交。底模间的映射关于 \(x\) 在 \(\mm/\mm^2\) 中的像是 \(k\)-线性的。故满秩是非空开条件。
+
+令横线表示在 \(\bar R=R/(x)\) 中的像，其中 \(\dim\bar R=d-1\)。上述单射的余核为 \(\bar R/\overline{\mm}\bar I\)，故
+\[
+          \la(\bar R/\overline{\mm}\bar I)
+               =\la(R/\mm I)-\la(R/I)=\mu(I).
+\]
+对一般超平面截面，有 \(\e(\bar R)=\e(R)\) 及 \(e_i(\overline{\mm}\mid\bar I)=e_{i+1}(\mm\mid I)\) 对 \(0\le i\le d-1\) 成立，见表面元公式~\cite[注 2.1 与 2.2]{HSV}。在 \(\bar R\) 中对 \(\overline{\mm}\bar I\) 使用~\eqn{mixed}，用长度估计右端的和。在混合重数展开中，将 \(\bar I\) 换成 \(\overline{\mm}\bar I\) 等价于将形式幂 \(t^j\) 替换成 \((t+1)^j\)。具体地，
+\[
+   e_{d-1-j}(\overline{\mm}\mid\overline{\mm}\bar I)
+              =\sum_{l=0}^j\binom jl e_{d-l}(\mm\mid I),
+\]
+这是比较 \(\e(\overline{\mm}^{u+v}\bar I^v)\) 中系数的结果。由于 \(P_{d-1}(t+1)=P_d(t)/t\)，即得~\eqn{generator}。
+\end{proof}
+
+\subsection{正则局部环中的稳定性}
+仅使用 \(t^{d-1}\) 的系数就能得到关于理想的信息。在正则局部环中记 \(r=\e(I)^{1/d}\)，\(a=\ord(I)=\max\{j:I\subseteq\mm^j\}\)。于是 \(1\le a\le r\)。
+
+\begin{cor}\label{cor:order}
+当 \(d\ge2\) 时，令 \(\delta=(\la(R/I)-B_d(r))/r^{d-1}\)。则
+\begin{equation}\eld{stability}
+ d!\,\delta\ \ge\
+    \frac{d-1}{2}\left(\frac ra+(d-1)(a/r)^{1/(d-1)}-d\right).
+\end{equation}
+特别地，若 \(0\le\delta\le1\)，取 \(b=\lfloor r\rfloor\)，则
+\[
+      0\le 1-a/r\ll_d\sqrt\delta,\qquad
+      \la\big((I+\mm^b)/(I\cap\mm^b)\big)\ll_d r^d\sqrt\delta .
+\]
+\end{cor}
+\begin{proof}
+使用第~\ref{sec:ring} 节正则情形中的指数集 \(U\)，令 \(\rho=\e(U)^{1/d}\ge r\)。从初始形式到首单项式均保持最低次数，故 \(U\) 含有一个指数 \(u\) 满足 \(\sum u_i=a\)。对凸包 \(P\) 设 \(w_i=W_{-i}/\rho^{d-1}\)。由~\eqn{supporting}，
+\[
+           \prod_i w_i\ge1,\qquad \max_i w_i\ge\rho/a\ge r/a .
+\]
+对其余 \(d-1\) 项用算术几何平均不等式。由于 \(x+(d-1)x^{-1/(d-1)}\) 在 \(x\ge1\) 上递增，
+\[
+                   \sum_i w_i\ge r/a+(d-1)(a/r)^{1/(d-1)} .
+\]
+在~\eqn{lattice} 中仅保留 \(j=d-1\) 那一项超出 \(\rho^j\) 的部分，此时 \(c(d,d-1)=\binom d2\)。再用 \(P_d(\rho)\ge P_d(r)\) 即得~\eqn{stability}。
+
+式~\eqn{stability} 括号内的函数在 \(r/a=1\) 处有二阶零点，并且随 \(r/a\) 趋于无穷而趋于无穷，故第一条估计成立。由于 \(I,\mm^b\subseteq\mm^a\)，第二条估计中的长度至多为
+\[
+    \la(\mm^a/I)+\la(\mm^a/\mm^b)
+      \le \delta r^{d-1}+2(B_d(r)-B_d(a))\ll_d r^d\sqrt\delta .
+\]
+\end{proof}
+
+因此，在固定维数且 \(r\to\infty\) 的序列中，若余长度超出 \(B_d(r)\) 的量为 \(o(r^{d-1})\)，则理想的阶为 \((1+o(1))r\)，它与 \(\mm^{\lfloor r\rfloor}\) 的差异所对应的长度为 \(o(r^d)\)。虽然证明中经过了单项式理想，结论直接适用于原理想。
+
+\subsection{任意局部环中的取等条件}
+下述取等条件也解释了第~\ref{sec:intro} 节的奇异例子。令 \(b=\dim_k\mm/\mm^2\)，记 \(\widehat R\) 为 \(R\) 的完备化。
+
+\begin{prop}\label{prop:equality}
+式~\eqn{lech} 的两端相等，当且仅当存在整数 \(a\ge1\) 使得
+\[
+               I=(u_1,\ldots,u_{b-d})+\mm^a ,
+\]
+其中 \(u_i\) 模 \(\mm^2\) 线性无关，且对 \(\widehat R\) 中每个满足 \(\dim D=d\) 的极小素理想 \(\mathfrak p\)，这里 \(D=\widehat R/\mathfrak p\)，各 \(u_i\) 的像都在 \(\mm^a D\) 上整。此时 \(r=a\)。
+\end{prop}
+\begin{proof}
+对式~\eqn{average} 后选定的面 \(F\)，两端相等迫使式~\eqn{monomial} 取等且 \(\e(U_F)=r^d\)。于是 \(U_F\) 的补集恰为该面上次数小于 \(a=r\) 的单项式，它们已经给出全部长度。特别地，\(h_a=0\)，由 Nakayama 引理有 \(\mm^a\subseteq I\)。若 \(a\ge2\)，还有 \(h_1=d\)，从而在 \(I\) 中可选出 \(b-d\) 个线性无关的一次类。若 \(a=1\)，则任取 \(b-d\) 个无关的一次类。将它们提升成 \(u_i\in I\)。
+
+模去这些 \(u_i\) 后的商环嵌入维数为 \(d\)，故由单项式计数，\(J=(u_1,\ldots,u_{b-d})+\mm^a\) 的余长度至多为 \(B_d(a)\)。因为 \(J\subseteq I\)，由长度相等得 \(J=I\)。对任意含 \(\mm^a\) 的 \(I\)，由重数的结合公式~\cite{Stacks} 有
+\[
+   \e(I)=a^d\e(R)
+     \quad\Longleftrightarrow\quad
+    \e(ID)=\e(\mm^aD)\quad\text{对所有上述 }D\text{ 成立。}
+\]
+这是因为各分支的重数差同号。每个 \(D\) 都是完备局部整环。当 \(I=J\) 时，由 Rees 重数定理~\cite[定理 11.3.1]{HS}，右侧等价于各 \(u_i\) 在 \(\mm^aD\) 上整。反过来，这些条件给出 \(r=a\)，上面的余长度上界与式~\eqn{lech} 合用即得取等。
+\end{proof}
+
+\section{理想乘积的余长度}\label{sec:product}
+对补集有限的上集 \(U\subseteq\N^d\)，记
+\[
+  \ell_d(U)=\#(\N^d\setminus U),\qquad x(U)=\sigma_d(\ell_d(U)).
+\]
+我们先证明 \(x(U+V)\le x(U)+x(V)\)，再转回理想。归纳时把第一坐标为零的截面与其余各层分开。先给出合并两部分时所需的数量关系。
+
+\subsection{二项式多项式的差分不等式}
+固定 \(d=m+1\ge2\)。对 \(1\le h\le x\) 定义
+\[
+           F_h(x)=\sigma_m\big(B_{m+1}(x)-B_{m+1}(x-h)\big).
+\]
+由 Pascal 恒等式，\(F_1(x)=x\)。
+
+\begin{lemma}\label{lem:profiles}
+比值 \(F_h(x)/x\) 在 \(x\ge h\) 上单调不减，且当 \(h>1\) 时严格递增。若 \(1\le h\le x,\ 1\le k\le y,\ M=\max(h,k)\)，则
+\begin{equation}\eld{profiles}
+           F_h(x)+F_k(y)\le F_M(x+y),
+\end{equation}
+等号只在 \(h=k=1\) 时成立。
+\end{lemma}
+\begin{proof}
+对 \(z\ge1\) 令 \(S(z)=\sum_{j=0}^{m-1}(z+j)^{-1}\)。由 \(B_{m+1}(z-1)=(z-1)B_m(z)/(m+1)\) 可得函数
+\[
+ A(z)=\frac{B_{m+1}'(z-1)}{zB_m'(z)}
+     =\frac{1}{m+1}\left(1-\frac1z+\frac1{zS(z)}\right)
+\]
+严格递增至 \(1/m\)。事实上，导数与 \(S(z)^2-\sum_j j/(z+j)^2\) 同号，而
+\[
+      \sum_{j=0}^{m-1}\frac{j}{(z+j)^2}
+       \le\sum_{0\le i<j<m}\frac{1}{(z+i)(z+j)}<S(z)^2 .
+\]
+
+记 \(a(x,u)=F_{1+u}(x)/x\)，其中 \(0\le u\le x-1\)。对定义式求导得
+\[
+ a(x,0)=1,\qquad
+ \partial_u a(x,u)=G(x,u,a(x,u)),\qquad
+ G(x,u,a)=\frac{B_{m+1}'(x-1-u)}{x B_m'(ax)} .
+\]
+沿每条解曲线都有 \(a\ge1\)，且 \(0<G\le A(x)\le1/m\)，因为这些多项式的导数在非负半轴上单调不减。故 \(a\le1+u/m\)。固定满足上述范围的 \(u,a\)，写成
+\[
+ G(x,u,a)= A(x-u)\left(1-\frac ux\right)
+                   \frac{B_m'(x-u)}{B_m'(ax)} .
+\]
+由 Rolle 定理，\(B_m'\) 的根形如 \(-t\)，其中 \(0\le t\le m-1\)。上述比值的每个因子 \((x-u+t)/(ax+t)\) 的导数均与 \(au-(a-1)t\) 同号。由 \(a-1\le u/m\)，此量非负。若 \(m=1\)，则乘积为空。因此对固定的 \(u,a\)，函数 \(G\) 关于 \(x\ge1+u\) 严格递增。
+
+若 \(x_2>x_1>1\)，两条解曲线都从 \(1\) 出发，且 \(x_2\) 对应的曲线在 \(u=0\) 处导数更大。若此后首次相遇，此曲线在相遇点的导数仍更大，矛盾。这就证明了比值的单调性。最后，
+\[
+       \frac{F_h(x)}x\le\frac{F_h(x+y)}{x+y}
+                    \le\frac{F_M(x+y)}{x+y},
+\]
+其中第二步用到 \(F_h\) 随 \(h\) 递增。与 \(y\) 处的类似估计合并即得~\eqn{profiles}。只要 \(h,k\) 中有一个大于一，不等式就严格成立。
+\end{proof}
+
+\subsection{同时压缩与首层}
+固定坐标 \(i<j\)。保持其余坐标以及 \(v_i+v_j=t\) 不变。在每条这样的线上，将 \(U\) 中出现的 \(v_i\) 换成同样多个以 \(t\) 为右端点的连续整数，空集保持不变。对 \(V\) 作同样操作。所得集合仍然是上集。增大其余任一坐标不会减少该线上的点数，而把 \(t\) 增加到 \(t+1\) 时，原上集的每个非零计数至少增加一。
+
+这一操作不会减小 \(\ell_d(U+V)\)。对和集中的每条线，考察其固定数据分解为两组线数据的所有方式。若两条加数线上分别有 \(a,b\) 个点且都非空，则由整数和集的初等下界，原来至少贡献 \(a+b-1\) 个点。压缩后它们恰好贡献这么长的区间。所有区间的右端点相同，故并集大小等于其中最大的长度。
+
+对各坐标对反复操作，直至不能再改变。事实上，令 \(D=\N^d\setminus U,\ E=\N^d\setminus V\)。每次有效操作都严格增大 \(\sum_l l v_l\) 在两个有限补集上的总和，交集中的点计两次。各总次数的点数保持不变，因此该和有上界。终止后 \(D,E\) 均为下集，且把第 \(i\) 坐标的一单位移到第 \(j>i\) 坐标后仍在原集合中。沿用 \(U,V,D,E\) 表示操作后的集合。
+
+对 \(d=m+1\ge2\)，令 \(U_0=\{v\in\N^m:(0,v)\in U\}\)，\(U^-=\{v\in\N^d:v+e_1\in U\}\)，其中 \(e_1\) 为第一坐标向量。
+\begin{lemma}\label{lem:shadow}
+若 \(D\ne\varnothing\) 已按上述方式压缩，记 \(x=x(U)\)，则 \(h=x-x(U^-)\) 满足 \(1\le h\le x\)，且 \(x(U_0)=F_h(x)\)。
+\end{lemma}
+\begin{proof}
+把 \(v\in D\) 映为如下递增排列的 \(d\) 元正整数集
+\[
+                   a_i=i+\sum_{j=1}^i v_j\qquad(1\le i\le d).
+\]
+这个映射是单射。在保持严格递增及正性的条件下将某一项减一，相当于把一单位移到下一坐标，或从末坐标减去一单位。因此，所得集族在递增元组的逐坐标下降下封闭。
+
+含 \(1\) 的成员有 \(B_m(f)=\ell_m(U_0)\) 个，其中 \(f=x(U_0)\ge1\)。把不含 \(1\) 的成员组成的集族记为 \(\mathcal G\)。从其任一成员删去一个元素得到的 \((d-1)\) 元集，添入 \(1\) 后必在上述像中。因此 \(\mathcal G\) 的下影大小至多为 \(B_m(f)\)。若 \(\mathcal G\ne\varnothing\)，写 \(|\mathcal G|=\binom{z}{d}\)，其中 \(z\ge d\) 为实数。由 Kruskal--Katona 定理的 Lovász 形式~\cite[第 1 节]{Keevash} 得
+\[
+       \binom z{d-1}\le|\partial\mathcal G|
+             \le B_m(f)=\binom{f+d-2}{d-1}.
+\]
+因而 \(|\mathcal G|\le B_d(f-1)\)，空族也满足此式。加上 \(B_m(f)\) 得 \(B_d(x)\le B_d(f)\)。从而
+\[
+       \ell_d(U^-)=|\mathcal G|=B_d(x)-B_m(f)
+                 \le B_d(x)-B_m(x)=B_d(x-1).
+\]
+这就给出 \(h\ge1\)。其余结论由定义即得。
+\end{proof}
+
+\subsection{两个上集之和}
+\begin{prop}\label{prop:upper}
+对任意补集有限的上集 \(U,V\subseteq\N^d\)，
+\begin{equation}\eld{upper}
+                    x(U+V)\le x(U)+x(V).
+\end{equation}
+若两个补集都非空，等号成立当且仅当两集合分别为 \(\{v:|v|_1\ge a\}\) 和 \(\{v:|v|_1\ge b\}\)，其中 \(a,b\) 为正整数。
+\end{prop}
+\begin{proof}
+先对 \(d\) 归纳，在固定 \(d\) 下再对两余长度之和归纳。\(d=1\) 或有空补集时结论显然。其余情形先同时压缩，令
+\[
+ x=x(U),\quad y=x(V),\quad h=x-x(U^-),\quad k=y-x(V^-),\quad M=\max(h,k).
+\]
+有 \((U+V)_0=U_0+V_0\)，而 \((U+V)^-\) 同时包含 \(U^-+V\) 和 \(U+V^-\)。由引理~\ref{lem:shadow}，后两组加数各自的余长度之和都严格减小。应用两重归纳假设，
+\begin{align*}
+ \ell_d(U+V)
+  &=\ell_m(U_0+V_0)+\ell_d((U+V)^-)\\
+  &\le B_m(F_h(x)+F_k(y))+B_d(x+y-M)\\
+  &\le B_m(F_M(x+y))+B_d(x+y-M)=B_d(x+y)
+\end{align*}
+其中最后一步用了~\eqn{profiles}。这就证明了~\eqn{upper}。
+
+等号要求 \(h=k=1\)，且首层也取等。于是 \(x(U_0)=x,\ x(V_0)=y\)。由归纳假设，\(x,y\) 为整数，首层的两个补集分别由次数小于 \(x,y\) 的点组成。把第一坐标的全部单位移到第二坐标后，点仍在相应的压缩补集内。因此 \(D\) 只含次数小于 \(x\) 的点，比较基数即知取遍这些点。对 \(E\) 也一样。压缩保持各次数的点数，故原来的补集也具有这一形式。反向由求和时两个次数门槛相加即得。
+\end{proof}
+
+\subsection{回到局部环}
+\begin{proof}[定理~\ref{thm:product} 的证明]
+在正则局部环中，对 \(I,J,IJ\) 取相同的坐标和单项式序，应用第~\ref{sec:ring} 节的构造。记两因子的初始单项式指数集为 \(U,V\subseteq\N^d\)。与~\eqn{initialpower} 一样，\(\la(R/IJ)\le\ell_d(U+V)\)，两个因子的余长度保持不变。应用~\eqn{upper} 即得结论。若取等，两个初始指数集均由次数门槛确定。按第~\ref{sec:ring} 节末尾的论证，\(I,J\) 为对应的极大理想幂。这些幂确实取等。
+\end{proof}
+
+特别地，对单项式理想将~\eqn{finitepowers} 除以 \(q^d/d!\) 再取极限，即得~\eqn{monomial}。结合~\eqn{average}，这就给出了定理~\ref{thm:lech} 中不等式的另一证明。第~\ref{sec:faces} 节的各维面项还提供了额外信息，特别是稳定性估计~\eqn{stability}。
+
+\subsection{奇异环的两个版本}
+对定理~\ref{thm:lech} 中的一般 Noether 局部环，量 \(C_d\) 满足
+\begin{equation}\eld{productC}
+       \sigma_d(C_d(IJ))\le \sigma_d(C_d(I))+\sigma_d(C_d(J)).
+\end{equation}
+事实上，固定 \(d\) 维子空间 \(W\subseteq\mm/\mm^2\)。在 \(\operatorname{Sym}_k W\) 中，到 \(A_W(I)\)、\(A_W(J)\) 两个映射的核的乘积，包含于对应 \(IJ\) 的核中。这由初始形式理想的包含关系 \(I^*J^*\subseteq(IJ)^*\) 得到。在齐次极大理想处局部化后应用定理~\ref{thm:product}。这里各商的长度有限，局部化保持其长度。再对 \(W\) 取最大值即得结论。特别地，结合关于 \(q\) 的次可加性和对 \(I^q\) 应用~\eqn{lech}，得到
+\[
+   \left(\frac{\e(I)}{\e(R)}\right)^{1/d}
+    \le \lim_{q\to\infty}\frac{\sigma_d(C_d(I^q))}{q}
+    =\inf_{q\ge1}\frac{\sigma_d(C_d(I^q))}{q}\le \sigma_d(C_d(I)).
+\]
+极限等于下确界可由带余除法直接证明。若 \(I=\mm^a\)，由~\eqn{lech} 和次数截断知两端均为 \(a\)。引入 \(C_d\) 可以带来严格改进。在特征二时，令 \(R=k[[x,y]]/(y^2)\)，\(I=(x^2)\)。此时每个一次式的平方模 \(I\) 为零，故 \(r=2=C_1(I)\)，而~\eqn{lech} 中各最小值之和为 \(3\)，余长度为 \(4\)。
+
+若要估计完整的余长度，可固定任意参数理想 \(Q=(u_1,\ldots,u_d)\)。对每个 \(\mm\)-准素理想 \(K\) 定义
+\[
+ s_Q(K)=\sum_{t\ge0}\dim_k\frac{Q^t+K}{\mm Q^t+K}.
+\]
+这是 \(\gr_Q(R/K)\otimes_{R/Q} k\) 的总维数，该环由把 \(X_i\) 映到 \(u_i\) 的类写成 \(k[X_1,\ldots,X_d]\) 的商。张量积之前的各分次部分都是有限生成的 \(R/Q\)-模，故由 Nakayama 引理，
+\[
+         s_Q(K)\le \la(R/K)\le \la(R/Q)s_Q(K).
+\]
+对上述多项式映射，\(I_1,\ldots,I_l\) 的各核之积包含于 \(\prod I_j\) 对应的核。具体而言，将次数 \(t\) 的核元素提升为 \(Q^t\cap(\mm Q^t+I_j)\) 中的表达式。它是 \(\mm Q^t\) 中的一个元素与 \(Q^t\cap I_j\) 中的一个元素之和。把这些表达式相乘即可。迭代定理~\ref{thm:product} 得
+\begin{equation}\eld{productQ}
+  \la\left(R\Big/\prod_{j=1}^l I_j\right)
+  \le \la(R/Q)\, B_d\left(\sum_{j=1}^l \sigma_d(s_Q(I_j))\right).
+\end{equation}
+在 Cohen--Macaulay 局部环中，平坦扩张到无限剩余域后，可取 \(Q\) 为 \(\mm\) 的极小约化，满足 \(\la(R/Q)=\e(R)\)。因此在此情形下，式~\eqn{productQ} 的系数可取 \(\e(R)\)，括号中的 \(s_Q(I_j)\) 可换为各自的余长度。由 Hilbert--Samuel 极限，哪怕所有因子都取 \(\mm\)，该系数在渐近意义下也不能降低。
+
+对一般局部环，即使括号中改用余长度，系数 \(\e(R)\) 仍可能不够。考虑
+\[
+              R=k[[x_1,\ldots,x_d,y]]/(y^2,x_1y,\ldots,x_dy)
+\]
+其中 \(\e(R)=1\)，但 \(\la(R/\mm^2)=d+2>B_d(2)\)。取两个因子均为 \(\mm\) 即可看出。
+
+\section{给定生成元时的体积下界}\label{sec:cube}
+定理~\ref{thm:uniform} 来自另一种格点计数。添入参数的根之后，原参数理想由这些根的纯幂生成，因此出现了立方体。定理~\ref{thm:lech} 的证明独立于本节及归一化长度理论。
+
+记 \(t_+=\max(t,0)\)。对实数 \(s\) 定义
+\[
+ H_s(d)=\vol_d\{v\in[0,1]^d:\textstyle\sum v_j<s\}
+       =\frac{1}{d!}\sum_{j=0}^d(-1)^j\binom dj(s-j)_+^d ,
+\]
+等式来自容斥原理。用 \(\overline Q\) 表示理想 \(Q\) 的整闭包。以下估计允许给每个额外的生成元分别指定一个阶的下界。
+
+\begin{theorem}\label{thm:cube}
+设 \(Q=(x_1,\ldots,x_d)\) 是 \(d\) 维 Noether 局部环中的参数理想，\(d\ge1\)。设
+\[
+   I=Q+(g_1,\ldots,g_h),\qquad
+   g_i^{b_i}\in\overline{Q^{a_i}},\qquad
+   w_i=a_i/b_i,\quad a_i,b_i\in\Z_{>0}.
+\]
+则对每个 \(s\ge0\)，有
+\begin{equation}\eld{cube}
+   \e(R)\la(R/I)\ \ge\
+      \e(Q)\left(H_s(d)-\sum_{i=1}^h H_{s-w_i}(d)\right).
+\end{equation}
+\end{theorem}
+
+在正特征下，Frobenius 幂自然导出体积方法。Ma 和 Zuo~\cite[推论 1.9]{MZ} 最近在维数至少为三的等特征正则局部环中得到了单位权重下的严格不等式。式~\eqn{cube} 允许奇异环及混合特征，结论为非严格不等式。
+
+\begin{proof}[定理~\ref{thm:uniform} 的推导]
+必要时通过 \(R\to R[t]_{\mm R[t]}\) 将剩余域扩为无限域。取 \(I\) 的一组极小生成元的 \(d\) 个一般线性组合，它们生成 \(I\) 的约化 \(Q\)，所以 \(I\subseteq\overline Q\) 且 \(\e(Q)=\e(I)\)。事实上，纤维锥 \(\bigoplus_{n\ge0}I^n/\mm I^n\) 的一次参数系给出约化，对 \(\mm\)-准素理想该锥的维数为 \(d\)~\cite[第 8.3 节]{HS}。这些类在 \(I/\mm I\) 中线性无关，因此至多再需 \(N-d\) 个生成元。取 \(w_i=1\)。当 \(s\ge1\) 时，在单纯形中去掉各坐标超过一的部分，得到
+\[
+ d!\left(H_s(d)-(N-d)H_{s-1}(d)\right)\ge s^d-N(s-1)^d.
+\]
+在 \(s=(1-N^{-1/(d-1)})^{-1}\) 处右端等于 \(s^{d-1}\)。代入式~\eqn{cube} 即得式~\eqn{uniform}。
+\end{proof}
+
+\subsection{约化与立方体中的计数}
+为证明定理~\ref{thm:cube}，可假设 \(R\) 完备且剩余域代数闭。先作平坦局部扩张，使极大理想由 \(\mm\) 扩张而来，剩余域为原剩余域的代数闭包~\cite[引理 10.159.1]{Flat}，然后完备化。中间的环可能不满足 Noether 条件，但其极大理想有限生成，故完备化保留该理想各次幂的商环，并给出 Noether 环~\cite[引理 10.96.3、10.97.5]{Completion}。完备化前的平坦性保证有限长度模扩张后长度不变。因而所需各次幂的余长度都不变，整方程仍成立。
+
+利用 \(\e(R)\) 和 \(\e(Q)\) 的重数结合公式，只需在每个最高维极小分支 \(D\) 上证明不等式。原数据的像满足同样的假设，且 \(\la(D/ID)\le\la(R/I)\)。将各分支的不等式乘以相应极小素理想处的局部长度后相加即可。以下两小节中的环即这样的完备局部整环 \(D\)，仍用 \(I,Q,\mm\) 表示相应的像。
+
+对整数 \(q>0\) 及 \(t\)，令
+\[
+   M_q(t)=\#\{v\in\{0,\ldots,q-1\}^d:|v|_1<t\}.
+\]
+若 \(t/q\to s\)，则由 Riemann 和有 \(q^{-d} M_q(t)\to H_s(d)\)，对 \(s\le0\) 同样成立。下文约定理想的非正次幂为单位理想。
+
+\subsection{混合特征}
+设 \(D\) 为混合特征 \((0,p)\)。我们使用 Cai、Lee、Ma、Schwede 和 Tucker~\cite[命题 2.2.6(a) 及命题 4.0.14 的第零层]{CLMST} 的如下结论。对任意剩余域完美的混合特征完备局部整环 \(S\)，存在 \(S\)-代数 \(C\)，以及定义在被 \(S\) 的极大理想某次幂消去的 \(C\)-模上的可加非负归一化长度 \(\Lambda\)，满足
+\begin{equation}\eld{normalized}
+                 \Lambda(C/LC)=\e_S(L)
+         \qquad\text{对 }S\text{ 的每个参数理想 }L\text{ 成立。}
+\end{equation}
+按该文记号，固定一个使 \(S\) 为有限模的 Cohen 子环 \(A=W(k)[[t_2,\ldots,t_d]]\subset S\)，取 \(C=(S\otimes_A A_\infty)_{\rm perfd}\)，经限制标量使用归一化长度。这里 \(k\) 为 \(S\) 的剩余域，\(A_\infty\) 是添加 \(p,t_2,\ldots,t_d\) 的相容的 \(p\) 幂次根后所得环的 \(p\) 进完备化。特别地，式~\eqn{normalized} 对下文不同的参数理想同时成立。该长度理论在平坦局部映射问题中的另一应用见~\cite[第 3 节]{OA}。
+
+取充分大的整数 \(q\)，使之被每个 \(b_i\) 整除。在分式域的代数闭包中添入所有 \(x_j\) 的 \(q\) 次根 \(y_j\)，得到有限扩张整环 \(T=D[y_1,\ldots,y_d]\)。由于 \(D\) 完备局部且 \(T\) 是有限扩张的整环，\(T\) 仍是完备局部整环。记 \(Y=(y_1,\ldots,y_d)\)。则 \(g_i\) 在 \(Y^{qw_i}\) 上整。事实上，\(g_i^{b_i}\) 在 \(Q^{a_i}T\subseteq Y^{qa_i}\) 上整，将 \(g_i^{b_i}\) 代入相应的首一整方程即得结论。
+
+令 \(l_i=qw_i-d+1\ge1\)。由于 \(T\) 是优环，由混合特征的 Briançon--Skoda 定理~\cite[推论 5.1]{RVS}，
+\[
+        g_i\in \overline{Y^{d+l_i-1}}\subseteq
+                      Y^{l_i}\widehat{T^+}\cap T ,
+\]
+其中 \(T^+\) 为绝对整闭包，完备化按 \(p\) 进拓扑进行。由于 \(Y^{l_i}\) 是极大理想的准素理想，它包含某个 \(p^m\)。投影到 \(T^+/p^mT^+\) 即得 \(g_i\in Y^{l_i}T^+\)。将这些表达式中有限多个系数添入 \(T\)，得到完备局部整环的有限扩张 \(D\subset S\)，其中对每个 \(i\) 均有 \(g_i\in Y^{l_i}S\)。原剩余域代数闭，所以扩张后不变。
+
+对此 \(S\) 固定 \(C,\Lambda\)，令 \(b=[\operatorname{Frac}S:\operatorname{Frac}D]\)。对 \(D\) 的任一参数理想 \(L\)，由 \(d\) 维重数的可加性及剩余域相同，有秩公式 \(\e_S(LS)=b\,\e_D(L)\)。由于扩张后 \(QS=(y_1^q,\ldots,y_d^q)S\)，由参数取幂的重数公式，
+\[
+       \Lambda(C/QC)=b\,\e_D(Q)=q^d\e_S(YS)
+                                 =q^d\Lambda(C/YC).
+\]
+将 \(0\le v_j<q\) 的单项式 \(y^v\) 按总次数递减依次加入，得到 \(C/QC\) 的过滤。乘 \(y_j\) 会将新加入的单项式变成零或先前已加入的单项式，所以每个相邻商都是 \(C/YC\) 的商模。上式和可加性迫使每个相邻商的长度都达到 \(\Lambda(C/YC)\)。因此对每个整数 \(t\)，
+\begin{equation}\eld{cubeexact}
+   \Lambda(C/(Q+Y^t)C)=\frac{b\,\e_D(Q)}{q^d}\, M_q(t).
+\end{equation}
+
+取 \(t=\lceil qs\rceil\)。将 \(g_i\) 加入 \((Q+Y^t)C\) 时移除的部分是 \(C/(Q+Y^{t-l_i})C\) 在乘法映射 \(g_i\) 下的像。即使已加入前面的生成元，这一点仍然成立。因此
+\[
+    \Lambda(C/IC)\ge\Lambda(C/(I+Y^t)C)
+    \ge\frac{b\,\e_D(Q)}{q^d}
+                  \left(M_q(t)-\sum_i M_q(t-l_i)\right).
+\]
+另一方面，将 \(D/I\) 的合成列与 \(C\) 张量，取各项在 \(C/IC\) 中的像，相邻商都是 \(C/\mm C\) 的商模。取 \(D\) 中 \(\mm\) 的一个参数约化 \(L\)，得到
+\[
+ \Lambda(C/IC)\le\la(D/I)\Lambda(C/\mm C)
+         \le\la(D/I)\Lambda(C/LC)=b\,\e(D)\la(D/I).
+\]
+在令 \(q\to\infty\) 之前先约去 \(b\)，即得式~\eqn{cube}。尽管 \(S\) 和 \(C\) 可以随 \(q\) 变化，每个 \(q\) 的比较中只用同一个长度函数，不要求不同 \(q\) 的长度函数相容。
+
+\subsection{正特征}
+以下直接处理特征为 \(p>0\) 的完备局部整环 \(D\)。写 \(q=p^e\)，记 Frobenius 幂为 \(J^{[q]}=(f^q:f\in J)\)。由系数域得到有限扩张 \(A=k[[x_1,\ldots,x_d]]\subset D\)，其秩为 \(b=\e_D(Q)\)。对 \(t=\lceil qs\rceil\)，事实上对一切 \(t\in\Z\) 一致有
+\begin{equation}\eld{charp}
+     \la(D/(Q^{[q]}+Q^t))=b M_q(t)+O(q^{d-1}).
+\end{equation}
+事实上，\(A\) 中的相应商环长度为 \(M_q(t)\)。通过在分式域上取基并清除分母，可构造 \(A^b\) 与 \(D\) 之间两个方向的单射，其余核都是挠模。模去 \((x_1^q,\ldots,x_d^q)+(x_1,\ldots,x_d)^t\) 后，各余核贡献 \(O(q^{d-1})\)，因为它们的维数至多为 \(d-1\)，且这个理想包含 \((x_1,\ldots,x_d)^{dq}\)。由右正合性即得双边估计。把 \(Q\) 换成 \(\mm\) 的一个参数约化，同理得 \(\la(D/\mm^{[q]})\le \e(D)q^d+O(q^{d-1})\)。
+
+每个 \(g_i^q\) 属于某个 \(Q^{l_i}\)，其中整数 \(l_i=qw_i+O(1)\)。事实上，若 \(z=g_i^{b_i}\) 在 \(Q^{a_i}\) 上满足 \(c\) 次首一整方程，则归纳得 \(z^n\in Q^{a_i(n-c+1)}\)，取 \(n=\lfloor q/b_i\rfloor\) 即可。于是乘 \(g_i^q\) 最多移除式~\eqn{charp} 中将 \(t\) 换为 \(t-l_i\) 后的长度。如前面的上界，对合成列施行 Frobenius 基变换得到
+\[
+ \begin{aligned}
+ \la(D/I)\la(D/\mm^{[q]})
+   &\ge\la(D/I^{[q]})\ge\la(D/(I^{[q]}+Q^t))\\
+   &\ge b\left(M_q(t)-\sum_i M_q(t-l_i)\right)-O(q^{d-1}).
+ \end{aligned}
+\]
+除以 \(q^d\) 后令 \(q\to\infty\) 即得式~\eqn{cube}。结合前面的分支约化，这就证明了剩余特征为正时的定理~\ref{thm:cube}。
+
+\subsection{等特征零的转移}
+为同时保留权重及两种重数，下面写出降到正特征的细节。只需一个加权过滤就能同时记录 \(Q\) 的所有幂。
+
+由完备化与 Cohen 结构定理，将环表示为 \(R=k[[X,Y]]/J\)。变量 \(Y_1,\ldots,Y_d\) 分别映到 \(x_1,\ldots,x_d\)，变量组 \(X\) 映到 \(\mm\) 的生成元。取 \(M\ge1\) 使得 \(\mm^M\subseteq Q\)。赋予 \(X\) 权重一，\(Y\) 权重 \(M\)。对每个 \(n\ge1\)，权重至少为 \(Mn\) 的单项式生成的理想的像恰好为 \(Q^n\)。事实上，其中 \(Y\) 次数为 \(j<n\) 的单项式的 \(X\) 次数至少为 \(M(n-j)\)。反向包含由纯 \(Y\) 单项式得到。
+
+下面说明为何用有限个以幂级数为未知量的多项式方程即可指定所需的长度函数。给定任意正整数权重，将单项式按权重递增排列，同权时用字典序，首单项式取最前的一项。为一个理想的首单项式理想选取极小生成元的首一代表，便得到有限标准基 \(f_i\)，记首项为 \(m_i\)。由有限行消元，模去此理想及给定权重以上的各项后，商的长度等于低于该权重且不属于首单项式理想的单项式数。
+
+这些首项可用有限多个方程保证。记录两个方向的包含关系，要求 \(f_i\) 生成指定的理想。对 \(l=\operatorname{lcm}(m_i,m_j)\)，记录表示
+\[
+  (l/m_i)f_i-(l/m_j)f_j=\sum_k a_{ijk} f_k ,
+  \qquad a_{ijk}m_k\text{ 中每一项均严格排在 }l\text{ 之后。}
+\]
+这种表示可通过逐项消去首项得到。每个权重界以下只有有限项，因此消去过程在幂级数环中收敛。反过来，若 \(f_i\) 的一个线性组合在最前一项发生抵消，这一抵消可写成上式各对差式的单项式倍数的线性组合。代入所记录的方程，可使最前一项向后移动。对于固定的非零和，只需有限次修正便能到达其首项，故该项被某个 \(m_i\) 整除。这里每个支集条件，包括对 \(f_i-m_i\) 的条件，都可写成属于某个固定的有限生成单项式理想，从而可用多项式方程表示。
+
+对 \(J\) 同时记录通常次数序及上述加权序的数据。再将 \(g_i\) 提升到幂级数环，对 \(J+(Y,g_1,\ldots,g_h)\) 记录通常次数序的数据。还要记录 \(\mm^M\subseteq Q\) 及定理~\ref{thm:cube} 中的首一整方程，包括模 \(J\) 后相应系数属于所需理想的条件。这样得到一个系数在 \(\Z[X,Y]\) 中的有限方程组，未知幂级数包括 \(J\) 本身的生成元。
+
+由一致强 Artin 逼近定理~\cite[定理 3.11]{AS}，对这一固定方程组，只要模 \((X,Y)\) 的某个充分高次幂有解，就存在幂级数解，且所需次数与域无关。截断后的方程组是定义在 \(\Z\) 上、以有限多个标量为未知量的有限方程组。它在特征零下有解，由零点定理在某个数域中有解，故避开有限多个素数后可约化到有限域中求得解。提升之后得到正特征数据，保留所有 \(\la(R/\mm^n)\)、所有 \(\la(R/Q^n)\) 及 \(\la(R/I)\)。特别地，维数和两种重数不变，\(Q\) 仍是参数理想，给定的权重依然可用。应用正特征情形即得式~\eqn{cube}，从而完成定理~\ref{thm:cube} 的证明。\hfill\qedsymbol
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AS}
+M. Aschenbrenner and H. Schoutens,
+\href{https://arxiv.org/abs/math/0411349}{Lefschetz extensions, tight closure, and big Cohen--Macaulay algebras},
+arXiv:math/0411349.
+\bibitem{CLMST}
+H. Cai, S. Lee, L. Ma, K. Schwede and K. Tucker,
+\href{https://arxiv.org/abs/2209.04046v4}{Perfectoid signature, perfectoid Hilbert--Kunz multiplicity, and an application to local fundamental groups},
+arXiv:2209.04046v4.
+\bibitem{HMQS}
+C. Huneke, L. Ma, P. H. Quy and I. Smirnov,
+\href{https://arxiv.org/abs/1907.08344v2}{Asymptotic Lech's inequality},
+\emph{Adv. Math.} \textbf{372} (2020), 107296.
+\bibitem{HSV}
+C. Huneke, I. Smirnov and J. Validashti,
+\href{https://arxiv.org/abs/1711.06951v2}{A generalization of an inequality of Lech relating multiplicity and colength},
+\emph{Comm. Algebra} \textbf{47} (2019), 2436--2449.
+\bibitem{HS}
+C. Huneke and I. Swanson,
+\href{https://www.math.purdue.edu/~iswanso/book/SwansonHuneke.pdf}{Integral Closure of Ideals, Rings, and Modules},
+London Mathematical Society Lecture Note Series \textbf{336}, Cambridge University Press, 2006.
+\bibitem{Keevash}
+P. Keevash,
+\href{https://arxiv.org/abs/0806.2023}{Shadows and intersections: stability and new proofs},
+arXiv:0806.2023.
+\bibitem{Knuth}
+D. E. Knuth,
+\href{https://arxiv.org/abs/math/9504228}{Two-way rounding},
+\emph{SIAM J. Discrete Math.} \textbf{8} (1995), 281--290.
+\bibitem{Lech}
+C. Lech,
+\href{https://doi.org/10.1007/BF02591323}{Note on multiplicities of ideals},
+\emph{Ark. Mat.} \textbf{4} (1960), 63--86.
+\bibitem{MS}
+L. Ma and I. Smirnov,
+\href{https://arxiv.org/abs/2203.06739v2}{Uniform Lech's inequality},
+\emph{Proc. Amer. Math. Soc.} \textbf{151} (2023), 2387--2397.
+\bibitem{MZ}
+H. Ma and H. Zuo,
+\href{https://arxiv.org/abs/2611.37584}{Growth of \(h\)-functions and \(F\)-thresholds},
+arXiv:2611.37584.
+\bibitem{OA}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Lechs-multiplicity-conjecture-September-23-2026/paper.pdf}{Lech's multiplicity conjecture},
+preprint, 2026.
+\bibitem{RS}
+D. Rees and R. Y. Sharp,
+\href{https://doi.org/10.1112/jlms/s2-18.3.449}{On a theorem of B. Teissier on multiplicities of ideals in local rings},
+\emph{J. London Math. Soc.} (2) \textbf{18} (1978), 449--463.
+\bibitem{RVS}
+S. Rodr\'iguez-Villalobos and K. Schwede,
+\href{https://arxiv.org/abs/2406.02433v2}{The Brian\c con--Skoda theorem via weak functoriality of big Cohen--Macaulay algebras},
+arXiv:2406.02433v2.
+\bibitem{Stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0AZU}{Algebraic multiplicities},
+\emph{The Stacks Project}, Tag 0AZU.
+\bibitem{Regular}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/00NN}{Regular local rings},
+\emph{The Stacks Project}, Tag 00NN.
+\bibitem{Flat}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/03C2}{Constructing flat ring maps},
+\emph{The Stacks Project}, Tag 03C2.
+\bibitem{Completion}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0BNH}{Completion for Noetherian rings},
+\emph{The Stacks Project}, Section 10.97, Tag 0BNH.
+\end{thebibliography}
+\end{document}

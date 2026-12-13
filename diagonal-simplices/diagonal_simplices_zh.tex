@@ -1,0 +1,729 @@
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=26mm,bottom=26mm,left=26mm,right=26mm]{geometry}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{unicode-math}\setmathfont{TeX Gyre Pagella Math}
+\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}
+\usepackage{xcolor,titlesec,enumitem}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{sea}{HTML}{076864}
+\definecolor{ink}{HTML}{1E2933}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={单纯形格点与 Fano 簇的双有理超刚性}]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .3ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .8ex minus .3ex}{.7ex}
+\newtheoremstyle{numbered}{8pt plus 2pt}{6pt plus 1pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}[section]
+\newtheorem{prop}[lemma]{命题}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\mm}{{\mathfrak m}}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\OO}{\mathbb R_{\ge0}}
+\newcommand{\la}{\lambda}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\e}{\mathrm e}
+\newtheorem{cor}[theorem]{推论}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\eld}[1]{\label{eq:#1}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\jot}{4pt}
+\ifdefined\VectorHeaders\pagestyle{empty}\else\pagestyle{plain}\fi
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\color{ink}
+\noindent{\small\bfseries\color{sea} 研究稿 \quad / \quad 2026 年 12 月 13 日}
+\par\vspace{.7em}
+\noindent{\fontsize{25}{28}\selectfont\bfseries\color{navy}
+单纯形格点与 Fano 簇的双有理超刚性\par}
+\vspace{.6em}
+\noindent{\small 本文使用人工智能辅助研究和写作，论证尚待独立审阅。}
+\par\vspace{.65em}
+\noindent{\color{sea}\rule{\textwidth}{.7pt}}
+\begingroup\small
+\noindent\textbf{摘要}\quad
+我们计数通过 \((t/d,\ldots,t/d)\) 的超平面下的非负整格点。当 \(t\) 为正整数且不计斜面时，最小值恰为 \(\binom{t+d-1}{d}\)。由此求得光滑点处一族极小非 klt 余长度。应用 Zhuang 和 Suzuki 的截面论证，可证明反典范嵌入下指标为一、余维为 \(r\) 且满足 \(2r\)-正规性的光滑 Fano 簇，在维数至少为 \(4.6481r\) 时具有双有理超刚性和 K-稳定性。计入斜面且 \(t=d\) 时，得到 Kollár 提出的计数问题。本文给出任意维数的上下界，借助计算机确定前八维的精确值，并将渐近常数写成关于独立几何变量的下确界。若 \(t=ds\) 且正整数 \(s,d\) 均趋于无穷，则计入斜面使最小值相对增加 \((1/\mathrm e+o(1))/s\)。
+\par\endgroup
+
+\section{两种计数及其应用}
+记 \(\N=\{0,1,2,\ldots\}\)，\({\bf1}=(1,\ldots,1)\)，对 \(v\in\N^d\) 记 \(|v|=\sum_i v_i\)。设 \(a\in(0,\infty)^d\)，\(\bar a=d^{-1}\sum_i a_i\)。对 \(t>0\) 考虑
+\[
+ N_{<}(a,t)=\#\{v\in\N^d:a\cdot v<t\bar a\},\qquad
+ N_{\le}(a,t)=\#\{v\in\N^d:a\cdot v\le t\bar a\}.
+\]
+两者仅在是否计入斜面上有区别。对实数 \(u\ge0\) 按多项式定义 \(B_d(u)=\binom{u+d-1}{d}\)，记 \(L_d\) 为由该函数在相邻非负整数间线性插值得到的函数。
+
+\begin{theorem}\label{thm:open}
+对上述任意 \(a,t\)，
+\begin{equation}\eld{open}
+       N_{<}(a,t)\ge L_d(t)\ge B_d(t),\qquad N_{\le}(a,t)>L_d(t).
+\end{equation}
+若 \(t\) 为正整数，则 \(N_{<}(a,t)\) 的最小值为 \(B_d(t)\)，且只在系数全相等时取到。
+\end{theorem}
+
+对第二种计数，Kollár~\cite[第 56、57 段]{Kollar} 提出了求下列最优值的问题
+\[
+       M_d=\min_{a>0} N_{\le}(a,d),\qquad
+       T_d=B_d(d)=\binom{2d-1}{d}=\tfrac12\binom{2d}{d}.
+\]
+下文中 \(a>0\) 均指逐坐标严格为正。例如~\cite{Kollar} 中的循环置换方法给出 \(M_d\ge\binom{2d}{d}/d\)。下一个定理确定了 \(4^d/\sqrt d\) 这一数量级，主项常数仍有差距。
+
+\begin{theorem}\label{thm:closed}
+令 \(\tau_d=[z^d](1+z+z^2)^d\)。则
+\begin{equation}\eld{closed}
+ T_d+\max\left\{\frac{\tau_d+1}{2},\,\frac{T_d}{64}\right\}
+       \le M_d\le 1+\sum_{j=1}^d T_j .
+\end{equation}
+特别地，\((65/128)\binom{2d}{d}\le M_d\le(2/3+o(1))\binom{2d}{d}\)。由第~\ref{sec:columns} 节的直接证明（\(d\le4\)）和附录~\ref{app:sub} 的计算机辅助证明（\(5\le d\le 8\)），
+\[
+                (M_1,\ldots,M_8)=(2,5,15,50,176,638,2354,8789).
+\]
+更一般地，在二维中对每个正整数 \(m\)，均有 \(\min_a N_{\le}(a,2m)=2m^2+2m+1\)。
+\end{theorem}
+
+在光滑点处，第一种计数给出对数典范阈值至多为 \(d/t\) 的准素理想的最小余长度。第二种计数对应于阈值严格小于 \(d/t\) 的情形。第~\ref{sec:local} 节说明这一对应，并将两者的区别用于以下几何推论。
+
+\begin{theorem}\label{thm:Fano}
+设 \(X\subseteq\mathbb P^{n+r}_{\mathbb C}\) 是光滑非退化的 Fano 簇，维数为 \(n\)，余维为 \(r\ge1\)，指标为一，且 \(-K_X\sim H=\mathcal O_X(1)\)。假设环境空间上 \(\mathcal O(2r)\) 的截面到 \(X\) 的限制映射为满射。若 \(n\ge c_* r\)，其中 \(c_*=4.648025\ldots\) 为下式在 \((9/2,5)\) 内的唯一根，
+\[
+           (c+1)^{c+1}=4^{c-1}(c-1)^{c-1},
+\]
+则 \(X\) 具有双有理超刚性与 K-稳定性。当 \(r=2,\ n=9\) 时结论也成立。
+\end{theorem}
+
+特别地，该结果适用于自然嵌入下指标为一的光滑完全交。Zhuang~\cite[定理 1.2、1.3]{Zhuang} 在 \(n\ge10r\) 时证明了这一情形，Suzuki~\cite[定理 4.1]{Suzuki} 在上述满射假设和 \(n\ge10r\) 下证明了相应结论，并在其定理 4.3 中另给判据。本文沿用他们的几何归约，改变局部余长度估计。常数 \(c_*\) 来自两个二项式系数的比较，其几何最优性未知。关于所有 \(n>1\) 时 \((2,n)\) 型光滑完全交的 K-稳定性，另见 Hu~\cite[定理 A]{Hu}。
+
+几何应用只需定理~\ref{thm:open} 及~\eqn{closed} 中含 \(\tau_d\) 的下界，两者在第~\ref{sec:columns} 节即可证明。
+
+对计入斜面的情形，还可以研究一族极限问题。取正整数 \(s\)，设
+\[
+    T_{d,s}=B_d(ds),\qquad M_{d,s}=\min_{a>0} N_{\le}(a,ds),
+    \qquad \beta_s=1+1/s .
+\]
+因而 \(T_{d,1}=T_d\)，\(M_{d,1}=M_d\)。取独立几何随机变量 \(G_i\)，其分布为 \(\Pr(G_i=j)=(s+1)^{-1}\beta_s^{-j}\)，\(j\in\N\)。定义
+\begin{equation}\eld{varproblem}
+ \mathcal V_s=\inf_{\substack{r\ge1\\w\in(-1,\infty)^r}}
+          \beta_s\,\E\,\beta_s^{-\lceil\sum_{i=1}^r w_i(G_i-s)\rceil}.
+\end{equation}
+
+\begin{theorem}\label{thm:limit}
+对每个固定的 \(s\)，当 \(d\to\infty\) 时有 \(M_{d,s}/T_{d,s}\to\mathcal V_s\)。特别地，\(65/64\le\mathcal V_1\le4/3\)。若 \(d,s\) 同时趋于无穷而不限制两者的相对大小，则
+\begin{equation}\eld{large}
+       M_{d,s}=T_{d,s}\left(1+\frac{1}{\mathrm e s}
+                                 +o\!\left(\frac1s\right)\right).
+\end{equation}
+\end{theorem}
+
+式~\eqn{varproblem} 中的上取整保留了取等情形。在用独立几何变量替代均匀弱分拆之前，需要让所有权重减去一个适当选取的共同常数，才能处理阈值处的原子。第~\ref{sec:slice} 节给出对所有线性阈值同时有效的逼近。证明~\eqn{large} 的关键不等式是，若 \(X\) 具有零均值和对数凹密度，则 \(\E\{X\}\ge1/\mathrm e\)。我们在第~\ref{sec:rounding} 节给出证明。本文尚未求得~\eqn{varproblem} 在 \(s=1\) 时的精确值。
+
+\section{逐列计数}\label{sec:columns}
+令 \(m=\lfloor t\rfloor\)，\(\theta=t-m\)。以如下集合为列的指标集
+\[
+              \mathcal D_{d,m}=\{v\in\N^d:|v|=m\}.
+\]
+选择使 \(a_i=\min_j a_j\) 的坐标 \(i\)。给定 \(v\in\mathcal D_{d,m}\)，固定除 \(i\) 以外的各坐标为 \(v\) 的对应分量，即得一列。不同的 \(v\) 确定不同的列，因为省去的分量正好是补足总和 \(m\) 所需的数值。沿第 \(i\) 个方向的上端点为
+\[
+     H(v)=\frac{t\bar a-\sum_{j\ne i}a_jv_j}{a_i}
+          =v_i+\frac{t\bar a-a\cdot v}{a_i}.
+\]
+不含上端点时，该列的格点数至少为 \(H(v)\)，这在 \(H(v)<0\) 时也成立。包含上端点时则严格大于 \(H(v)\)。在 \(\mathcal D_{d,m}\) 上每个坐标的平均值均为 \(m/d\)。因此
+\begin{align*}
+ \sum_{v\in\mathcal D_{d,m}} H(v)
+    &=\binom{m+d-1}{d-1}\left(\frac md+\theta\frac{\bar a}{a_i}\right)\\
+    &\ge B_d(m)+\theta\big(B_d(m+1)-B_d(m)\big)=L_d(t).
+\end{align*}
+多项式 \(B_d\) 的系数非负，所以在 \([0,\infty)\) 上凸。若 \(t=m>0\) 且有 \(a_j>\bar a\)，则 \(m e_j\) 对应的列端点为负，即使不计上端点，下界也严格。系数全相等时，不计斜面恰好是在数 \(|v|<m\) 的点，共 \(B_d(m)\) 个。定理~\ref{thm:open} 得证。
+
+\subsection{边界的贡献}
+取整数 \(t=m>0\)。写 \(\psi(x)=1-\{-x\}\)，其中 \(\{\cdot\}\) 为取值在 \([0,1)\) 的小数部分，故 \(\psi\) 取值在 \((0,1]\)。令
+\[
+ Z_v=\frac{a\cdot v-m\bar a}{a_i},\qquad
+ D_v=\max\{0,\lfloor H(v)\rfloor+1\}-H(v).
+\]
+由于 \(H(v)=v_i-Z_v\)，超出端点的计数量 \(D_v\) 至少为 \(\psi(Z_v)\)。当 \(v_i=0\) 时还有 \(D_v\ge(Z_v)_+\)，其中 \(x_+=\max\{x,0\}\)。于是
+\begin{equation}\eld{excess}
+      N_{\le}(a,m)\ge B_d(m)+\sum_{v\in\mathcal D_{d,m}}D_v
+              \ge B_d(m)+\sum_{v\in\mathcal D_{d,m}}\psi(Z_v).
+\end{equation}
+未列入的列可能也会产生贡献，式~\eqn{excess} 只使用已经列入的列。
+
+当 \(m=d\) 时令 \(p=v-{\bf1}\)，则 \(Z_v=a\cdot p/a_i\)。其中 \(p\) 的各分量均在 \(\{-1,0,1\}\) 中的向量共 \(\tau_d\) 个。每对非零的 \(p,-p\) 向~\eqn{excess} 最后的和至少贡献一，零向量也贡献一。这就证明了~\eqn{closed} 中第一项下界。更一般地，对任一非空的组，若其中的 \(p\) 之和为零，则对应的 \(\psi\) 值之和是正整数，故贡献至少为一。例如按循环置换的轨道分组，得到至少 \(T_d/d\) 的额外贡献。
+
+当 \(d=2,\ t=2m\) 时，所有向量 \(v-(m,m)\) 都能这样配对，中心点单列。所得下界为 \(B_2(2m)+m+1=2m^2+2m+1\)。取充分小的 \(\varepsilon>0\)，令 \(a=(1,1+\varepsilon)\) 即可取等。此时总次数小于 \(2m\) 的点全部计入，大于 \(2m\) 的点均不计入，等于 \(2m\) 时恰好计入 \(v_2\le m\) 的点。
+
+\subsection{扰动构造与前四维}
+固定 \(d\)，取充分小的 \(\varepsilon>0\)，令 \(a_j=1-\varepsilon^j\)。比较最大与最小系数可知，总次数小于 \(d\) 的点全部计入，超过 \(d\) 的点均不计入。总次数等于 \(d\) 时，中心点计入，其余点计入当且仅当 \(p\) 的首个非零分量为正。若从该分量起尚余 \(j\) 个坐标，则它们在 \(v\) 中的和为 \(j\)，且第一个至少为二。对 \(j\ge2\)，这样的点有 \(\binom{2j-3}{j-2}=T_{j-1}\) 个。这就给出~\eqn{closed} 中的上界。由于 \(T_{d-1}/T_d\to1/4\)，可知 \((1+\sum_{j=1}^d T_j)/T_d\to4/3\)。
+
+对 \(d\le4\)，不属于上述三值集合的 \(p\) 恰有一个正分量 \(s-1\ge2\)，另有 \(s-1\) 个分量等于 \(-1\)。固定大小为 \(s\) 的支撑后，全部 \(s\) 种选择之和为零。故由~\eqn{excess} 得
+\[
+              M_d\ge T_d+\frac{\tau_d+1}{2}+\sum_{s=3}^d\binom ds.
+\]
+对 \(d=1,2,3,4\)，这给出 \(2,5,15,50\)，与上界相等。
+
+\section{闭斜面给出的固定比例改进}\label{sec:moment}
+式~\eqn{closed} 中的三值项在小维数时很有用。为了在维数增大时仍保留固定比例，我们利用各列上端点的波动。本节的概率空间均为有限集。
+
+\begin{lemma}\label{lem:moment}
+设 \(R\) 在 \(\mathcal D_{q,l}\) 上均匀分布，其中 \(q\ge1\)，\(l=q\) 或 \(q+1\)。令 \(Y=\sum_j c_jR_j\)，其中 \(\sum_j c_j=0\)。则
+\[
+   \E Y=0,\qquad s^2=\E Y^2=\frac{l(l+q)}{q(q+1)}\sum_j c_j^2,\qquad
+   \E Y^4\le10s^4.
+\]
+因此 \(\E Y_+\ge s/(2\sqrt{10})\)，且
+\[
+                   \Pr(Y\le0)\ge (2\sqrt3-3)/10.
+\]
+\end{lemma}
+\begin{proof}
+记 \(p_j=\sum_i c_i^j\)。当 \(j\le l\) 时记 \(f_j=\prod_{i=0}^{j-1}(l-i)/(q+i)\)，其中 \(f_0=1\)，当 \(j>l\) 时令 \(f_j=0\)。用 \(h_j\) 表示 \(j\) 次完全齐次对称多项式。在下式中提取 \(z^l\) 的系数，
+\[
+ \prod_i(1-ze^{u c_i})^{-1}
+  =(1-z)^{-q}\sum_{j\ge0}
+     h_j(e^{u c_1}-1,\ldots,e^{u c_q}-1)\left(\frac z{1-z}\right)^j
+\]
+再除以 \(\binom{l+q-1}{l}\)，得
+\[
+ \E e^{uY}=\sum_{j=0}^l f_j h_j(e^{u c_1}-1,\ldots,e^{u c_q}-1).
+\]
+用 \(p_1=0\) 展开至四次，得到
+\begin{align*}
+ \E Y^2&=(f_1+f_2)p_2,\\
+ \E Y^4&=(f_1+7f_2+12f_3+6f_4)p_4+3(f_2+2f_3+f_4)p_2^2.
+\end{align*}
+例如可用恒等式 \(\sum_{j\ge0}h_j(x)v^j=\exp(\sum_{b\ge1}v^b\sum_i x_i^b/b)\) 读出上述系数。现在 \(p_4\le p_2^2\)，\(f_1\ge1\)，且 \(0\le f_4\le f_3\le f_2\le f_1\)。记 \(w=f_2/f_1\)，则 \(1+37w\le10(1+w)^2\)，矩估计得证。
+
+若 \(s>0\)，由 Hölder 不等式有 \(2\E Y_+=\E|Y|\ge s^3/(\E Y^4)^{1/2}\)。估计概率时将 \(s\) 归一化为一，设 \(Y_-=(-Y)_+\)，\(v=\E Y_-^2\)，\(p=\Pr(Y\le0)\)。此时正负两种取值均出现。由 Cauchy--Schwarz 及 Hölder 不等式，
+\[
+ \E Y_-^4\ge v^2/p,\qquad
+ \E Y_+^4\ge\frac{(1-v)^3}{(\E Y_+)^2}\ge\frac{(1-v)^3}{pv}.
+\]
+最后一步用了 \(\E Y_+=\E Y_-\le\sqrt{pv}\)。于是
+\[
+ 10p\ge v^2+(1-v)^3/v=3v+1/v-3\ge2\sqrt3-3.
+\]
+当 \(s=0\) 时两结论显然。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:closed} 的证明续]
+设 \(R\) 在 \(\mathcal D_{d,d}\) 上均匀分布。我们证明 \(\E D_R\ge1/64\)。可设 \(d\ge8\)，因为更低维时循环置换的界已经足够。沿用第~\ref{sec:columns} 节的坐标 \(i\)，记
+\[
+ b_j=(a_j-a_i)/a_i,\qquad Z=Z_R=\sum_j b_j(R_j-1),\qquad \eta^2=\E Z^2.
+\]
+此处 \(b_i=0\)，\(b_j\ge0\)，\(\E Z=0\)。将系数减去其平均值后即可用引理~\ref{lem:moment}。若 \(\eta\le11/50\)，利用
+\[
+       \psi(z)\ge {\bf1}_{\{z\le0\}}+z-(z_+)^4.
+\]
+在 \(z\le0\) 时这由 \(\{-z\}\le-z\) 得到，在 \(0<z<1\) 时由 \(\psi(z)=z\) 得到，在 \(z\ge1\) 时由正性得到。因此
+\[
+ \E D_R\ge\E\psi(Z)\ge(2\sqrt3-3)/10-10(11/50)^4>1/64 .
+\]
+
+若 \(\eta>11/50\)，则在 \(R_i=0\) 下取条件分布。该事件的概率为 \((d-1)/(2d-1)\)，其余坐标在 \(\mathcal D_{d-1,d}\) 上均匀分布。记 \(u=\sum_{j\ne i}b_j/(d-1)\)。在此条件下 \(Z=u+Y\)，其中 \(Y=\sum_{j\ne i}(b_j-u)R_j\) 的均值为零。引理~\ref{lem:moment} 对两种分布给出
+\begin{align*}
+ s^2&=\E(Y^2\mid R_i=0)=\frac{2d-1}{d-1}\sum_{j\ne i}(b_j-u)^2,\\
+ \eta^2&=\frac{2d}{d+1}\left(\sum_{j\ne i}(b_j-u)^2+\frac{d-1}{d}u^2\right)\le s^2+2u^2.
+\end{align*}
+由于 \(u\ge0\)，\(Z_+\) 的条件均值至少为 \(\max\{u,s/(2\sqrt{10})\}\ge\eta/\sqrt{42}\)。在该事件上 \(D_R\ge Z_+\)，所以
+\[
+       \E D_R\ge\frac{d-1}{2d-1}\frac{\eta}{\sqrt{42}}
+                >\frac{7}{15}\frac{11}{50\sqrt{42}}>1/64.
+\]
+代入~\eqn{excess} 即得结论。
+\end{proof}
+
+\section{光滑点处的余长度}\label{sec:local}
+以下在 \(\mathbb C\) 上工作。设 \(x\in X\) 为 \(d\) 维光滑闭点，\(R=\mathcal O_{X,x}\)，极大理想为 \(\mm\)。记 \(\mm\)-准素理想 \(I\) 的对数典范阈值为 \(\operatorname{lct}_x(I)\)。沿用 Zhuang~\cite[定义 3.2]{Zhuang} 的记号，分别以 \(\ell_{\mathrm{nklt}}(x,X;c)\) 和 \(\ell_{\mathrm{nlc}}(x,X;c)\) 表示在 \(\operatorname{lct}_x(I)\le c\) 和 \(\operatorname{lct}_x(I)<c\) 条件下的最小余长度。下标分别表示系数为 \(c\) 时不具有 Kawamata 对数终端性和不具有对数典范性。
+
+\begin{prop}\label{prop:local}
+对 \(t>0\) 有
+\begin{align}
+ \ell_{\mathrm{nklt}}(x,X;d/t)&=\min_{a>0}N_{<}(a,t)\ge L_d(t),\eld{nklt}\\
+ \ell_{\mathrm{nlc}}(x,X;d/t)&=\min_{a>0}N_{\le}(a,t)> L_d(t).\eld{nlc}
+\end{align}
+特别地，若 \(t\) 是正整数，则~\eqn{nklt} 的最小值为 \(\binom{t+d-1}{d}\)，仅 \(I=\mm^t\) 取到。系数为一时，两种最小值分别为 \(T_d\) 和 \(M_d\)。
+\end{prop}
+\begin{proof}
+回顾 de Fernex、Ein 和 Mustață~\cite[第 1 节]{dFEM} 以及 Zhuang~\cite[引理 3.4]{Zhuang} 的单项式归约。在局部坐标中可将 \(I\) 退化为同余长度的单项式理想 \(J\)，且 \(\operatorname{lct}_x(J)\le\operatorname{lct}_x(I)\)。可以先按最低总次数取初始形式，再对所得齐次理想取初始单项式理想。两次都是支集在该点的平坦退化，每一步均可用下半连续性。第一步对局部坐标作等比伸缩，第二步用一个权向量实现有限个相关次数上的单项式序。两步都可在模掉 \(I\) 中包含的某个固定高次极大理想幂后进行。
+
+记 \(J\) 的 Newton 多面体为 \(P\)。由 Howald 公式~\cite{Howald}，
+\[
+       \operatorname{lct}_x(J)^{-1}=\min\{u:u{\bf1}\in P\}.
+\]
+在该射线首次进入 \(P\) 的点处，支撑超平面可取法向量 \(a>0\)。这是因为 \(P\) 是上集且与每条坐标轴相交，而支撑值为正。若阈值的倒数至少为 \(t/d\)，则 \(N_{<}(a,t)\) 所计的点全部在 \(P\) 外。若严格大于 \(t/d\)，则 \(N_{\le}(a,t)\) 所计的点也全部在 \(P\) 外。这些格点模 \(J\) 的类线性无关，从而得到所需下界。这里允许 \(P\) 内部还有不属于 \(J\) 的单项式。
+
+反之，分别取所有满足 \(a\cdot v\ge t\bar a\) 或 \(a\cdot v>t\bar a\) 的单项式。这两个指数集均为补集有限的上集。第二种情形下其最小权严格大于 \(t\bar a\)，因为权有界的格点只有有限多个。因此 Newton 多面体满足所需的对角线条件，余长度恰好为相应计数。再用定理~\ref{thm:open} 即可。当 \(t\) 为正整数且~\eqn{nklt} 取等时，支撑法向量的各分量必须相同，故由余长度可知 \(J=\mm^t\)。上述退化保持最低次数，因此 \(I\subseteq\mm^t\)。再次比较余长度即可取等。
+\end{proof}
+
+按~\cite[引理 3.4 前]{Zhuang} 的记号，本命题中的两个最小值分别为 \(\bar\sigma_{d,t/d}\) 和 \(\sigma_{d,t/d}\)。第二个对应关系可由稍微放宽开单纯形的截断值得到，使原斜面计入且不引入更高权的格点。二维时有 \(\sigma_{2,m}=2m^2+2m+1\)，当 \(m>1\) 时加强了~\cite[引理 5.1]{Zhuang} 的下界。
+
+\section{截面判据}\label{sec:criterion}
+我们把 Zhuang 和 Suzuki 归约中涉及余长度的部分明确写出。配对、可动边界和奇点均沿用他们的约定。这里称一个 Picard 数为一的光滑 Fano 簇具有双有理超刚性，是指从它到任一 Mori 纤维空间的总空间的双有理映射都是同构。
+
+\begin{lemma}\label{lem:global}
+设 \(Y\) 是维数 \(d\ge1\) 的光滑射影簇，\(D\) 为有效有理除子，\(L\) 为线丛。假设对所有充分小的 \(\epsilon>0\)，除子 \(L-(K_Y+(1-\epsilon)D)\) 是 nef 且大的，并且 \((Y,(1-\epsilon)D)\) 在某个固定有限集外为 klt。记 \(h=h^0(Y,L)\)。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 若 \(h<M_d\)，则 \(\operatorname{lct}(Y;D)\ge1/2\)。
+\item 若 \(t>0\) 且 \(h<L_d(t)\)，则 \(\operatorname{lct}(Y;D)>d/(d+t)\)。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+由 Zhuang 的定理~\cite[定理 1.6]{Zhuang}，若支撑在该有限集上且长度至多为 \(h\) 的所有零维子概形的阈值都至少为 \(\lambda\)，则 \(\operatorname{lct}(Y;D)\ge\lambda/(1+\lambda)\)。取等要求存在阈值恰为 \(\lambda\) 的子概形。有限子概形的阈值是各支撑点处阈值的最小值，总长度至少等于每个局部长度。由命题~\ref{prop:local}，在 (i) 中各局部阈值至少为一，在 (ii) 中则严格大于 \(d/t\)。两结论即得。
+\end{proof}
+
+\begin{prop}\label{prop:criterion}
+设 \(X\subseteq\mathbb P^{n+r}\) 为维数 \(n\)、余维 \(r\ge1\)、指标为一的光滑非退化复 Fano 簇，且 \(-K_X\sim H=\mathcal O_X(1)\)。设 \(n\ge\max\{3r-2,2r+1\}\)，记 \(d=n-2r+1\)。在 \(X\) 的余维为 \(2r-1\) 的一般线性截面 \(Y\) 上记 \(h_j=h^0(Y,jH)\)。若
+\begin{equation}\eld{criterion}
+                    h_{2r}<M_d,\qquad h_{2r-1}<T_d ,
+\end{equation}
+则 \(X\) 具有双有理超刚性和 K-稳定性。
+\end{prop}
+\begin{proof}
+沿用~\cite[定理 1.2 的证明]{Zhuang} 和~\cite[第 4 节]{Suzuki} 的方法。由维数假设和 Barth--Larsen 定理，\(\operatorname{Pic}(X)=\Z[H]\)，且~\cite[引理 2.2]{Suzuki} 的分歧条件成立。因此可应用 Suzuki 的命题 3.1。对 \(s=1,2\)，数值等价于 \(bH^s\) 的有效循环在某个维数至多 \(rs-1\) 的闭集外的重数至多为 \(b\)。
+
+过任意指定点 \(x\in X\) 的余维 \(2r-1\) 的一般线性截面 \(Y\) 光滑，维数为 \(d\)，且 \(K_Y\sim(2r-2)H\)。其各 \(h_j\) 不依赖于这类截面的选择。事实上 Kodaira 消没与对偶性给出对任意 \(j\in\Z\) 和 \(0<i<n\) 均有 \(H^i(X,\mathcal O_X(jH))=0\)。如~\cite[引理 4.2]{Suzuki} 逐次取超平面截面即可。这还说明环境空间在给定次数上的满射性会传到 \(Y\)。
+
+取可动线性系 \(\mathcal M\subseteq |mH|\)，记 \(B=\mathcal M/m\)。回顾~\cite[定理 4.1 证明的第一步]{Suzuki}，对一般成员以及两个一般成员的真交应用循环的重数界，可得
+\begin{itemize}
+\item \((X,B)\) 在某个维数至多 \(r-1\) 的闭集外具有典范奇点，
+\item \((X,2B)\) 在某个维数至多 \(2r-1\) 的闭集外具有对数典范奇点。
+\end{itemize}
+对第二条，在第二个闭集外的一点取过该点的一般曲面截面。若该点为基点，则两成员的交在曲面上的局部长度至多为 \(m^2\)，且为完全交。由~\cite[定理 0.1]{dFEM}，其阈值至少为 \(2/m\)，再应用逆伴随。线性系的理想包含这两个成员生成的理想。第一条用所引步骤中的重数不超过一的判据。
+
+如上取过 \(x\) 的截面 \(Y\)。它与第二个例外闭集至多相交于有限多个点。在这些点和 \(x\) 之外，截取所用的线性系无基点，故在对数解消上应用 Bertini 定理可知一般的过点截面保持对数典范性。因此 \(D=2B|_Y\) 与 \(L=2rH|_Y\) 满足引理~\ref{lem:global} 的假设。事实上 \(D\sim_{\mathbb Q}2H|_Y\)，略微减小其系数后，正性条件中的差为 \(H\) 的正倍数。
+
+为明确起见，可取足够多的一般成员作平均来表示 \(2B|_Y\)，再应用引理的除子表述。在基理想的对数解消上，移动部分为一般成员，与例外除子和固定部分共同构成简单正规交叉。可使每个移动分量的系数都小于一。解消上各除子的固定消失阶与原线性系相同，因此从平均除子的对数典范性可推得线性系的相应结论。
+
+由~\eqn{criterion} 第一条与引理~\ref{lem:global}(i)，\((Y,B|_Y)\) 具有对数典范奇点。若 \((X,B)\) 在 \(x\) 非典范，其非典范点集的维数至多为 \(r-1<2r-1\)。按 Zhuang 在定理 1.2 的证明中对可动系使用截面引理~\cite[引理 3.10]{Zhuang} 的方式，\((Y,B|_Y)\) 必在 \(x\) 非对数典范，矛盾。于是每个这样的线性系均给出典范对。由~\cite[第 4 节]{Suzuki} 所用的 Noether--Fano 判据即得双有理超刚性。
+
+为证明 K-稳定性，任取有效除子 \(A\sim_{\mathbb Q}H\)。由余维一循环的重数界，除某个维数至多为 \(r-1\) 的集合外，有 \(\operatorname{mult}_z A\le1\)，从而具有对数典范性。在同样的过点截面上取 \(D=A|_Y\)，\(L=(2r-1)H|_Y\)，再次满足引理~\ref{lem:global} 的假设。由~\eqn{criterion} 第二条及 \(L_d\) 的连续性，可取与 \(A,x\) 无关的 \(0<t<d\) 使 \(h_{2r-1}<L_d(t)\)。引理~\ref{lem:global}(ii) 及沿截面的逆伴随给出
+\[
+     \alpha(X)=\inf_{A\sim_{\mathbb Q}H,\ A\ge0}\operatorname{lct}(X;A)
+                    \ge\frac d{d+t}>\frac12 .
+\]
+由 Stibitz 和 Zhuang 的判据~\cite[定理 1.2]{SZ} 得到 K-稳定性。
+\end{proof}
+
+\section{适用的维数范围}\label{sec:range}
+\begin{proof}[定理~\ref{thm:Fano} 的证明]
+令 \(d=n-2r+1\)。截面 \(Y\) 位于 \(\mathbb P^{n-r+1}\) 内。由满射性以及乘以非零一次式得到的单射，
+\begin{equation}\eld{ambient}
+                 h_{2r-1}\le h_{2r}\le\binom{n+r+1}{2r}.
+\end{equation}
+若 \(n\ge5r\)，则 \(n+r+1\le2d-1\) 且 \(2r<d-1\)。因此~\eqn{ambient} 的右端严格小于 \(T_d=\binom{2d-1}{d-1}\)，足以推出~\eqn{criterion} 的两条不等式。
+
+为得到更精确的常数，记 \(c=n/r\)，\(k=n-2r=d-1\)，并令
+\[
+ g(c)=(c+1)\log(c+1)-(c-1)\log(c-1)-(c-1)\log4 .
+\]
+在 \([9/2,5]\) 上导数 \(\log((c+1)/(4(c-1)))\) 为负，且 \(g\) 在左、右端点分别为正、负。根位于 \(4.6480\) 与 \(4.6481\) 之间。例如在 \(c=p/q\) 时，比较 \((p+q)^{p+q}\) 与 \(4^{p-q}(p-q)^{p-q}q^{2q}\) 即可检验符号。
+
+设 \(c_*\le c<5\)，故 \(r\ge2\)，\(k\ge5\)。由 Stirling 估计~\cite{Robbins}，
+\begin{align*}
+ \frac{\binom{n+r+1}{2r}}{T_d}
+  &=\frac{n+r+1}{n-r+1}\frac{k+1}{2k+1}
+                       \frac{\binom{n+r}{2r}}{\binom{2k}{k}}\\
+  &\le\frac{n+r+1}{n-r+1}\frac{k+1}{2k+1}
+     \sqrt{\frac{(c+1)(c-2)}{4(c-1)}}
+                           \exp\left(rg(c)+\frac1{6k}\right).
+\end{align*}
+事实上，使用 \(1/(12j+1)<\log(j!)-\log(\sqrt{2\pi j}(j/e)^j)<1/(12j)\)，可知分子中二项式系数的 Stirling 主项在对数尺度上的修正为负，分母中的修正至少为 \(-1/(6k)\)。由 \(g(c)\le0\)，上述上界至多为
+\[
+               \frac{11}{7}\cdot\frac6{11}\cdot
+                \sqrt{\frac{18}{16}}\cdot e^{1/30}<1.
+\]
+其中根号内的表达式在该区间上递增。严格比较得证。另一方面，固定 \(9/2<c<c_*\) 时，沿 \(n/r\to c\) 且 \(r\to\infty\) 的整数对，双边 Stirling 估计说明上述比值呈指数增长。
+
+最后，若 \(r=2,\ n=9\)，则 \(d=6,\ T_6=462,\ \tau_6=141\)。由第~\ref{sec:columns} 节，
+\[
+                 h_4\le\binom{12}{4}=495<533\le M_6 .
+\]
+为估计 \(h_3\)，取 \(Y\) 的一般超平面截面，其维数为五。四次截面限制到该截面上的像维数至少为 \(\binom94=126\)，因为给出到 \(\mathbb P^5\) 的支配投影的六个一次式的四次单项式线性无关。限制映射的核维数为 \(h_3\)，故 \(h_3\le369<T_6\)。应用命题~\ref{prop:criterion} 即得定理。
+\end{proof}
+
+\section{对角线上的整点}\label{sec:integral}
+当 \(t=ds\) 时，第~\ref{sec:columns} 节使用的列数为 \(T_{d,s}/s\)。沿用扰动 \(a_j=1-\varepsilon^j\)，可得
+\begin{equation}\eld{lexall}
+            M_{d,s}\le 1+\sum_{j=1}^d T_{j,s}.
+\end{equation}
+事实上，在总次数为 \(ds\) 的点中，除中心 \(s{\bf1}\) 外，首个有别于 \(s\) 的坐标必须大于 \(s\)。若包括该坐标在内尚余 \(j+1\) 个坐标，从该坐标减去 \(s+1\) 可知共有 \(\binom{(s+1)j-1}{j}=T_{j,s}\) 种取法，其中 \(j\ge1\)。
+
+对 \(d\le3\) 及任意 \(s\)，式~\eqn{lexall} 其实都是等式。令 \(p=v-s{\bf1}\)，其中 \(|v|=ds\)。每对同时出现的非零向量 \(p,-p\) 在~\eqn{excess} 中至少贡献一，扰动恰收进其中一个。中心贡献一。在三维中，其余向量都有一个坐标大于 \(s\)，另两个坐标严格为负。循环置换的每个轨道含三个向量，和为零，故至少贡献一。扰动仍恰收进每个轨道的一个向量。
+
+记 \(\alpha_s=s^s/(s+1)^{s+1}\)。由于 \(T_{j,s}=\frac{s}{s+1}\binom{(s+1)j}{j}\)，Stirling 估计对 \(s\ge1,\ j\ge2\) 一致地给出
+\[
+          T_{j-1,s}/T_{j,s}=\alpha_s\big(1+O(1/j)\big).
+\]
+从含 \(s+1\) 个元素的新块中再取一个元素，便知上述比值至多为 \(1/(s+1)\)。又有 \(T_{1,s}=s\)。故~\eqn{lexall} 右侧与 \(T_{d,s}\) 之比为 \(1+O(1/s)\)。固定 \(s\)，由几何级数控制可知该比值趋于 \(1/(1-\alpha_s)\)。若 \(d,s\to\infty\)，只计 \(T_{d-1,s}/T_{d,s}\) 就能将超出一的部分估准至 \(O(s^{-2})\)，而 \(s\alpha_s\to1/\mathrm e\)。这就证明了~\eqn{large} 的上界。
+
+\subsection{系数的偏差能有多大}
+以下估计使用系数的几何平均。为使论证独立完整，我们在此证明配套稿《理想乘积的余长度与 Lech 不等式》中求和公式的单纯形特例。相关的工作中，Liu、Yau 与 Zuo~\cite{LYZ} 以及 Leng、Lu、Tong 与 Zhu~\cite{LLTZ} 研究各坐标严格为正的格点计数或 Riesz 均值的上界。这里保留原点及所有坐标面。
+
+\begin{lemma}\label{lem:geo}
+若 \(a>0,\ u>0\)，且 \(A=(\prod_i a_i)^{1/d}\)，则
+\begin{equation}\eld{prod}
+      \#\{v\in\N^d:a\cdot v<u\}\ge B_d(u/A).
+\end{equation}
+若 \(\bar a=1\) 且 \(N_{\le}(a,ds)\le (1+C/s)T_{d,s}\)，则
+\begin{equation}\eld{compact}
+   \sum_i(a_i-1-\log a_i)\le 2C/s,\quad
+   \min_i a_i\gg_C1,\quad \sum_i(a_i-1)^2\ll_C1/s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+记 \(c(n,j)\) 为 \(n!B_n(x)\) 中 \(x^j\) 的系数。在 \(q\) 维中，令 \(w>0\)，用 \(A_j(w)\) 表示 \(\prod_{i\in J}w_i^{-1}\) 在所有大小为 \(j\) 的子集 \(J\) 上的平均，包括空积。先证
+\begin{equation}\eld{riesz}
+ \sum_{v\in\N^q}(u-w\cdot v)_+
+     \ge \frac1{(q+1)!}\sum_{j=0}^q c(q+1,j+1)A_j(w)u^{j+1}.
+\end{equation}
+
+在大小为 \(j\) 的坐标面上，均匀随机选取坐标顺序，按这一顺序将 \(x\ge0\) 取整为
+\[
+  Y_i(x)=\left\lfloor U+\sum_{k\le i}x_k\right\rfloor
+           -\left\lfloor U+\sum_{k<i}x_k\right\rfloor ,
+      \qquad U\sim\operatorname{Unif}[0,1).
+\]
+再将坐标放回原位。令 \(D_j(f)\) 为 \(\int\E f(Y(x))\,dx\) 在上述各面上的平均，约定 \(D_0(f)=f(0)\)。对有限支撑的格点数据，\(D_j\) 是恰有 \(0,\ldots,j\) 个非零坐标各层上函数和的线性组合，最后一层的系数为 \(1/\binom qj\)。事实上，写 \(x=n+v\)，其中 \(n\) 为整数向量且 \(0\le v_i<1\)。则 \(Y(x)=n+Y(v)\)，而 \(Y(v)\) 只取零和一。给定输出后，当且仅当 \(Y(v)\) 在输出为零的坐标上都为零时，有唯一的 \(n\) 产生该输出。对顺序和面取平均即得结论。
+
+因此存在与 \(f\) 无关的系数 \(b_j\)，使 \(\sum_{v\in\N^q}f(v)=\sum_j b_jD_j(f)\)。代入 \(f(x)=(l-\sum_i x_i)_+\)，其中 \(l\) 为正整数。取整后坐标和是原坐标和的上取整或下取整，且 \(\E Y=x\)，所以 \(\E f(Y)=f(x)\)。由此
+\[
+    B_{q+1}(l)=\sum_{j=0}^q b_j\frac{l^{j+1}}{(j+1)!},\qquad
+      b_j=\frac{(j+1)!\,c(q+1,j+1)}{(q+1)!}>0 .
+\]
+左端计数的是和小于 \(l\) 的非负整数 \((q+1)\) 元组。对于 \(f(x)=(u-w\cdot x)_+\)，Jensen 不等式给出 \(\E f(Y)\ge f(x)\)。平均积分为 \(A_j(w)u^{j+1}/(j+1)!\)，故~\eqn{riesz} 成立。
+
+沿第 \(i\) 个方向按列计数，在其余 \(d-1\) 个坐标上用~\eqn{riesz}，再除以 \(a_i\)。对 \(i\) 取平均。每个 \(j\) 元子集中的任一元素都能作为指定元素，得到下界
+\[
+            \frac1{d!}\sum_{j=1}^d c(d,j) A_j(a)u^j\ge B_d(u/A)
+\]
+其中最后一步用了算术平均与几何平均不等式。最后设 \(\bar a=1\)，从而 \(A\le1\)。当 \(v\ge ds\) 时，对数导数 \(v B_d'(v)/B_d(v)\) 至少为 \(ds/(s+1)\)。比较 \(ds\) 与 \(ds/A\) 两处可得
+\[
+             -d\log A\le (1+1/s)\log(1+C/s)\le 2C/s .
+\]
+这就是~\eqn{compact} 的第一个不等式。每个加项都非负，在 \((0,\infty)\) 两端趋于无穷，在一处有二阶零点，故另两个估计也成立。
+\end{proof}
+
+\section{均匀弱分拆与独立几何变量}\label{sec:slice}
+本节固定正整数 \(s\)。取~\eqn{varproblem} 中的 \(G_i\)，其均值为 \(s\)，方差为 \(s(s+1)\)。对满足 \(ds+j\ge0\) 的整数 \(j\)，记 \(R^{(j)}\) 在 \(\mathcal D_{d,ds+j}\) 上均匀分布。它的分布正是 \((G_1,\ldots,G_d)\) 在给定总和后的条件分布。记 \(d_{\mathrm K}\) 为两个分布函数之差的绝对值的上确界。
+
+\begin{lemma}\label{lem:slice}
+固定 \(J\ge0\)。对任意长度为 \(d\) 的实向量 \(a\)，可以选取实数 \(b\)，使
+\begin{equation}\eld{allowed}
+  \min_i a_i\le b\le\max_i a_i,\qquad
+           \sqrt d\,|b-\bar a|\le\|a-\bar a{\bf1}\|_2
+\end{equation}
+并且当 \(d\to\infty\) 时，对 \(a\) 一致地有
+\begin{equation}\eld{decond}
+ \max_{|j|\le J} d_{\mathrm K}\left(
+      a\cdot R^{(j)},\ b(ds+j)+\sum_{i=1}^d(a_i-b)G_i\right)=o(1).
+\end{equation}
+\end{lemma}
+
+一律取 \(b=\bar a\) 可能失效。令 \(a=e_1,\ j=0\)，则独立变量一侧为 \(G_1+s-d^{-1}\sum_iG_i\)。在阈值零处，\(G_1=0\) 贡献的概率约有一半落在阈值之上，而 \(R^{(0)}_1=0\) 的概率全部计入。这可由其余 \(d-1\) 个变量的中心极限定理看出。引理允许在本例中取 \(b=0\)。
+
+\begin{proof}
+对固定的 \(d,J\)，设 \(ds\ge J\)。将~\eqn{decond} 左侧先对满足~\eqn{allowed} 的 \(b\) 取下确界，再对 \(a\) 取上确界，记为 \(\delta_{d,J}\)。令
+\[
+                  \delta=\sup_{J\in\N}\limsup_{d\to\infty}\delta_{d,J}.
+\]
+我们要对每个固定的 \(J\) 证明 \(\limsup_d\delta_{d,J}\le\delta/(s+1)\)。取趋近该上极限的一列向量。常向量时误差为零，故可通过平移和正比例缩放使 \(\sum_i a_i=0,\ \sum_i a_i^2=1\)。按绝对值递减排列，取子列使每个固定 \(i\) 都有 \(a_i\to c_i\)。于是 \(\sum_i c_i^2\le1\)。
+
+\emph{共同弱极限。} 对每个固定的 \(j\)，\(a\cdot R^{(j)}\) 和 \(\sum_i a_iG_i\) 均依分布收敛至
+\begin{equation}\eld{weak}
+     X=\sum_{i\ge1} c_i(G_i-s)
+          +\sqrt{s(s+1)\left(1-\sum_{i\ge1}c_i^2\right)}\,Z ,
+\end{equation}
+其中 \(Z\) 是独立标准正态变量，级数在 \(L^2\) 中收敛。下面同时说明各阶矩的收敛。对独立和，在零点展开矩母函数的对数。单个中心化几何变量的每个 \(k\) 次系数都乘以 \(\sum_i a_i^k\)。二次幂和为一。对 \(k>2\)，从第 \(h+1\) 项开始的尾和绝对值至多为 \((h+1)^{-(k-2)/2}\)，因为 \(|a_{h+1}|\le(h+1)^{-1/2}\)。故系数趋于~\eqn{weak} 对应的系数。中心化后矩母函数的对数在零附近解析，且从二次项开始。对各 \(c_i\) 的相应级数求和，在零附近绝对收敛。同一估计还给出~\eqn{weak} 中部分和在零的某邻域内一致有界的指数矩，故可由一致可积性确定极限的矩母函数。
+
+对弱分拆，使用引理~\ref{lem:moment} 证明中的生成函数，取 \(q=d,\ l=ds+j\)。在展开变量 \(u\) 的 \(k\) 次项中，只有 \(b\le k\) 时的 \(h_b(e^{ua_1}-1,\ldots,e^{ua_d}-1)\) 起作用。这些项的 \(k\) 次系数为至多 \(k\) 阶幂和的固定多项式，因而关于 \(d\) 一致有界。因子 \(f_b\) 趋于 \(s^b\)，而后者正是独立和展开式的因子
+\[
+ \prod_{i=1}^d \big(1-s(e^{ua_i}-1)\big)^{-1}
+       =\sum_{b\ge0}s^b h_b(e^{ua_1}-1,\ldots,e^{ua_d}-1).
+\]
+所以各阶矩都有相同的极限。二阶矩有界给出紧性，更高偶数阶矩的一致有界性允许将矩传递到任意弱极限，极限律则由矩母函数唯一确定。这就给出弱收敛。
+
+若 \(X\) 无原子，则按有限个分位点分段可知分布函数一致收敛，取 \(b=0\) 即可。高斯部分非零或有无穷多个非零 \(c_i\) 时都属于这种情况。事实上，在后一种情况下，给定任意有限前缀后，一个指定值的概率仍至多为 \(1/(s+1)\)，只需在尾部保留一个非零系数的变量，给定其余变量。这个条件概率上界对所有前缀事件均成立，故可延拓到它们生成的整个 \(\sigma\) 代数。若指定值有正概率，取条件事件为该事件自身即得矛盾。
+
+\emph{含原子的情形。} 这时恰有 \(c_1,\ldots,c_r\) 非零，其中 \(r\ge1\) 固定，平方和为一。其余系数的范数为 \(o(1)\)。固定 \(H\ge1\)，先将前 \(r\) 个坐标限制在 \(x\in\{0,\ldots,H\}^r\)。在每种弱分拆分布下，它们的联合分布趋于相应的 \(G_i\) 的分布，因为对固定的 \(x,j\)，概率为
+\[
+ \frac{\binom{ds+j-|x|+d-r-1}{d-r-1}}
+      {\binom{ds+j+d-1}{d-1}}
+       \longrightarrow (s+1)^{-r}\beta_s^{-|x|}.
+\]
+先令 \(d\to\infty\) 再令 \(H\to\infty\)，被略去的概率一致趋于零。给定 \(x\) 后，余下弱分拆的偏移量为 \(j'=j+rs-|x|\)，绝对值不超过 \(J'=J+r(s+H)\)。对余下 \(d-r\) 个系数及范围 \(J'\)，选取同一个近最优的 \(b\)，使误差至多为 \(\delta_{d-r,J'}+1/d\)。余下系数的均值为 \(O(1/d)\)，故由尾部范数界得 \(\sqrt d\,|b|=o(1)\)。因此当 \(d\) 足够大时，原向量满足~\eqn{allowed}。
+
+两侧都给定 \(x\) 后，前部的确定性贡献相同，余下比较正是刚才对 \(j'\) 所作的选择。两个条件分布均集中到 \(\sum_{i\le r}c_i(x_i-s)\)。弱分拆一侧只需将余下系数中心化，使用引理~\ref{lem:moment} 证明中对一般 \(l,q\) 成立的方差公式，另一侧直接用独立性。取逼近最大误差的阈值和偏移量，并取子列使阈值在扩充实轴上收敛。唯有极限值等于这一阈值的前部取值才可能产生不消失的误差。固定前部除一个几何变量外的其余变量可知，这些取值的总极限概率至多为 \(1/(s+1)\)。所以上极限至多为 \(\delta/(s+1)\) 加上略去的概率。令 \(H\to\infty\)，再对 \(J\) 取上确界，得到 \(\delta=0\)。
+\end{proof}
+
+\subsection{变分公式}
+\begin{proof}[定理~\ref{thm:limit} 中固定 \(s\) 部分的证明]
+记 \(\beta=\beta_s\)。证明上界时，固定~\eqn{varproblem} 中的 \(r,w\)，取前 \(r\) 个系数为 \(1+w_i\)，其余为一。给定 \(x\in\N^r\)，令 \(z_x=\sum_i w_i(x_i-s)\)。可补全的方式数为
+\[
+       \binom{ds-|x|-\lceil z_x\rceil+d-r}{d-r},
+\]
+若余下允许的次数为负则计为零。除以 \(T_{d,s}\) 并令 \(d\to\infty\)，对固定 \(x\) 得
+\[
+                  \beta(s+1)^{-r}\beta^{-|x|-\lceil z_x\rceil}.
+\]
+事实上，记 \(k=|x|+\lceil z_x\rceil\)，用阶乘约分可知上面的补全数与 \(\binom{(s+1)d}{d}\) 之比趋于 \((s+1)^{-r}\beta^{-k}\)。当 \(k\ge0\) 时，\(k\) 每增加一，计数乘以的因子至多为 \(ds/(ds+d-r)\)，当 \(d\) 足够大时一致小于一并与一隔开。又有 \(k\ge\min_i(1+w_i)|x|-s\sum_iw_i\)，从而得到可求和的控制。对 \(x\) 求和，由~\eqn{varproblem} 得上界。
+
+证明下界时，取满足 \(\bar a=1\) 的极小向量。由~\eqn{lexall} 与~\eqn{compact}，所有坐标都在 \((0,\infty)\) 的固定紧子区间内，且 \(\|a-{\bf1}\|_2\) 有界。固定 \(J\)，按引理~\ref{lem:slice} 选取 \(b\)。令 \(w_i=a_i/b-1\)，\(X_w=\sum_i w_i(G_i-s)\)。由~\eqn{allowed}，各 \(w_i\) 位于 \((-1,\infty)\) 的固定紧子区间中，\(\sum_i w_i^2\) 有不依赖于 \(d,J\) 的上界。在次数 \(ds+j\) 这一层，对~\eqn{decond} 取阈值 \(ds\)，得
+\[
+ \Pr(a\cdot R^{(j)}\le ds)=\Pr(X_w\le-j)+o(1),\qquad
+             |\mathcal D_{d,ds+j}|/T_{d,s}\to\beta^j/s .
+\]
+层大小的比值从 \(j=0\) 开始逐次相乘即可得到。舍去其他层，便有
+\[
+       \frac{M_{d,s}}{T_{d,s}}
+              \ge \frac1s\sum_{j=-J}^J\beta^j\Pr(X_w\le-j)+o(1).
+\]
+负方向尾和按几何级数衰减。选取 \(\gamma>1\)，使所有 \(\gamma w_i\) 仍位于 \((-1,\infty)\) 的某个固定紧子区间内。在此范围内，函数 \(\log\E\beta^{-w(G_1-s)}\) 光滑，且在零处有二阶零点。由独立性可知 \(\E\beta^{-\gamma X_w}\ll_s1\)，故正方向尾和为 \(O_s(\beta^{-(\gamma-1)J})\)。补全级数有
+\[
+     \frac1s\sum_{j\in\Z}\beta^j\Pr(X_w\le-j)
+         =\beta\,\E\beta^{-\lceil X_w\rceil}\ge\mathcal V_s .
+\]
+先令 \(d\to\infty\)，再令 \(J\to\infty\)。当 \(s=1\) 时的上下界来自定理~\ref{thm:closed}。
+\end{proof}
+
+例如，在 \(s=1\) 时，扰动构造的渐近最优性等价于下列不等式
+\[
+       \E\, 2^{-\lceil\sum_i w_i(G_i-1)\rceil}\ge 2/3
+          \qquad (r\ge1,\quad w\in(-1,\infty)^r).
+\]
+此等价关系针对首项常数。即使证明了该不等式，也还需另行确定各个有限维数下的 \(M_d\)。
+
+\begin{cor}\label{cor:diffuse}
+固定 \(s\)。若权重不全相等，且
+\[
+       \max_i|a_i-\bar a|=o\big(\|a-\bar a{\bf1}\|_2\big)
+             \qquad(d\to\infty),
+\]
+则 \(N_{\le}(a,ds)/T_{d,s}\ge 1+1/(2s)-o(1)\)。在上述假设下这个下界是渐近最优的。
+\end{cor}
+\begin{proof}
+只需考虑计数比有界的子列。归一化使 \(\bar a=1\)。由~\eqn{compact}，可取子列使 \(\|a-{\bf1}\|_2\to u<\infty\)。在每个固定的偏移量处，对归一化偏差应用~\eqn{weak}，极限为均值零、方差 \(s(s+1)\) 的正态分布。故中心层被计入的比例为 \(1/2+o(1)\)。对固定 \(j>0\)，由对称性可知在 \(+j\) 层计入的比例和在 \(-j\) 层漏掉的比例极限相同。若 \(u=0\)，二者均趋于零。前一层较大，而从次数 \(ds\) 向下相邻层大小之比至多为 \(ds/(ds+d-1)\)，因此下方远处的各层相对大小之和按几何级数衰减。这就证明了下界。取等量的 \(1+d^{-2}\) 和 \(1-d^{-2}\) 作为系数，必要时再加一个 \(1\)，则其他各层不受影响，恰好达到该极限。
+\end{proof}
+
+\section{零均值变量的取整误差}\label{sec:rounding}
+现在允许对角线坐标 \(s\) 增长。即使列长的波动与取整误差处于同一尺度，下述引理也能控制该误差。
+
+\begin{lemma}\label{lem:saw}
+若实随机变量 \(X\) 有对数凹概率密度且 \(\E X=0\)，则
+\begin{equation}\eld{saw}
+         \frac1{\mathrm e}\le \E\{X\}\le1-\frac1{\mathrm e}.
+\end{equation}
+两个常数均最优。
+\end{lemma}
+
+\begin{proof}
+由于小数部分函数在指定均值处不连续，我们给出局部化论证。以下使用~\cite[定理 2.7、定理 3.3 和命题 3.6]{SW} 中的标准事实。取边缘分布保持对数凹性，实直线上对数凹概率律的弱极限要么是点质量，要么有对数凹密度。沿半直线积分可知分布函数 \(F\) 和生存函数均对数凹。因此
+\[
+ \log F(0)\ge\E\log F(X)=-1,\qquad
+                 1/\mathrm e\le F(0)\le1-1/\mathrm e,
+\]
+其中另一侧由反射得到。这里 \(F(X)\) 在 \([0,1]\) 上均匀分布。
+
+截断后重新中心化即可归结到支撑于某个固定紧区间的密度，因为原分布在整数处没有原子。假设上界在某个这样的区间中不成立。取趋近上确界的一列零均值对数凹密度，可取弱收敛子列。极限若是点质量，则只能集中于零。但有
+\[
+                \left|\E\{X\}-F(0)\right|\le\E|X|,
+\]
+这是因为 \(|\{x\}-{\bf1}_{\{x<0\}}|\le|x|\)。此时右端将趋于零，矛盾。于是极限有密度，小数部分的积分可传递至极限。在所有极大者中，再使固定区间上的 \(\int F(t)^2\,dt\) 最大。同一紧性论证保证可以做到。这个辅助目标关于概率律严格凸。
+
+下面使用 Fradelizi 和 Gu\'edon~\cite{FG} 的局部化思想作一维扰动。在所选密度的支撑内部写成 \(f=\exp(-V)\)，其中 \(V\) 凸。若 \(V\) 不是仿射函数，可在内部选取一个紧子区间，使 \(V\) 的分布意义二阶导数在其上有有限正质量。记该测度在子区间上的限制为 \(\mu\)，令 \(W(x)=\int(x-t)_+\,d\mu(t)\)。则 \(W\) 在支撑上有界，\(W\) 与 \(V-W\) 均凸，且 \(1,x,W\) 线性无关。选取非零的 \(h=a+bx+cW(x)\)，使之在 \(L^2(f\,dx)\) 中与 \(1,x\) 正交。当 \(\epsilon>0\) 充分小时，两个密度 \(f(1\pm\epsilon h)\) 具有同样的总质量和均值，并且都是对数凹的。事实上
+\[
+              (x,y)\longmapsto\log(1\pm\epsilon(a+bx+cy))-y
+\]
+在包含 \(W\) 图像的有界矩形上联合凹，且关于 \(y\) 递减。代入 \(y=W(x)\) 后再减去 \(V-W\)，即得所需凹性。两个概率律的平均是原极大者，故二者都必须使线性目标最大。这与辅助目标的严格凸性矛盾。
+
+只需对区间上的指数型密度验证两侧不等式。反射后可设 \(f\) 在支撑 \([-a,b]\) 上单调不增，其中 \(a,b>0\)。记 \(D=f(-a+)\)。生存函数对数凹，在零处取切线得 \(1-F(-a+t)\le e^{-Dt}\)，其中 \(t\ge0\)。积分得 \(a\le 1/D\)。又由 \(F\) 在支撑上的凹性可知 \(F(0)\ge\E F(X)=1/2\)。
+
+令 \(P(x)=\{x\}(1-\{x\})/2\)，则 \(0\le P\le1/8\)，且在非整数处 \(P'(x)=1/2-\{x\}\)。分部积分时计入密度在 \(b\) 处向下的跳跃，得到
+\[
+   \tfrac12+D(P(-a)-1/8)\le \E\{X\}
+                             \le\tfrac12+D P(-a).
+\]
+若 \(a\ge1\)，这两个界都在 \([3/8,5/8]\) 中。若 \(a\le1\)，则用
+\[
+   \E\{X\}=F(0)-\E\lfloor X_+\rfloor\le F(0)\le1-1/\mathrm e .
+\]
+若 \(1/4\le a\le1\)，分部积分所得下界给出 \(\E\{X\}\ge1/2-(a-1/2)^2/(2a)\ge3/8\)。若 \(0<a<1/4\)，则 \(\E X_+=\E X_-\le a F(0)\)，给出下界 \((1-a)F(0)\ge3/8\)。这排除了上述矛盾假设。由于在非整数处 \(\{x\}+\{-x\}=1\)，反射可得一般密度的另一侧不等式。取均值为一的指数变量 \(E\)，令 \(X=\pm\epsilon(E-1)\)，并使 \(\epsilon\downarrow0\)，即知两个常数最优。
+\end{proof}
+
+\subsection{两个参数同时增长}
+\begin{proof}[定理~\ref{thm:limit} 的其余部分]
+取满足 \(\bar a=1\) 的极小向量，记 \(a_*=\min_i a_i\)，\(b=(a-{\bf1})/a_*\)。由~\eqn{compact}，\(\sum_i b_i=0\) 且 \(\|b\|_2=O(s^{-1/2})\)。令 \(R\) 在 \(\mathcal D_{d,ds}\) 上均匀分布，则~\eqn{excess} 给出
+\[
+             s\left(\frac{M_{d,s}}{T_{d,s}}-1\right)
+                  \ge \E\psi(b\cdot R).
+\]
+若 \(b=0\)，期望为一。取子列后，可设 \(b\ne0\) 并分以下两种情况。
+
+\emph{\(s\|b\|_2\) 有界。} 在含 \(d\) 个坐标的概率单纯形上均匀选取 \(P\)，再按概率 \(P\) 独立抽取 \(ds\) 个标签。出现次数向量与 \(R\) 同分布，这是由单纯形积分公式
+\[
+           \E\prod_i P_i^{v_i}=\frac{(d-1)!\prod_i v_i!}{(d-1+|v|)!}
+\]
+乘以多项式系数得到的。该积分可逐次使用贝塔积分计算。令 \(Y=ds\, b\cdot P\)，则有
+\[
+ \E Y=0,\quad \sigma^2=\E Y^2=\frac{d s^2}{d+1}\|b\|_2^2,\qquad
+ \E(b\cdot R-Y)^2\le ds\,\E\sum_iP_i b_i^2=s\|b\|_2^2 .
+\]
+最后一个估计来自条件抽样方差。由~\cite[命题 3.1、5.2]{SW}，线性像 \(Y\) 具有对数凹密度，上界为 \(1/\sigma\)。因此 \((b\cdot R-Y)/\sigma\) 依概率趋于零，且 \(\sigma\) 有界。在 \([-K\sigma,K\sigma]\) 内，\(Y\) 距某个整数不超过 \(\epsilon\sigma\) 的概率为 \(O_K(\epsilon)\)，即便 \(\sigma\to0\) 也一致成立。落在此区间外的概率至多为 \(K^{-2}\)。排除这些例外及 \(|b\cdot R-Y|>\epsilon\sigma\) 后，两次取整的误差相差至多 \(\epsilon\sigma\)。先令两个参数增长，再令 \(\epsilon\downarrow0,\ K\to\infty\)，即得
+\[
+              \E\psi(b\cdot R)=\E\{Y\}+o(1)\ge1/\mathrm e-o(1)
+\]
+其中使用了引理~\ref{lem:saw}。
+
+\emph{无界尺度。} 设在所取子列上 \(s\|b\|_2\to\infty\)。我们证明 \(b\cdot R\) 模一趋于均匀分布。与前面一样，\(R\) 的分布是几何变量向量在 \(\sum G_i=ds\) 下的条件分布。由 Stirling 估计，该事件的概率为
+\[
+     P_0=\binom{(s+1)d-1}{d-1}(s+1)^{-d}\beta_s^{-ds}
+                          \asymp \frac1{s\sqrt d}
+\]
+对固定非零整数 \(k\)，令 \(x_i=2\pi k b_i\)。对条件事件作 Fourier 反演并求几何级数，得到
+\[
+  \left|\E e^{2\pi\mathrm i k b\cdot R}\right|
+   \le\frac{1}{2\pi P_0}\int_{-\pi}^{\pi}
+     \prod_{i=1}^d
+        \left(1+4s(s+1)\sin^2((\theta+x_i)/2)\right)^{-1/2}d\theta .
+\]
+由于 \(\max_i |x_i|=o(1)\)，幂号内的各项至少为 \(1+c s^2(\theta+x_i)^2\)，其中 \(c>0\) 为绝对常数。取乘积的一半幂次，得到上界
+\[
+ \left(1+c s^2\sum_i(\theta+x_i)^2\right)^{-1/4}
+         \le (1+c s^2\|x\|_2^2)^{-1/4}=o(1),
+\]
+这里用到 \(\sum_i x_i=0\)。对另一半用 H\"older 不等式，积分至多为
+\[
+           \int_{\R}(1+c s^2 u^2)^{-d/4}\,du\ll \frac1{s\sqrt d}
+               \qquad(d\ge4).
+\]
+最后一个估计可按 \(\sqrt c\,s|u|\le1\) 及其补集分别积分，前者用高斯界，后者用幂次界。于是每个非常数 Fourier 系数都趋于零。三角多项式逼近给出圆周上的弱收敛，而 \(\psi\) 唯一的不连续点在均匀分布下测度为零。故 \(\E\psi(b\cdot R)\to1/2\)。两种情况均得到了所需下界，结合~\eqn{lexall} 的上界即证。
+\end{proof}
+
+本文计数留下的主要问题是一般维数下 \(M_d\) 的精确值。第~\ref{sec:columns} 节的扰动构造提示，是否 \(1+\sum_{j=1}^d T_j\) 总是最小值仍值得研究。本文估计尚不能判定这一点。
+
+\appendix
+\section{低维情形的精确剖分}\label{app:sub}
+本附录的计算机辅助证明只用整数运算。截面判据和定理~\ref{thm:Fano} 的证明均不依赖本附录。
+
+\begin{prop}\label{prop:fan}
+当 \(5\le d\le 8\) 时，\(M_d=1+\sum_{j=1}^d T_j\)。
+\end{prop}
+
+\subsection{有限个分割超平面}
+记 \(\mathcal P_d=\{v-{\bf1}:v\in\mathcal D_{d,d}\}\)。由~\eqn{excess} 和第~\ref{sec:columns} 节的扰动构造，只需验证
+\begin{equation}\eld{torus}
+    \sum_{p\in\mathcal P_d}\psi(p\cdot b)\ \ge\ R_d,
+    \qquad R_d=1+\sum_{j=1}^{d-1}T_j,\quad b\in(\R/\Z)^d .
+\end{equation}
+应用时取 \(b=a/a_i\bmod\Z^d\)。由于 \(\psi\) 在每个整数处取左右极限中较大的一个，左侧之和是上半连续函数。因此只需在稠密开集上证明下界。可设各坐标互异，圆周上各相邻间隔互异，并且对 \(\mathcal P_d\) 中的每个 \(p\ne0\)，\(p\cdot b\) 都不是整数。
+
+坐标置换保持向量族不变，且每个 \(p\) 的坐标和为零，故坐标共同平移也保持总和不变。按圆周次序排列坐标，把第一个点平移到零。记第 \(j\) 点到下一点的间隔为 \(g_j\)，最后一个间隔回到零。于是 \(|g|=1\)，且
+\[
+   b_i=\sum_{j<i} g_j,\qquad
+   p\cdot b=F_p(g)=\sum_{j=1}^d\left(\sum_{i>j}p_i\right)g_j
+\]
+这里 \(b_i\) 取上述代表元。选取不同的起点，可以让 \(g_d\) 为最大或最小间隔。在 \(g\ge0,\ |g|=1\) 中分别取这两个闭多面体。每个顶点用本原非负整数向量 \(w\) 表示，实际坐标为 \(w/|w|\)。末间隔最大时，令 \(g_d\) 缩放至一可知初始射线为 \((x,1)\)，其中 \(x\in\{0,1\}^{d-1}\)。末间隔最小时，减去 \(g_d{\bf1}\) 可知初始射线为 \({\bf1},e_1,\ldots,e_{d-1}\)。
+
+\subsection{一个区域内的下界}
+三值向量的贡献保留为 \((\tau_d+1)/2\)。其余向量按非零坐标的指标集和各分量的多重集分组。由支集上的对称性，每组 \(G\) 内的向量和为零。对当前区域的顶点射线集 \(V\)，定义
+\[
+ l_p=\min_{w\in V}\left\lfloor\frac{F_p(w)}{|w|}\right\rfloor,\qquad
+ u_p=\max_{w\in V}\left\lfloor\frac{F_p(w)-1}{|w|}\right\rfloor .
+\]
+区域内每个一般位置的点均满足 \(l_p\le\lfloor F_p(g)\rfloor\le u_p\)。上端取 \(\lceil F_p(w)/|w|\rceil-1\)，因为最大值若为整数，一般位置的点便取不到该值。此时 \(\psi(F_p(g))=F_p(g)-\lfloor F_p(g)\rfloor\)，故该组的贡献是正整数 \(-\sum_{p\in G}\lfloor F_p(g)\rfloor\)。从而区域内所有一般位置的点都有下界
+\begin{equation}\eld{cell}
+     C(V)=\frac{\tau_d+1}{2}+
+             \sum_G\max\left\{1,-\sum_{p\in G}u_p\right\}.
+\end{equation}
+
+若 \(C(V)\ge R_d\)，则当前区域通过验证。否则选择满足 \(l_p<u_p\) 的一个 \(p\)。若不存在这样的 \(p\)，程序报错退出。令 \(h=\lceil(l_p+u_p)/2\rceil\)，沿下列超平面分割区域
+\[
+                 y(g)=F_p(g)-h|g|=0.
+\]
+由上下端点的定义，两侧开半空间内均有顶点。每一侧保留原来位于该侧的顶点和超平面上的顶点。每条被切开的棱 \([v,w]\) 取向为 \(y(v)>0>y(w)\)，则两侧均加入射线
+\[
+                          y(v)w-y(w)v ,
+\]
+再将它除以各坐标的最大公因数。这给出齐次坐标下的交点。新顶点必在被切开的棱上，因为维数至少为二的面的相对内部点无法由一个超平面在该面内单独截出。对两侧递归。由于截面上 \(|F_p(g)|<d\)，可用的分割超平面只有有限个，且每条分支上同一超平面不可能再次切开区域。这证明了算法的终止性和覆盖性。
+
+\subsection{两种精确实现}
+\texttt{verify\_kollar.py} 从末间隔最大的区域出发，记录每个顶点处取等号的不等式。新顶点继承两端点共同取等号的约束，并加上本次的分割超平面。两个不同顶点相邻当且仅当没有第三个顶点满足它们的全部公共等式，因为这些等式定义了包含两点的最小面。交点使用任意精度整数计算。向量化的取整表先检查 \(d|w|<2^{59}\)，以控制有符号 64 位点积的每个部分和。取整值可用有符号字节保存，组内求和用 64 位整数。
+
+\texttt{replay\_kollar.cpp} 从末间隔最小的区域出发。棱对应二维锥，故相邻的判据是共同取等号的齐次法向量的秩为 \(d-2\)。秩在模 \(2^{31}-1\) 下计算。当 \(d\le8\) 时，所需子式至多六阶，每个元素的绝对值至多为 \(14\)。Hadamard 界 \(14^6\,6^3<2^{31}-1\) 保证秩判定精确。程序检查 \(|w|\le10^6\)，故新坐标在约分前至多为 \(28\cdot10^{12}\)。模消元只需对绝对值小于 \(2^{31}-1\) 的余数计算两个乘积之差，仍在有符号 64 位整数范围内。
+
+两种程序都优先选取 \(\max(0,1+\sum_{p\in G}u_p)\) 较小的组，再优先选取较小的组和两侧顶点较多的分割。平局处理次序不同。证明只依赖分割本身的有效性。下表记录两种分割中通过验证的叶节点数。表中所列各次运行均未触发失败条件，且在每次运行中，~\eqn{cell} 在全体叶节点上的最小值均为 \(R_d\)。
+\[
+\begin{array}{c|r|r|r|r}
+ d&R_d&M_d&g_d=\max_jg_j&g_d=\min_jg_j\\ \hline
+ 5&50&176&36&55\\
+ 6&176&638&1\,039&1\,598\\
+ 7&638&2\,354&27\,325&50\,346\\
+ 8&2\,354&8\,789&919\,126&3\,163\,888
+\end{array}
+\]
+再用上半连续性，便对所列维数中的所有 \(b\) 证明了~\eqn{torus}，从而证明命题~\ref{prop:fan}。程序和运行记录随文附上。这里没有把表中的结论外推至其他维数。
+
+\begin{thebibliography}{99}\raggedright\small\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{dFEM}
+T. de Fernex, L. Ein and M. Musta\c t\u a,
+\href{https://arxiv.org/abs/math/0205171}{Multiplicities and log canonical threshold},
+\emph{J. Algebraic Geom.} \textbf{13} (2004), 603--615.
+\bibitem{FG}
+M. Fradelizi and O. Gu\'edon,
+\href{https://doi.org/10.1007/s00454-003-2868-y}{The extreme points of subsets of \(s\)-concave probabilities and a geometric localization theorem},
+\emph{Discrete Comput. Geom.} \textbf{31} (2004), 327--335.
+\bibitem{Howald}
+J. A. Howald,
+\href{https://arxiv.org/abs/math/0003232}{Multiplier ideals of monomial ideals},
+arXiv:math/0003232.
+\bibitem{Hu}
+Y. Hu,
+\href{https://arxiv.org/abs/2610.03311}{K-stability of a class of smooth Fano complete intersections},
+arXiv:2610.03311.
+\bibitem{Kollar}
+J. Koll\'ar,
+\href{https://arxiv.org/abs/1807.00863v2}{The rigidity theorem of Fano--Segre--Iskovskikh--Manin--Pukhlikov--Corti--Cheltsov--de Fernex--Ein--Musta\c t\u a--Zhuang},
+arXiv:1807.00863v2.
+\bibitem{LLTZ}
+G. Leng, Y. Lu, R. Tong and T. Zhu,
+\href{https://arxiv.org/abs/2612.13339}{Extremal Riesz means and stability for lattice points in simplices},
+arXiv:2612.13339.
+\bibitem{LYZ}
+Z. Liu, S. S.-T. Yau and H. Zuo,
+\href{https://arxiv.org/abs/2610.17704}{Yau's number-theoretic conjecture and sharp spectral bounds for quantum harmonic oscillators},
+arXiv:2610.17704.
+\bibitem{Robbins}
+H. Robbins,
+\href{https://doi.org/10.2307/2308012}{A remark on Stirling's formula},
+\emph{Amer. Math. Monthly} \textbf{62} (1955), 26--29.
+\bibitem{SW}
+A. Saumard and J. A. Wellner,
+\href{https://arxiv.org/abs/1404.5886}{Log-concavity and strong log-concavity: a review},
+\emph{Stat. Surv.} \textbf{8} (2014), 45--114.
+\bibitem{SZ}
+C. Stibitz and Z. Zhuang,
+\href{https://arxiv.org/abs/1802.08381v2}{K-stability of birationally superrigid Fano varieties},
+arXiv:1802.08381v2.
+\bibitem{Suzuki}
+F. Suzuki,
+\href{https://arxiv.org/abs/1810.07333v2}{Birational superrigidity and K-stability of projectively normal Fano manifolds of index one},
+arXiv:1810.07333v2.
+\bibitem{Zhuang}
+Z. Zhuang,
+\href{https://arxiv.org/abs/1802.08389v2}{Birational superrigidity and K-stability of Fano complete intersections of index one},
+with an appendix by C. Stibitz and Z. Zhuang,
+\emph{Duke Math. J.} \textbf{169} (2020), 2205--2229.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,102 @@
+{
+  "cubes": {
+    "enumerated_cube_cutoffs": 804,
+    "finite_root_checks": 3392,
+    "multiple_weights": 192,
+    "parameter_boxes": 300,
+    "rational_optimizers": 196,
+    "rational_volume_checks": 9127,
+    "sharp_planar_examples": 399
+  },
+  "filtered_powers": {
+    "tested_monomials": 12656,
+    "tested_quotients": 24
+  },
+  "monomial_rings": {
+    "clipped_lengths": 32,
+    "dimensions": {
+      "1": 20,
+      "2": 43
+    },
+    "power_checks": 252,
+    "rings": 63,
+    "strict_comparisons": 252,
+    "top_pieces": 163
+  },
+  "polyhedra": {
+    "examples": 480,
+    "nonsimplicial": 8,
+    "strict_colength_gap": 430,
+    "visible_facets": 917
+  },
+  "product_checks": {
+    "all_pairs": 282493,
+    "cases": [
+      {
+        "d": 2,
+        "equality": 10,
+        "max_length": 12,
+        "nonempty_downsets": 271,
+        "unordered_pairs": 36856
+      },
+      {
+        "d": 3,
+        "equality": 3,
+        "max_length": 9,
+        "nonempty_downsets": 623,
+        "unordered_pairs": 194376
+      },
+      {
+        "d": 4,
+        "equality": 3,
+        "max_length": 6,
+        "nonempty_downsets": 240,
+        "unordered_pairs": 28920
+      },
+      {
+        "d": 5,
+        "equality": 1,
+        "max_length": 5,
+        "nonempty_downsets": 186,
+        "unordered_pairs": 17391
+      },
+      {
+        "d": 6,
+        "equality": 1,
+        "max_length": 4,
+        "nonempty_downsets": 99,
+        "unordered_pairs": 4950
+      }
+    ],
+    "inverse_denominator": 70368744177664
+  },
+  "rational_tests": {
+    "dimensions": {
+      "1": 149,
+      "2": 149,
+      "3": 149,
+      "4": 149,
+      "5": 149,
+      "6": 41,
+      "7": 41,
+      "8": 41
+    },
+    "equality": 54,
+    "nonempty_faces": 26738,
+    "upper_sets": 868
+  },
+  "rounding": {
+    "dimensions_m": [
+      0,
+      39
+    ],
+    "generator_coefficients": 820,
+    "permutations": 409113,
+    "support_coefficients": 820
+  },
+  "slicing_checks": {
+    "inverse_denominator": 4722366482869645213696,
+    "largest_dimension": 40,
+    "strict_rational_comparisons": 1404
+  }
+}

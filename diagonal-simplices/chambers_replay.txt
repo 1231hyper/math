@@ -1,0 +1,4 @@
+PASS d=5 lower=50 M=176 nodes=109 leaves=55 depth=13 vertices=19 largest_mass=48 intersections=200
+PASS d=6 lower=176 M=638 nodes=3195 leaves=1598 depth=27 vertices=53 largest_mass=228 intersections=10955
+PASS d=7 lower=638 M=2354 nodes=100691 leaves=50346 depth=52 vertices=134 largest_mass=1400 intersections=624297
+PASS d=8 lower=2354 M=8789 nodes=6327775 leaves=3163888 depth=97 vertices=375 largest_mass=6716 intersections=86937300

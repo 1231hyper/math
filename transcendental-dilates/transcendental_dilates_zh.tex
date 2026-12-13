@@ -1,0 +1,1956 @@
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[top=26mm,bottom=26mm,left=26mm,right=26mm]{geometry}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{unicode-math}\setmathfont{TeX Gyre Pagella Math}
+\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}
+\usepackage{xcolor,titlesec,enumitem}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{sea}{HTML}{076864}
+\definecolor{ink}{HTML}{1E2933}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={伸缩和集与条件熵}]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus .3ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .8ex minus .3ex}{.7ex}
+\newtheoremstyle{numbered}{8pt plus 2pt}{6pt plus 1pt}{\normalfont}{}{\bfseries\color{sea}}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}[section]
+\newtheorem{prop}[lemma]{命题}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hh}{\mathsf H}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\eld}[1]{\label{eq:#1}}
+\newcommand{\M}{M_\xi}
+\newcommand{\ev}[1]{\mathbf 1_{\{#1\}}}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1pt plus .5pt minus .3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\jot}{4pt}
+\ifdefined\VectorHeaders\pagestyle{empty}\else\pagestyle{plain}\fi
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\color{ink}
+\noindent{\small\bfseries\color{sea} 研究稿 \quad / \quad 2026 年 12 月 13 日}
+\par\vspace{.7em}
+\noindent{\fontsize{25}{28}\selectfont\bfseries\color{navy}
+伸缩和集与条件熵\par}
+\vspace{.6em}
+\noindent{\small 本文使用人工智能辅助研究和写作，论证尚待独立审阅。}
+\par\vspace{.65em}
+\noindent{\color{sea}\rule{\textwidth}{.7pt}}
+\begingroup\small
+\noindent\textbf{摘要}\quad
+设 \(A\) 是特征零域中的 \(n\) 元集，记 \(E=\log(|A+A|/n)\)，\(F=\log(|A+\xi A|/n)\)，\(R=\sqrt{2\log n}\)。当 \(\xi\) 在 \(\Q\) 上超越时，本文证明 \(E(F+O(1))\ge(\log 2)\log n\)，由此得到 Bloom 猜想 1。对于充分大的 \(n\)，我们确定了 \(EF\) 的最小值，以及要求 \(|A+\xi A|<n^2\) 时的最小值。单独极小化 \(F\) 时，我们确定了首项 \(R\) 之后的修正项 \(-(\log R)/(6R)\)，以及维数取整产生的 \(1/R\) 量级的波动。我们也给出带有普通倍增约束的精确估计。证明对逐位条件分布作加权耦合，再在经常取零的系数处切开序列。对多个代数独立的伸缩因子，我们用三角输运确定首项常数。最后给出公共数域判据，并对最大绝对值不超过 \(\exp((1-\epsilon)R)\) 的互素整数系数组给出与项数无关的一致渐近式。两项构造表明这一临界范围的首项常数最优。
+\par\endgroup
+
+\section{引言}
+设 \(\K\) 是一个域，\(\xi\in\K\)，\(A\) 是其中的有限非空集。定义
+\[
+ A+\xi A=\{a+\xi a':a,a'\in A\},\qquad
+ \M(n,K)=\min_{\substack{A\subset\K,\ |A|=n\\|A+A|\le Kn}}|A+\xi A|.
+\]
+这里 \(K\ge2\) 表示倍增常数的上界。写 \(\M(n,\infty)\) 表示去掉这一约束时的最小值。在第~\ref{sec:multi} 节之前，设 \(\K\) 的特征为零，\(\xi\) 在 \(\Q\) 上超越。以下对数均为自然对数，记
+\[
+ n=|A|\ge2,\quad L=\log n,\quad R=\sqrt{2L},\quad
+ E=\log\frac{|A+A|}{n},\quad F=\log\frac{|A+\xi A|}{n}.
+\]
+
+\(F\) 的大小与 \(\xi\) 的算术性质密切相关。在复数域中，Conlon 与 Lim~\cite{CLalg} 确定了代数数伸缩的线性增长系数，结论也适用于多个代数数。对于超越实数 \(\xi\)，Konyagin 与 \L aba~\cite[推论 3.7 及注 2]{KL} 证明了超线性增长，并记载了 Green 给出的等边长构造，其中多项式各项系数独立地在等长整数区间上取值。Conlon 与 Lim~\cite[定理 1.1]{CL} 证明了 \(F\) 的最小值的量级为 \(\sqrt L\)。Bloom~\cite[猜想 1]{Bloom} 则提出，若将两个增长倍数的上界都取为至少 2，其对数乘积是否总有下界 \(c\log n\)。
+
+Sharma 与 Singh~\cite{SS} 还讨论了超越数 \(\mu\) 对应的两个集合之和 \(S+\mu T\)。这里使用同一个输入集十分关键。若两集合不受关联条件限制，可以取 \(S\) 为整数区间并令 \(T=\mu^{-1}S\)。
+
+\begin{theorem}[两种增长倍数]\label{thm:bloom}
+对上述任意 \(\K,\xi,A\)，有
+\[
+       (\log 2)L\le E\bigl(F+3\log 2\bigr).
+\]
+当 \(n\) 充分大时，
+\[
+        \min_{|A|=n} EF=\log(2-1/n)L .
+\]
+若限定映射 \((a,a')\mapsto a+\xi a'\) 至少发生一次碰撞，则最小值变为
+\[
+   \min_{\substack{|A|=n\\|A+\xi A|<n^2}} EF
+     =(\log2)L+2(\log2)^2-\frac{L}{2\sqrt n}+O(n^{-1/2}).
+\]
+第~\ref{sub:gap} 节还给出了最后这个最小值的精确公式。
+\end{theorem}
+
+特别地，若 \(K_1,K_2\ge2\)，\(|A+A|\le K_1n\) 且 \(|A+\xi A|\le K_2n\)，则 \(\log K_1\log K_2\gg\log n\)。在实数域内，这就证明了 Bloom 猜想。在这一归一化下，充分大的 \(n\) 对应的 \(\log K_1\log K_2\) 的最小值恰为 \((\log 2)L\)。事实上，发生碰撞时有一个趋于正常数的间隙，无碰撞时 \(F=L\)。取 \(n\) 个连续整数即达到最小值，此时 \(E=\log(2-1/n)\)。
+
+记 \(\rho(x)\) 为 \(x\) 到最近整数的距离。定义常数
+\[
+ \kappa=\lim_{m\to\infty}
+  \left(\sum_{j=1}^{m-1}j\log j
+   -\left(\frac{m^2}2-\frac m2+\frac1{12}\right)\log m+\frac{m^2}4\right).
+\]
+第~\ref{sec:box} 节将证明极限存在。以下两个定理中均可取 \(\nu=1/256\)。
+
+\begin{theorem}[无约束最小值]\label{thm:main}
+当 \(n\to\infty\) 时，对 \(\K,\xi\) 一致地有
+\begin{equation}\eld{main}
+ \log\frac{\M(n,\infty)}{n}
+   =R-\frac{\log R}{6R}+\frac{\rho(R)^2/2-2\kappa}{R}
+                              +O(R^{-1-\nu}).
+\end{equation}
+特别地，\(\M(n,\infty)\sim n\exp(\sqrt{2\log n})\)。
+\end{theorem}
+
+含 \(\rho(R)\) 的项来自维数取整。各条边长取整造成的影响更小。记 \(\eta(u)=-u\log u\)，\(\eta(0)=0\)，二元熵为 \(b(u)=\eta(u)+\eta(1-u)\)。对整数 \(d\ge1\)，令
+\[
+             \beta_d=\sum_{j=1}^{d-1} b(j/d),\qquad
+             f(x)=L/x+x/2\quad(x>0).
+\]
+下界中的耦合与上界中的 Pascal 恒等式分别引出同一个二元熵函数。
+
+\begin{theorem}[倍增受限的最小值]\label{thm:dyadic}
+对一切整数 \(1\le d\le R\)，一致地有
+\begin{equation}\eld{dyadic}
+ \log\frac{\M(n,2^d)}{n}
+    =L/d+\beta_d+O(d^{-1-\nu}).
+\end{equation}
+其中 \(\beta_d=d/2-(\log d)/(6d)-2\kappa/d+O(d^{-3})\)。存在绝对常数 \(c,C>0\)，当 \(L\ge C d^2\) 时，\eqn{dyadic} 中的误差可以改为 \(O(\exp(-cL/d))\)。
+\end{theorem}
+
+\begin{theorem}[固定倍增上界]\label{thm:fixed}
+固定 \(K\ge2\)，令 \(d=\lfloor\log_2 K\rfloor\)。当 \(n\to\infty\) 时，
+\[
+             \log(\M(n,K)/n)=L/d+O_K(1).
+\]
+若 \(2^d\le K<2^d+1\)，或 \(d\ge2\) 且 \(K=2^d+1\)，则
+\begin{equation}\eld{fixed}
+             \log(\M(n,K)/n)=L/d+\beta_d+O_K(n^{-1/d}).
+\end{equation}
+当 \(2\le K<4\) 时，记 \(m_K=\lfloor2/(4-K)\rfloor\)。对所有充分大的 \(n\)，有
+\begin{equation}\eld{layers}
+        \M(n,K)= m_K n+(n-m_K)\lceil n/m_K\rceil .
+\end{equation}
+当 \(4\le K\le5\) 时，记 \(J(t)=\lfloor t^2/4\rfloor\)，\(s=\lceil2\sqrt n\rceil\)，\(H_n=sn-J(s)\)。对所有充分大的 \(n\)，有
+\begin{equation}\eld{five}
+ \M(n,K)= H_n-
+ \begin{cases}
+ 3 & K=5,\ n=m^2+1,\\
+ 4 & K=5,\ n=m(m+1)+1,\\
+ 0 & \text{其余情形},
+ \end{cases}
+\end{equation}
+其中 \(m\) 取正整数。最后，当 \(5\le K\le6\) 时，令 \(\theta=K-5\)，则
+\begin{equation}\eld{six}
+ \M(n,K)=2\Phi(\theta)n^{3/2}+O_K(n),\qquad
+ \Phi(\theta)=\inf_{0\le y<1}
+       \frac{1-\theta y}{(1-y)\sqrt{1+y}} .
+\end{equation}
+\end{theorem}
+
+例如，\eqn{layers} 中 \(n^2\) 的系数在 \(2\le K<3\) 时为 1，在 \(3\le K<10/3\) 时为 \(1/2\)，在 \(10/3\le K<7/2\) 时为 \(1/3\)。进入下一尺度后，\(\Phi\) 在 \(\theta\le1/2\) 时恒为 1，此后严格递减至 \(1/\sqrt2\)。故在 \(K=5\) 处出现两族例外后，直到 \(K=11/2\) 才达到 \(n^{3/2}\) 的系数开始变化的临界点。
+
+\subsection{其他伸缩因子}
+同一方法还适用于另外三个问题。给定 \(k\) 个代数独立的伸缩因子，可以极小化 \(k\) 个二项和集中最大的基数，也可以极小化整个多项和集的基数。定理~\ref{thm:many} 分别在特征零和正特征下给出这两个问题的不同常数。第二个问题是，若同一个 \(A\) 对多个伸缩的增长都很小，这些伸缩因子有什么共同性质。记 \(F_\xi=\log(|A+\xi A|/n)\)。定理~\ref{thm:field} 表明，在特征零下，若 \(E\sup_{\xi\in T}F_\xi<c\log n\)，其中 \(c\) 是绝对常数，则 \(T\subseteq\K^\times\) 中的全部伸缩因子同属于一个次数为 \(O(E)\) 的数域。
+
+对于最大公因数为一的非零整数 \(a_1,\ldots,a_k\)，令 \(S=\sum_i|a_i|\)，\(H=\max_i|a_i|\)。对任意固定 \(0<\epsilon<1\)，当 \(\log H\le(1-\epsilon)R\) 时，\(|\sum_i a_i A|\) 在 \(n\) 元整数集上的最小值渐近等于 \(Sn\)，且对 \(k\ge2\) 一致。若只有两项且 \(\log H\ge(1+\epsilon)R\)，则最小值为 \(o(Sn)\)。定理~\ref{thm:transition} 还在对数尺度上给出对所有互素整数对一致的 \(O(R^{13/16})\) 误差。项数较多时，定理~\ref{thm:rational} 给出更大的范围和指数误差。定理~\ref{thm:poly} 给出代数伸缩因子的最小多项式系数上界。
+
+\subsection{证明思路}
+在多项式表示下，乘以 \(\xi\) 就是把系数序列向右平移一位。熵的链式法则把 \(L\) 写成各系数条件熵 \(h_j\) 的和。用两份独立输入即可证明 \(F\ge\max h_j\)。在位置 \(j\)，给定前缀后，选最可能的值预测该位，记平均出错概率为 \(q_j\)。令 \(Q=\sum q_j\)，\(W=\sum q_j h_j\)。加权耦合给出 \(E\ge(\log2)Q\)，另一份独立输入估计则给 \(L-W=O(E)\)。这几步足以在第~\ref{sec:first} 节证明定理~\ref{thm:bloom} 的第一个不等式。
+
+沿序列改变耦合权重，得到 \(F\ge W/Q+Q/2-O(1)\)。这解释了无约束时最小值为何出现在 \(Q\approx R\)，也解释了约束 \(Q\le d\) 的作用。若要提高精度，还须处理 \(q_j\) 显著小于 1 的位置。压缩后，这意味着相应系数经常取零。将它固定为零，系数平移便分成两段。比较切片和全集的两种混合和集，可以证明这样的系数只能出现在熵较小的首段或尾段。在最后剩下的两个边界步骤中，分出零点处的部分质量，再利用倒序对称性。修正项 \(-(\log R)/(6R)\) 来自二元熵函数二阶导数在端点的奇性。
+
+第~\ref{sec:box} 节给出盒子构造，第~\ref{sec:down} 至~\ref{sec:finish} 节证明相应下界，第~\ref{sec:fixed} 节讨论固定 \(K\)。第~\ref{sec:multi} 节证明多个代数独立伸缩的乘积不等式。第~\ref{sec:many} 节用逐次条件分位数同时选取各方向的权重，得到特征零与正特征下的首项常数。去掉代数独立性后，命题~\ref{prop:rank} 仍由超越次数给出精确量级。第~\ref{sec:field} 节用子空间的交，第~\ref{sec:rational} 至~\ref{sec:height} 节使用条件熵和商群。
+
+\paragraph{证明索引。}
+乘积不等式见第~\pageref{proof:short} 页，另有只用压缩和独立输入的证明。无倍增限制的构造始于第~\pageref{sec:box} 页，下界证明止于第~\pageref{eq:roundlower} 页。要求有碰撞时的精确乘积见第~\pageref{eq:collision} 页，所需的组合论证见附录~\ref{app:corner}。多伸缩的首项常数见第~\pageref{thm:many} 页。整系数一致估计始于第~\pageref{thm:rational} 页，临界范围定理见第~\pageref{thm:transition} 页。
+
+\section{整数上的熵耦合}\label{sec:couple}
+对有限支撑的概率分布 \(P\)，令 \(p(P)=\max_iP_i\)，\(q(P)=1-p(P)\)，\(\hh(P)=\sum_i\eta(P_i)\)。对随机变量及其分布使用相同记号。以下使用通常的熵记号与链式法则，可参见~\cite{Tao,GMT}。给定两个边际分布，任何耦合下的和都在同一个和集内。将一个输入取负后，最大化和熵即为 Green、Manners 与 Tao~\cite[式 (1.4)]{GMT} 的极大熵 Ruzsa 距离定义中的极值问题。这里需要以下带权重的下界，并保留最大原子对误差的影响。
+
+\begin{lemma}\label{lem:couple}
+给定整数上的两个有限支撑分布，可取具有这两个边际分布的 \(U,V\) 的耦合，使对所有 \(0\le v\le1\) 有
+\begin{equation}\eld{couple}
+ \hh(U+V)\ge (1-v)\hh(U)+v\hh(V)+q(U)\eta(1-v)+q(V)\eta(v).
+\end{equation}
+后面还要用到同一耦合给出的更精确估计
+\begin{equation}\eld{improved}
+ \begin{split}
+ \hh(U+V)&\ge(1-v)\hh(U)+v\hh(V)+b(v)\\
+ &\hspace{9mm}-\mathcal L\big((1-v)p(U),v p(V)\big),\\
+ \mathcal L(x,y)&=x\log(1+y/x)+y\log(1+x/y).
+ \end{split}
+\end{equation}
+边界处按连续性取值。由于 \(\mathcal L(x,y)=(x+y)b(y/(x+y))\)，它对两个变量分别单调不减，且是一次齐次凹函数。
+\end{lemma}
+\begin{proof}
+以 \(P,D\) 表示两个分布。取使和熵最大的耦合 \(\pi\)，令 \(s\) 为和的分布。每个可能的和都有正概率。否则，以权重 \(\eps\) 混入独立耦合，会在原先缺失的和上得到 \(\eps\log(1/\eps)\) 量级的熵增量，原来非零项的变动只有 \(O(\eps)\)。沿任意其他耦合的方向求导，得 \(\pi\) 极小化费用矩阵为 \(\log s_{i+j}\) 的线性运输费用。由有限维线性规划对偶，在两个支撑上存在 \(\alpha_i,\beta_j\)，使
+\[
+   \alpha_i+\beta_j\le\log s_{i+j},\qquad
+   \sum_i P_i\alpha_i+\sum_jD_j\beta_j=-\hh(s).
+\]
+设 \(a=1-v>0\)，\(v>0\)，令 \(x_i=\exp(\alpha_i/a)\)，\(y_j=\exp(\beta_j/v)\)。将第一组势加上一个常数，第二组势减去同一常数，可使 \(\max x_i=\max y_j=M\)。于是对 \(0<z<M\)，
+\[
+ \{i:x_i>z\}+\{j:y_j>z\}\subseteq\{k:s_k>z\},
+\]
+因为 \(x_i^ay_j^v\le s_{i+j}\)。左边两个集合都非空。在两个非空有限整数集的笛卡尔积中走一条递增路径，可知它们的和集大小至少是两基数之和减一。对 \(z\) 积分得
+\begin{equation}\eld{layer}
+                \sum_i x_i+\sum_j y_j-M\le1.
+\end{equation}
+取两个最大值位置 \(i_*,j_*\)。把 \(x,y\) 拼成一个向量，并把指定的两项分别乘以 \(\theta,1-\theta\)，其中 \(0<\theta<1\)。所得向量 \(w\) 的坐标和至多为 1。对 \(P'=(aP,vD)\) 用对数和不等式 \(\sum P'_\ell\log w_\ell\le\sum P'_\ell\log P'_\ell\)。写 \(X=aP_{i_*}\)，\(Y=vD_{j_*}\)，有
+\[
+ \hh(s)\ge a\hh(P)+v\hh(D)+b(v)+X\log\theta+Y\log(1-\theta).
+\]
+取 \(\theta=a\) 得~\eqn{couple}。取 \(\theta=X/(X+Y)\) 时，相对 \(b(v)\) 的损失恰为 \(\mathcal L(X,Y)\)，由单调性即得~\eqn{improved}。端点由连续性得到。后文将用到
+\[
+           \mathcal L(x,y)\le y\bigl(1+\log(1+x/y)\bigr).
+\]
+\end{proof}
+
+此外还需要对独立输入作一次估计。
+\begin{lemma}\label{lem:mode}
+若 \(U,V\) 独立，在整数上有有限支撑，则令 \(c=1+\log3\)，有
+\begin{equation}\eld{mode}
+  \hh(U+V)\ge\hh(U)+p(U)\hh(V)-c(q(U)+q(V)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+各选一个众数，令 \(J\) 记录两个输入是否分别偏离众数，并记 \(Z=U+V\)。若 \(Z\) 不等于两个众数之和，标记至多有三种。若等于该和，则只能都偏离或均未偏离。都偏离且和仍等于众数之和的事件概率为 \(\rho\le q(U)q(V)\)。先记录这个事件，即得
+\[
+ \hh(J\mid Z)\le b(\rho)+(q(U)+q(V))\log3\le c(q(U)+q(V)),
+\]
+这里用到 \(b(x)\le2\sqrt{x}\)。给定 \(J,Z\) 后，只要有一个输入没有偏离众数，就能确定两个输入。两者都偏离时，补充 \(V\) 的值即可，平均所需的熵至多为
+\(q(U)q(V)\hh(V\mid V\text{ 偏离众数})\le q(U)\hh(V)\)。
+从 \(\hh(U)+\hh(V)\) 中减去这两项上界即得结论。
+\end{proof}
+
+
+\section{系数序列的平移}\label{sec:first}
+\subsection{化简与记号}
+在 \(A\) 的 \(\Q(\xi)\) 线性包中取一组基。将所有点的坐标乘以同一个非零公分母，再清去系数的有理数分母。由于 \(\xi\) 超越，所得坐标可以唯一地写成整数多项式。把这些多项式的系数依次排成若干块，每块末尾多留一个零。各块在相加和向右平移一位时均不会互相干扰。因此 \(A,A+A,A+\xi A\) 的基数分别等于 \(B,B+B,B+SB\) 的基数，其中 \(B\subset\Z^m\)，\(S\) 表示系数序列向右平移一位，输出共 \(m+1\) 位。多项式表示也见~\cite{CL}。
+
+对任意非空有限集 \(C\subset\Z^m\)，写 \(L_C=\log|C|\)，\(F_C=\log(|C+SC|/|C|)\)。令 \(X\) 为 \(C\) 上的均匀变量，记
+\[
+ \begin{split}
+ h_j&=\hh(X_j\mid X_{<j}),\qquad
+ p_j=\E_{X_{<j}}\max_z\PP(X_j=z\mid X_{<j}),\qquad q_j=1-p_j,\\
+ Q&=\sum_jq_j,\qquad W=\sum_j q_jh_j,\qquad \sum_j h_j=L_C .
+ \end{split}
+\]
+这里 \(X_{<j}\) 是第 \(j\) 位之前的坐标向量，区间 \(1,\ldots,m\) 外的 \(h_j,q_j\) 均补零。需要区分集合时加下标或括号，\(B\) 上的量省略标记。因为各条件分布的熵至少是最大原子的负对数，再用 Jensen 不等式，有 \(h_j\ge-\log p_j\ge q_j\)。
+
+\subsection{逐位读取两份输入}
+对 \(1\le j\le m+1\) 任取 \(a_j\in[0,1]\)。按顺序生成 \(X_j,Y_{j-1}\)，其中 \(Y_0=X_{m+1}=0\)。给定两个已生成的前缀 \(X_{<j},Y_{<j-1}\)，用引理~\ref{lem:couple} 耦合两份原条件分布。每个条件边际只依赖它自己的前缀，故归纳可知两份完整边际均为 \(C\) 上的均匀分布。两份输入前缀决定输出前缀。由熵的链式法则，
+\begin{align}
+ D_j&=a_jh_j+(1-a_j)h_{j-1}+q_j\eta(a_j)+q_{j-1}\eta(1-a_j),\notag\\
+ F_C&\ge\cB_C(a):=\sum_{j=1}^{m+1}D_j-L_C \notag\\
+ &=\sum_{j=1}^m(a_j-a_{j+1})h_j
+       +\sum_{j=1}^m q_j\bigl(\eta(a_j)+\eta(1-a_{j+1})\bigr).\eld{profile}
+\end{align}
+具体地，令 \(Z=X+SY\)，则
+\[
+ L_C+F_C\ge\hh(Z)=\sum_j\hh(Z_j\mid Z_{<j})
+     \ge\sum_j\hh(X_j+Y_{j-1}\mid X_{<j},Y_{<j-1})
+     \ge\sum_jD_j.
+\]
+最后一步使用 \(v=1-a_j\) 时的~\eqn{couple}。引理右端每项只涉及一个前缀，因而无需两个前缀独立。两份输入来自不同集合时，也可分别代入各自的边际量。任一步还可使用~\eqn{improved}，由 \(\mathcal L\) 的联合凹性，可将两个最大原子质量均换成各自的前缀平均值。
+
+对移位和取 \(a_j=1/2\)，对普通和则将两份输入在相同位置同步读取，也取相同权重，得到
+\begin{equation}\eld{Q}
+          F_C\ge Q\log 2,\qquad
+          \log(|C+C|/|C|)\ge Q\log 2.
+\end{equation}
+也可以在若干步骤使用独立的条件分布。当自始至第 \(k\) 步都这么做时，这些步骤中的两份前缀相互独立。记
+\[
+ J_j=\hh(X_j+Y_{j-1}\mid X_{<j},Y_{<j-1}),\qquad I_j=J_j-h_j
+                   \quad (1\le j\le k).
+\]
+在~\eqn{profile} 中将前 \(k\) 步的 \(D_j\) 换成 \(J_j\) 后下界仍成立，故
+\begin{equation}\eld{replace}
+       \sum_{j\le k}(J_j-D_j)\le F_C-\cB_C(a).
+\end{equation}
+由独立性及引理~\ref{lem:mode}，
+\begin{equation}\eld{ind}
+ I_j\ge\max(0,h_{j-1}-h_j),\qquad I_j\ge p_jh_{j-1}-c(q_j+q_{j-1}).
+\end{equation}
+取 \(k=m+1\)，第一式给
+\begin{equation}\eld{tv}
+           \max h_j\le\tfrac12\sum_j|h_j-h_{j-1}|\le F_C.
+\end{equation}
+第二式结合 \(\sum p_j(h_j-h_{j-1})\le F_C\) 给
+\begin{equation}\eld{W}
+             L_C-W=\sum_jp_jh_j\le2F_C+2cQ.
+\end{equation}
+这里带 \(p_j\) 的求和范围是 \(1,\ldots,m+1\)，并取 \(p_{m+1}=1\)。
+
+\begin{proof}[定理~\ref{thm:bloom} 中第一个不等式的证明]\phantomsection\label{proof:short}
+同步读取 \(B\) 上的两个独立均匀变量 \(X,Y\)。在两个独立前缀下用引理~\ref{lem:mode}，再作平均。第一份输入的最大原子质量乘以第二份输入的熵，平均值为 \(p_jh_j\)。因此
+\[
+ L+E\ge\hh(X+Y)\ge
+ \sum_j\hh(X_j+Y_j\mid X_{<j},Y_{<j})
+              \ge L+\sum_j p_jh_j-2cQ.
+\]
+于是 \(L-W\le E+2cQ\)。由~\eqn{tv} 有 \(W\le QF\)，由~\eqn{Q} 有 \(Q\le E/\log2\)，已得到所需的量级。
+
+按第~\ref{sec:down} 节压缩后，同步估计还可加强。压缩不会增大 \(E,F\)，而两个条件分布均支撑于非负整数，并以零为众数。对服从这两个分布的独立变量 \(U,V\)，若 \(Z=U+V=0\)，则必有 \(U=0\)。故给定 \(Z\) 后，记录 \(U>0\) 与否只需至多 \((q(U)+q(V)-q(U)q(V))\log2\) 的条件熵。仅在 \(U>0\) 时还需补充 \(V\)，平均代价至多为 \(q(U)\hh(V)\)。于是~\eqn{mode} 中可取 \(c=\log 2\)，且误差还可减去 \(q(U)q(V)\log2\)。对压缩后的集合得到
+\[
+     L-W\le E+\left(2Q-\sum_j q_j^2\right)\log2\le 3E .
+\]
+与 \(W\le QF\) 合并即得所述结论。
+\end{proof}
+
+\paragraph{不使用耦合引理的证明}
+在上面的证明中，引理~\ref{lem:couple} 只用于得到 \(Q\le E/\log2\)。压缩后 \(Q\) 等于正坐标的期望个数。每个有 \(a\) 个正坐标的 \(x\) 都在 \(B+B\) 中给出 \(2^a\) 个点 \(2x-\varepsilon\)，只需在这些位置各减去零或一。除以二再向上取整即可恢复 \(x\)，因此各点贡献互不相交。由 Jensen 不等式，\(\exp(E)\ge2^Q\)。再用~\eqn{tv} 和上面的证明，只需独立输入。最后，压缩不会增大任一种增长倍数。
+
+\subsection{最优量级上的初步估计}
+设 \(Q>0\)，令 \(u_j=Q^{-1}\sum_{i\le j}q_i\)，取 \(a_j=1-u_{j-1}\)。此时~\eqn{profile} 的第一项为 \(W/Q\)。将第二项除以 \(Q\) 后得到 \(\eta\) 的两份黎曼和，网格宽度均至多为 \(1/Q\)。由于 \(\int_0^1\eta=1/4\)，且 \(\eta\) 的总变差为 \(2/e\)，
+\begin{equation}\eld{first}
+       F_C\ge W/Q+Q/2-4/e\ge\sqrt{2W}-4/e.
+\end{equation}
+若一段系数与其余部分之间隔着恒为零的系数，则这段可用自身的 \(Q,W\) 给出同样的下界，因为相邻两段用到的输出步骤没有交集。对 \(Q=0\) 的段，将贡献记为零。
+
+对 \(B\) 应用~\eqn{Q}、\eqn{W} 和~\eqn{first}，得 \(L\le F^2/2+O(F)\)，故 \(F\ge R-O(1)\)。若 \(E\le d\log2\)，则 \(Q\le d\)，且同步估计给 \(L\le QF-Q^2/2+O(d)\)。若 \(F\ge d\)，则 \(xF-x^2/2\) 在 \([0,d]\) 上的最大值在 \(d\) 处取得。若 \(F<d\)，则 \(d^2/2\le L\le F^2/2+O(d)\)，从而 \(F\ge d-O(1)\) 且 \(L/d+d/2\le d+O(1)\)。两种情形均有 \(F\ge f(d)-O(1)\)。下文先给出上界构造，再改进这些下界的精度。
+
+\subsection{接近最小值时的条件熵分布}
+式~\eqn{profile} 中的权重还能确定熵序列的形状。这个结论在压缩之前就成立，不依赖后文对误差项的精细估计。
+
+\begin{prop}\label{prop:shape}
+设 \(F\le(1+\alpha)R\)，其中 \(0\le\alpha\le1/10\)。令 \(\varepsilon=\alpha+1/R\)，\(u_j=Q^{-1}\sum_{i\le j}q_i\)。当 \(R\to\infty\) 时，
+\[
+       |Q-R|\ll R\sqrt\varepsilon,\qquad
+       \max_j|h_j-Rb(u_j)|\ll R\sqrt{\varepsilon\log(2/\varepsilon)} .
+\]
+\end{prop}
+\begin{proof}
+由~\eqn{Q}、\eqn{W} 及 \(W\le QF\) 得 \(Q\asymp R\)，\(W=L+O(R)\)。取 \(a_j=1-u_{j-1}\)，记 \(G=F-\cB_B(a)\)。由于 \(W/Q+Q/2=R+(Q-R)^2/(2Q)+O(1)\)，式~\eqn{first} 的估计给出
+\[
+                  G+(Q-R)^2/(2Q)\ll \varepsilon R .
+\]
+这就证明了第一式。可以假设 \(\varepsilon\) 充分小，否则用 \(h_j\le F\) 即可。令 \(\lambda=\sqrt{\varepsilon/\log(2/\varepsilon)}\)，当 \(R\) 足够大时 \(1/Q\le\lambda\)。
+
+将~\eqn{profile} 中的 \(D_j\) 看成 \(t=1-a_j\) 的函数。在内部点 \(t=u_{j-1}\) 处，其导数为
+\[
+ g_j=h_{j-1}-h_j+q_j(1+\log(1-t))-q_{j-1}(1+\log t).
+\]
+若 \(2\lambda\le t\le1-2\lambda\)，就沿导数的符号把 \(t\) 改动 \(\lambda\)。这些改动可以同时进行，故总增量不超过 \(G\)。在这些指标上应用 Taylor 公式得
+\[
+ \sum|g_j|\le G/\lambda+
+ \lambda\sum\left(\frac{q_j}{1-u_{j-1}}+\frac{q_{j-1}}{u_{j-1}}\right)
+ \ll G/\lambda+\lambda Q\log(1/\lambda).
+\]
+上式两个分式的和可用网格上的相应积分控制，因为第一项在左端点取递增函数的值，第二项在右端点取递减函数的值。
+
+记 \(B_0=R\sqrt{\varepsilon\log(2/\varepsilon)}\)。若 \(u_a,u_\ell\in[2\lambda,1-2\lambda]\) 且 \(a<\ell\)，在 \(a<j\le\ell\) 上对导数公式求和，得到
+\[
+             h_\ell-h_a=Q(b(u_\ell)-b(u_a))+O(B_0).
+\]
+事实上，两个含对数的和合起来逼近 \(b'(u)=\log((1-u)/u)\) 的积分乘以 \(Q\)。两个单调函数各自的误差均为 \(O(\log(1/\lambda))\)，其中已计入第二个网格移动一个区间带来的误差。以 \(q_j/Q\) 为权重，\(h_j-Qb(u_j)\) 的均值为 \(W/Q-Q/2+O(1)=O(R\sqrt\varepsilon)\)。略去的两端总权重为 \(O(\lambda)\)，各项大小为 \(O(R)\)。于是第二式对所有内部位置成立。
+
+首个内部位置 \(a\) 满足 \(u_a\le3\lambda\)，故 \(h_a=O(B_0)\)。每一个 \(D_j\) 单独选择最优权重后都至少为 \(\max(h_j,h_{j-1})\)。所以
+\[
+ \sum_{j\le a}(h_{j-1}-h_j)_+
+            \le G+\sum_{j\le a}(D_j-h_j)\le G+O(\lambda R).
+\]
+最后一步用到~\eqn{tv}、\(u_{j-1}\le2\lambda\) 以及 \(\sum_{j\le a}q_j\le3\lambda Q\)。这就控制了所有更早位置的熵。在最后一个内部位置之后，改用 \(D_j-h_{j-1}\) 以同样方式控制正向增量。再注意两端都有 \(b(u)=O(\lambda\log(1/\lambda))\)，结论得证。
+\end{proof}
+
+因而若 \(F/R\to1\)，以累计预测误差 \(u_j\) 为横坐标、以 \(h_j/R\) 为纵坐标，所得图形一致趋近二元熵曲线。这个结论只确定一列数值的分布，尚未说明原集合与某个盒子的对称差有多小。
+
+
+\section{以二项式系数为边长比例的盒子}\label{sec:box}
+对 \(1\le d\le R+1\)，令
+\[
+ b_i=\binom{d-1}{i-1}\ (1\le i\le d),\qquad b_0=b_{d+1}=0,\qquad
+ P_d=\prod_{i=1}^d b_i,\qquad \sigma=(n/P_d)^{1/d}.
+\]
+以下 \(b_i\) 表示二项式系数，\(b(u)\) 表示二元熵函数。由 Pascal 恒等式 \(b_i+b_{i-1}=\binom d{i-1}\)，逐项相除再相乘得 \(P_{d+1}/P_d=d^d/d!\)。Stirling 公式给出
+\begin{align}
+ g_d&=\log(P_{d+1}/P_d)=\log(d^d/d!)
+         =d-\tfrac12\log(2\pi d)-\tfrac1{12d}+O(d^{-3}),\notag\\
+ \log P_d&=\sum_{j<d}g_j
+         =d^2/2-(d/2)\log(2\pi d)+\tfrac16\log d+O(1).\eld{stirling}
+\end{align}
+其中 \(\log d\) 项的系数来自 \(-\tfrac12\log((d-1)!)\) 中的 \(1/4\) 和调和和中的 \(-1/12\)。特别地，\(\sigma\gg\sqrt d\)，当 \(n\to\infty\) 时，在允许范围内一致地有 \(\sigma\to\infty\)。
+
+构造里的常数有精确的熵解释。第 \(i\) 个输出中，\(b_i/(b_{i-1}+b_i)=a_i=(d+1-i)/d\)，其中 \(1\le i\le d+1\)。展开
+\(\log(b_{i-1}+b_i)=a_i\log b_i+(1-a_i)\log b_{i-1}+b(a_i)\)
+并略去零权重项，求和得
+\begin{equation}\eld{binom}
+ \log P_{d+1}=(1+1/d)\log P_d+\beta_d .
+\end{equation}
+为了展开 \(\beta_d\)，将定义 \(\kappa\) 的极限内表达式记为 \(\kappa_m\)。将 \(\log(1+1/m)\) 展开至四次，得 \(\kappa_{m+1}-\kappa_m=O(m^{-3})\)。因此 \(\kappa_m=\kappa+O(m^{-2})\)，直接求和可得
+\[
+ \beta_d=(d-1)\log d-\frac2d\sum_{j<d}j\log j
+       =\frac d2-\frac{\log d}{6d}-\frac{2\kappa}{d}+O(d^{-3}).
+\]
+更一般地，使用相同的权重 \(a_i\)，加权算术几何平均不等式给出
+\[
+   \sum_{i=1}^{d+1}\log(x_{i-1}+x_i)
+            \ge (1+1/d)\sum_{i=1}^d\log x_i+\beta_d
+\]
+其中 \(x_1,\ldots,x_d>0\)，\(x_0=x_{d+1}=0\)。所以在连续模型中，固定边长的乘积时，按二项式系数分配边长使所有相邻长度之和的乘积最小。
+
+\(d=1\) 时取整数区间即可。\(d\ge2\) 时可假设 \(\sigma\ge2\)，有限个小 \(n\) 用整数区间处理。当 \(d\ge4\) 时取 \(j=3\)，当 \(d=2,3\) 时取 \(j=2\)。置
+\[
+ m_i=\sigma b_i,\quad
+ M_i=\lfloor m_i\rfloor\ (i\ne j),\qquad
+ M_j=\left\lceil n\big/\prod_{i\ne j}M_i\right\rceil,\qquad
+ N=\prod_{i=1}^d M_i.
+\]
+把系数分别取遍 \(\{0,\ldots,M_i-1\}\) 的多项式在 \(\xi\) 处求值，再从所得的 \(N\) 个点中任选 \(n\) 个。普通和集大小至多为 \(\prod_i(2M_i-1)\)。若 \(M_j\ge M_1+1\)，则
+\[
+ (2M_1-1)(2M_j-1)\le4M_1(M_j-1),\qquad
+ (M_j-1)\prod_{i\ne j}M_i<n .
+\]
+这就给出 \(|A+A|\le2^dn\)。若 \(M_j=M_1\)，则必有 \(d=2\) 且 \(\sigma\) 为整数，此时 \(N=n\)。不可能出现 \(M_j<M_1\)。
+
+下面说明取整为何仍可保留~\eqn{main} 所需的精度。写 \(\eps_i=\log(M_i/m_i)\)，有
+\[
+ \sum_i|\eps_i|=O(1/\sigma),\qquad
+ 0\le\sum_i\eps_i=\log(N/n)\le1/(\sigma b_j).
+\]
+事实上，\(\sum_i1/b_i\le3\)，向下取整带来的对数损失总和至多为 \(6/\sigma\)，最后向上取整的对象又至少为 \(\sigma b_j\)。
+取 \(m_0=m_{d+1}=0\)，\(\eps_0=\eps_{d+1}=0\)。移位和集的对数至多为
+\[
+   G(\eps)=\sum_{i=1}^{d+1}\log(m_{i-1}e^{\eps_{i-1}}+m_i e^{\eps_i}).
+\]
+两个端点因子对整个盒子精确成立，内部每个因子还可减一。关键的抵消是
+\[
+    \partial_i G(0)=\frac{b_i}{b_{i-1}+b_i}
+                   +\frac{b_i}{b_i+b_{i+1}}=\frac{d+1-i}{d}+\frac{i}{d}.
+\]
+沿 \(t\eps\)，每个内部项的二阶导数为 \(w(1-w)(\eps_i-\eps_{i-1})^2\)，其中 \(w\) 是对数内第一项所占比例。由误差有界和二项式系数之比得 \(w(1-w)\ll(i-1)(d+1-i)/d^2\)。由于 \(j\le3\)，每个涉及位置 \(1,j,d\) 的项的权重都是 \(O(1/d)\)。这正是选取靠近边界的边来补偿取整误差的原因。\(G\) 的两个端点项均为线性，除去 \(1,j,d\)，每个 \(|\eps_i|\ll1/(\sigma d)\)。所以
+\[
+ G(\eps)=G(0)+(1+1/d)\sum_i\eps_i+O(1/(\sigma^2d)).
+\]
+由于 \(G(0)=(d+1)\log\sigma+\log P_{d+1}\)，由~\eqn{binom} 得
+\begin{equation}\eld{upper}
+ F\le L/d+\beta_d+O\big(1/(\sigma b_j)+1/(\sigma^2 d)\big).
+\end{equation}
+由 \(b_j\gg d^2\)，误差为 \(O(1/d^2)\)。固定 \(d\) 时误差为 \(O_d(n^{-1/d})\)。当 \(L\ge C d^2\) 且绝对常数 \(C\) 充分大时，由 \(b_i\le2^{d-1}\) 得 \(\sigma\ge\exp(L/(2d))\)。最后取距离 \(R\) 最近的整数 \(d\)，用 \(f(d)=R+(R-d)^2/(2d)\) 得到定理~\ref{thm:main} 的上界。
+
+\section{压缩与小倍增}\label{sec:down}
+\subsection{压缩和倒序}
+可设 \(B\) 是 \(\Z_{\ge0}^m\) 中的下闭集，参见~\cite[引理 2.5]{CL}。所谓下闭，是指每个坐标都不大于某个集合内点相应坐标的非负整数向量也属于该集。沿同一坐标同时压缩两个加数集合，把非空平行纤维换成从零起的等长整数区间。固定其他输出坐标，若一对可用输入纤维的长度为 \(u,v\)，原输出纤维至少有 \(u+v-1\) 个点。取所有可用对的最大值。压缩后的输出区间彼此嵌套，恰好达到这个最大值，故和集不会增大。对 \(B,SB\) 从第 \(m+1\) 位到第一位倒序同时压缩。除固定为零的两个位置外，第二份的操作恰是第一份操作的平移。对 \(B+B\) 做相同的压缩也可知普通倍增不会变大。沿新坐标压缩时，原已下闭方向的纤维嵌套，故原来的下闭性保持。下文 \(E,F\) 均指压缩后的量。
+
+把 \(m+1\) 个输出坐标反过来，相当于把两个输入的 \(m\) 个坐标各自反过来再交换加数，故 \(F\) 不变。给定任一前缀，下一坐标的条件概率在非负整数上单调不增，因为相应后缀集合嵌套。因此
+\[
+              p_j=\PP(X_j=0),\qquad q_j=\PP(X_j>0)
+\]
+在两个方向上都成立。使用其他任意坐标顺序时，零概率仍然不变，条件熵则可能改变。在原始编号下，用 \(h_j^\leftarrow\) 表示倒序读取时第 \(j\) 位的条件熵。
+
+
+记 \(H_j=\hh(X_j)\) 为无条件熵。下文要用到两条推论，
+\begin{equation}\eld{proj}
+        p_j\le\exp(E-H_j),\qquad
+        p_j H_j\le E-Q\log2+(2c+\log 2)q_j.
+\end{equation}
+事实上，固定第 \(j\) 位为零的切片有 \(np_j\) 个元素。对第 \(j\) 位的每个不同值选一个代表点，用这些代表点平移切片，可得 \(B+B\) 中互不相交的子集，第一式得证。第二式只需读取 \(B+B\) 时先读第 \(j\) 位，在该位取独立输入，之后按 \(v=1/2\) 使用~\eqn{couple}。由~\eqn{mode}，第一步的增量至少为 \(p_jH_j-2c q_j\)，剩余位置的增量至少为 \((Q-q_j)\log2\)，因为重排坐标保持 \(q\)。
+
+还要用到~\eqn{profile} 的一个特例。若 \(I=\{i_1<\cdots<i_k\}\)，\(k>0\)，则让 \(a\) 从 1 开始，仅在经过 \(I\) 中每个位置时下降 \(1/k\)，最后降到 0。保留 \(I\) 上的非负熵函数项，得到
+\begin{equation}\eld{select}
+          F\ge k^{-1}\sum_{j\in I}h_j+\beta_k-2\sum_{j\in I}p_j .
+\end{equation}
+\(I\) 中的位置不必连续。若 \(I\) 上的 \(q_j\) 均为 1，所保留的熵函数项之和为 \(\beta_k\)，每个位置的实际修正量至多为 \(2p_j\)。
+
+\subsection{只有少数系数承担主要熵的情形}
+设 \(E\le d\log2\)，\(L\ge C d^2\)，\(C\) 是充分大的绝对常数。令 \(\mu=L/d\)。由凹函数 \(b\) 的梯形公式可知 \(\beta_d\le d/2\)，故可设 \(F\le f(d)\)。令 \(I=\{j:h_j\ge\mu/4\}\)，\(k=|I|\)。由~\eqn{proj}，在 \(I\) 上有 \(p_j\le\exp(-\mu/8)=:\rho\)。于是 \(k(1-\rho)\le Q\le d\)，由整数性得 \(k\le d\)。
+
+在 \(I\) 外，\(q\) 的总和至多为 \(d-k+k\rho\)。用同步估计 \(L-W\le E+2cQ\)，有
+\[
+       \sum_{j\notin I}h_j\le(\mu/4)(d-k+k\rho)+O(d).
+\]
+在 \(I\) 上，由~\eqn{select} 和~\eqn{binom} 得
+\(\sum_{j\in I} h_j\le kF-k^2/2+O(d)\)，对 \(k=0\) 也成立。相加并用 \(F\le f(d)\)，得到
+\[
+       (d-k)(\mu-d/2)+(d-k)^2/2
+                           \le (\mu/4)(d-k)+O(d).
+\]
+由于 \(C\) 取得充分大，只能有 \(k=d\)。
+
+\(I\) 外有任一坐标非零的概率至多为 \(d\rho\)。把 \(B\) 限制到这些坐标全为零的子集 \(B'\)，则 \(L_{B'}\ge L-O(d\rho)\)，且 \(B'\) 上 \(I\) 中每位取零的概率至多为 \(\rho/(1-d\rho)\)。\(B'\) 仍为下闭集。对 \(B'\) 用~\eqn{select}，再用 \(B'+SB'\subseteq B+SB\)，得
+\[
+           F\ge L/d+\beta_d-O(d\rho).
+\]
+这就证明了定理~\ref{thm:dyadic} 中的指数小误差，也证明了这一参数范围内的~\eqn{dyadic}。
+
+\section{在零系数处切开序列}\label{sec:cut}
+现在把剩下两种情形放在一起处理。对定理~\ref{thm:main} 取 \(D=R\)。对定理~\ref{thm:dyadic} 取 \(D=d\)，此时 \(E\le d\log2\)，\(L\le C d^2\)，其中 \(C\) 已在上节固定。令
+\[
+      T=\log D,\qquad \delta=L/D^2-1/2,\qquad f(D)=L/D+D/2 .
+\]
+因此 \(D\asymp R\)，\(0\le\delta=O(1)\)，无约束时 \(\delta=0\)。由~\eqn{upper}，求极小值时可设 \(D\) 充分大且 \(F\le f(D)\)。所有隐含常数均与系数序列长度无关。
+
+若 \(C'\subseteq B\)，\(\log(n/|C'|)\le t\le3T\)，则由和集的包含关系有 \(F_{C'}\le f(D)+t\)，\(E_{C'}=\log(|C'+C'|/|C'|)\le E+t\)。由~\eqn{Q}、\eqn{W} 和~\eqn{first}，
+\begin{equation}\eld{rough}
+         W_{C'}=L+O(D),\qquad Q_{C'}\asymp D .
+\end{equation}
+在倍增受限时还有 \(Q_{C'}\le D+t/\log2\)。对 \(0\le W'\le L\) 及 \(x>0\)，有
+\begin{equation}\eld{tangent}
+ \frac{W'}{x}+\frac{x}{2}
+ \ge \frac{2\sqrt{W'L}}D-\delta x
+ \ge f(D)-\frac{2(L-W')}{D}-\delta(x-D).
+\end{equation}
+若 \(x=W'=0\)，左边按零处理。特别地，若 \(x\) 为 \(C'\) 的部分 \(q\) 之和，或两个符合条件的集合各自部分 \(q\) 之和的平均，则在两种情形下，最后一项均至少为 \(-O(t)\)。
+
+\begin{lemma}\label{lem:cut}
+令 \(X\) 在 \(B\) 上均匀。若 \(0\le t\le3T\) 且 \(p_i\ge e^{-t}\)，则
+\begin{equation}\eld{cut}
+               \min\{\hh(X_{<i}),\hh(X_{>i})\}\ll(1+t)^2.
+\end{equation}
+这里的两个量都是整段的无条件熵。
+\end{lemma}
+\begin{proof}
+本证明用 \(C\) 表示切片 \(C=\{x\in B:x_i=0\}\)，则 \(L_C\ge L-t\)，\(F_C\le f(D)+t\)。在 \(C\) 上第 \(i\) 位恒为零，\(h_i=q_i=0\)。以 \(-,+\) 为下标表示断口左、右两段。两段分别用~\eqn{first}，得到
+\[
+ f(D)+t\ge F_C\ge
+   \frac{W_-+W_+}{Q_{\max}}+\frac{Q_{\max}}2+\frac{Q_{\min}}2-8/e
+   \ge f(D)-O(1+t)+Q_{\min}/2 ,
+\]
+其中 \(Q_{\min},Q_{\max}\) 分别是两段中较小和较大的 \(Q\)，并用到了~\eqn{rough} 和~\eqn{tangent}。因为 \(C\) 下闭，反向读取时每段的 \(Q\) 都不变。选择方向使 \(Q_-=Q_{\min}=O(1+t)\)，于是 \(Q_+\asymp D\)。在这个方向上再次使用两段估计，得到 \(W_-=O((1+t)^2)\)。确实，若 \(Q_->0\)，
+\[
+ F_C\ge\frac{W_-+W_+}{Q_+}+\frac{Q_+}2
+            +W_-\left(\frac1{Q_-}-\frac1{Q_+}\right)-8/e ,
+\]
+前两项之和至少为 \(f(D)-O(1+t)\)。若 \(Q_-=0\)，直接有 \(W_-=0\)。
+
+由于 \(W_+=L+O(D)\)，由~\eqn{tangent}，仅右段就贡献至少 \(f(D)-O(1+t)\)。直至第 \(i\) 步都取独立输入，便有 \(\sum_{j\le i}I_j\ll1+t\)。由~\eqn{ind} 及 \(h_0=h_i=0\)，
+\[
+ \sum_{j<i}p_jh_j\le \sum_{j\le i}p_jh_{j-1}
+                   +\sum_{j\le i}(h_j-h_{j-1})_+
+           \le 2\sum_{j\le i}I_j+2cQ_-.
+\]
+这证明了 \(M_C:=\sum_{j<i}h_j(C)=O((1+t)^2)\)。
+
+限制到 \(C\) 后，前缀熵可能已经变化。为把估计传回 \(B\)，要用到两种混合和集。先对 \(B+SC\subseteq B+SB\) 取两份独立输入。重复~\eqn{tv} 的证明，代入 \(\max(x,y)=(x+y+|x-y|)/2\)，得到
+\[
+       \sum_j|h_j(B)-h_{j-1}(C)|\le 2F+L-L_C .
+\]
+对 \(C\) 用~\eqn{tv}，得 \(\sum_j|h_j(B)-h_j(C)|=O(D)\)。以横线表示 \(B,C\) 各量的算术平均，特别地 \(\bar h_j=(h_j(B)+h_j(C))/2\)，\(\bar q_j=(q_j(B)+q_j(C))/2\)。刚才的估计给
+\[
+ \sum_j(1-\bar q_j)\bar h_j
+ \le \tfrac12\sum_{U\in\{B,C\}}(L_U-W_U)
+      +\tfrac14\sum_j|h_j(B)-h_j(C)|=O(D),
+\]
+第一项对 \(B,C\) 计重求和。这里还用到了~\eqn{W} 和 \(0\le q_j\le1\)。
+
+分别估计 \(B+SC\) 和 \(C+SB\) 的基数对数，再取平均。两者都包含于 \(B+SB\)。前 \(i\) 步只保留来自 \(B\) 的熵，即前一种和取 \(a_j=1\)，后一种和取 \(a_j=0\)。自第 \(i+1\) 步起，对两种和用相同权重，从 1 开始按右段 \(\bar q_j\) 所占比例递减。令 \(M_B=\sum_{j<i}h_j(B)\)。扣除 \(\bar L\) 后，前 \(i\) 步贡献
+\[
+ \tfrac12\Big(\sum_{j\le i}h_j(B)+\sum_{j<i}h_j(B)\Big)
+           -\sum_{j\le i}\bar h_j=\tfrac12(M_B-M_C).
+\]
+记 \(x=\sum_{j>i}\bar q_j\)，\(W'=\sum_{j>i}\bar q_j\bar h_j\)。若 \(x>0\)，剩余步骤贡献至少为
+\[
+ \sum_{j>i}\left((a_j-a_{j+1})\bar h_j+
+    \bar q_j\{\eta(a_j)+\eta(1-a_{j+1})\}\right)
+                    \ge W'/x+x/2-4/e,
+\]
+这里和~\eqn{first} 一样使用了分部求和，左边的求和至第 \(m\) 位结束。若 \(x=0\)，用零作为下界。边界处 \(a_{i+1}=1\)，故移位输入在该处的项为零。又因 \(h_i(B)\le F=O(D)\)，有 \(L-W'\le(M_B+M_C)/2+O(D)\)。由~\eqn{tangent}，
+\[
+ f(D)+t/2\ge\tfrac12(M_B-M_C)+f(D)
+                  -(M_B+M_C)/D-O(1+t).
+\]
+整理即得 \(M_B\ll(1+t)^2\)。所选读取方向给出~\eqn{cut} 中的一个熵，结论成立。
+\end{proof}
+\section{近乎等距网格上的熵和}\label{sec:mesh}
+在一段连续坐标上，按读取次序赋正权 \(v_1,\ldots,v_d\)。本节在段内重新编号，\(d\) 仅表示段长。设
+\[
+ v_1,v_d\in\{1/2,1\},\qquad v_j=1\ (1<j<d),\qquad s=\sum v_j\asymp D.
+\]
+记 \(x_j=\sum_{k\le j}v_k\)，\(u_j=x_j/s\)，\(x_0=u_0=0\)。
+在该段内取 \(a_j=1-u_{j-1}\)，段前取 1，段后取 0。则~\eqn{profile} 的第一项为 \(\sum v_j h_j/s\)。先计算在第二项中将该段的 \(q_j\) 全换为 1 得到的表达式。
+
+\begin{lemma}\label{lem:mesh}
+在上述假设下，
+\begin{equation}\eld{mesh}
+ \sum_{j=1}^d \{\eta(1-u_{j-1})+\eta(u_j)\}
+  =s/2-\frac{T}{6s}
+           +\sum_{j\in\{1,d\}}\frac{v_j(1-v_j)T}{2s}+O(1/s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+比较 \(D_b=\frac12\sum_j v_j(b(u_j)+b(u_{j-1}))\) 和 \(s\int_0^1 b=s/2\)。首尾两个区间的误差各为 \(O(1/s)\)。例如，在 \(0\le x\le2\) 上一致地有 \(b(x/s)=(x/s)\log s+O(1/s)\)，线性项积分精确。对内段，用 \(b''(u)=-1/u-1/(1-u)\)，将梯形公式减去积分再乘 \(s\)，得
+\[
+ -\frac{v_j^3}{12s}\left(\frac1{x_{j-1}}+\frac1{s-x_{j-1}}\right)
+ +O\left(\frac1s\left(\frac1{(j-1)^2}+\frac1{(d-j)^2}\right)\right).
+\]
+这由左端点处的二次泰勒多项式积分并估计区间上的三阶导数得到。由于 \(x_{j-1}=j-1+O(1)\)，\(s-x_{j-1}=d-j+1+O(1)\)，两份调和和给
+\(D_b=s/2-(\log s)/(6s)+O(1/s)\).
+
+令 \(\psi(u)=\eta(u)-\eta(1-u)\)。若端点也暂乘以 \(v_j\)，则~\eqn{mesh} 的左边减去 \(D_b\) 恰为
+\[
+              \tfrac12\sum_j(v_j-1)(\psi(u_j)-\psi(u_{j-1})),
+\]
+因为 \(\psi(0)=\psi(1)=0\)。所有内段项均为零。首尾两段的函数增量各为 \(v_j T/s+O(1/s)\)。将端点的熵函数权重还原为 1，各补回 \((1-v_j)\eta(v_j/s)\)。再用 \(\log s=T+O(1)\)，即得~\eqn{mesh}。
+\end{proof}
+
+
+\section{将误差限制在端点附近}\label{sec:local}
+对 \(0\le q\le1\) 令 \(\gamma(q)=q\log(e/q)\)，在零点按连续性取值。当分布支撑在非负整数上时，可以加强独立输入的估计。
+\begin{lemma}\label{lem:zero}
+对下闭集及第~\ref{sec:first} 节的独立前缀，存在绝对常数 \(c_*>0\)，使得
+\begin{equation}\eld{zero}
+ I_j\ge p_j\max\{c_*q_{j-1},\,h_{j-1}-\gamma(q_{j-1})\}.
+\end{equation}
+特别地，\(I_j\gg p_j\min(h_{j-1},h_{j-1}^2)\)。
+\end{lemma}
+\begin{proof}
+固定两个前缀，写 \(U=X_j,V=Y_{j-1}\)，记 \(\pi_t=\PP(V=t)\)，\(R_t=\PP(V\ge t)\)，\(s_t=\PP(U+V=t)\)，\(p=\PP(U=0)\)。我们断言
+\[
+       \ii(V;U+V)\ge p\sum_{t:\pi_t>0}\pi_t\log(R_t/\pi_t).
+\]
+事实上，将互信息写成各 \(v,t\) 对应的 \(\pi_v(a\log(a/s_t)-a+s_t)\) 之和，其中 \(a=\PP(U=t-v)\)，略去输出质量为零的项。各项非负。对每个 \(\pi_t>0\) 的 \(t\)，只保留 \(v\ge t\)，得到
+\[
+ p\pi_t\log(p/s_t)-p\pi_t+R_t s_t\ \ge\ p\pi_t\log(R_t/\pi_t),
+\]
+最后一步对 \(s_t\) 取极小值。这里用到了 \(v>t\) 时 \(a=0\)。
+
+令 \(q=1-\pi_0\)。在 \([0,1]\) 的一个划分中，\(R_t\) 是长度为 \(\pi_t\) 的区间的右端点，且零点项无贡献，故 \(\sum_{t:\pi_t>0}\pi_t\log R_t\ge\int_0^q\log u\,du=-\gamma(q)\)。若 \(q\le1/2\)，则断言的和式中 \(t=0\) 的项至少为 \(q/2\)。否则由下闭性，每个 \(\pi_t<1/2\)。满足 \(R_t\ge3/4\) 的指标的总质量至少为 \(1/4\)，其上只要 \(\pi_t>0\)，就有 \(\log(R_t/\pi_t)\ge\log(3/2)\)。对独立前缀取平均，利用 \(\gamma\) 的凹性即得~\eqn{zero}。最后的推论由 \(\gamma(q)\le\min(1,2\sqrt q)\) 得出，当 \(h_{j-1}\le2\) 时按 \(q=h_{j-1}^2/16\) 分界即可。
+\end{proof}
+
+\subsection{第一对端点}
+在引理~\ref{lem:cut} 中取 \(t=3T\)。每个满足 \(p_i\ge D^{-3}\) 的位置，都有 \(\hh(X_{<i})\) 或 \(\hh(X_{>i})\) 至多为 \(C_1(1+3T)^2\)，其中 \(C_1\) 固定。将两种情形分别称为左侧和右侧。当 \(D\) 充分大时两者互斥，且全部左侧位置先于右侧位置。事实上，若有一个右侧位置不晚于左侧位置 \(i\)，则 \(L\le\hh(X_{<i})+h_i+\hh(X_{>i})\le O(T^2)+O(D)\)，矛盾。
+
+取 \(l_0\) 为最后一个左侧位置，\(r_0\) 为第一个右侧位置。若某侧为空，相应地取 0 或 \(m+1\)，不为缺失端点赋正权。区间 \([l_0,r_0]\) 外的熵在任一读取方向上总计为 \(O(T^2)\)，因为整段条件熵至多等于其无条件熵。相应 \(q\) 之和也为 \(O(T^2)\)。严格介于两端之间的位置满足 \(p_j<D^{-3}\)，由~\eqn{rough}，其个数为 \(O(D)\)，且 \(\sum_{l_0<j<r_0}p_j=O(D^{-2})\)。
+
+以下整数性引理适用于本节和下一节的网格。
+\begin{lemma}\label{lem:integer}
+在倍增受限时，选若干普通位置赋权 1，设它们的 \(p_j\) 之和为 \(o(1)\)。另选至多两个位置，各赋权 \(1/2\) 或 1，要求各自的 \(H_j=\hh(X_j)\ge100\)。则 \(D\) 充分大时总权 \(s\) 满足 \(s\le D\)。
+\end{lemma}
+\begin{proof}
+若 \(s>D=d\)，则由整数性有 \(s\ge d+1/2\)。又 \(Q\ge s-2-o(1)\)，所以 \(d-Q\le2\)。由~\eqn{proj} 的第二式，各附加位置满足 \(p_jH_j\le3\log2+2c<7\)。故 \(Q\ge s-14/100-o(1)>d\)，矛盾。
+\end{proof}
+
+对 \(l_0,r_0\) 之间的每个位置取权 1。对于存在的端点，若 \(H_j\ge100\) 则取权 1，否则取 0。其余位置取零。正权位置组成长度为 \(s\asymp D\) 的连续段，因为 \(Q\asymp D\)，段外 \(q\) 的总和仅为 \(O(T^2)\)。按第~\ref{sec:mesh} 节选取 \(a\)。由引理~\ref{lem:integer}，在倍增受限时 \(s\le D\)。两种情形均有 \(f(s)\ge f(D)\)，因为 \(f\) 在 \(R\) 处取到最小值，且在其左侧单调递减。
+
+被略去的熵总计为 \(O(T^2)\)。在~\eqn{mesh} 中恢复真实的 \(q\) 时，两个端点的损失为 \(O(T/s)\)，普通位置的总损失为 \(O(D^{-2})\)。于是
+\begin{equation}\eld{prelim}
+ \cB_B(a)\ge (L-O(T^2))/s+s/2-O(T/s),\qquad
+        0\le F-\cB_B(a)=O(T^2/D).
+\end{equation}
+如果左端点存在，则直至 \(l_0\) 均有 \(a_j=1\)，这也包括该端点取零权的情形。由~\eqn{replace}，
+\begin{equation}\eld{indbudget}
+       \sum_{j\le l_0}I_j=O(T^2/D),\qquad
+       I_{l_0+1}=O\big((T^2+h_{l_0})/D\big).
+\end{equation}
+对第二个估计，将独立前缀多取一步，再用
+\(D_{l_0+1}-h_{l_0+1}\le h_{l_0}/s+b(1/s)\)。倒序读取时对 \(r_0\) 有相应估计。
+
+\subsection{沿相邻位置传递零点概率}
+在满足 \(p_j\ge D^{-1/2}\) 的位置中，取最后一个左位置 \(l\) 和第一个右位置 \(r\)，端点缺失时沿用原约定。于是 \(l\le l_0\) 且 \(r\ge r_0\)。若左端点存在，则~\eqn{zero} 及~\eqn{indbudget} 给出
+\[
+                 \sum_{j\le l}p_j q_{j-1}\ll T^2/D .
+\]
+从 \(l\) 向前递推，\(p_j\ge D^{-1/2}\) 迫使 \(q_{j-1}\ll T^2/\sqrt D\)，故同样有 \(p_{j-1}\ge D^{-1/2}\)。求和得 \(\sum_{j<l}q_j\ll T^2/\sqrt D\)。在 \(2\le j<l\) 上对~\eqn{ind} 求和，因这些位置有 \(p_j\ge1/2\)，得到 \(\sum_{j<l-1}h_j\ll T^2/\sqrt D\)。当 \(l>1\) 时，由~\eqn{zero} 得
+\[
+         h_{l-1}\le\gamma(q_{l-1})+I_l/p_l\ll T^3/\sqrt D .
+\]
+在 \(r\) 处倒序重复，得到
+\begin{equation}\eld{local}
+  \hh(X_{<l})+\hh(X_{>r})\ll T^3/\sqrt D,\qquad
+                    \sum_{l<j<r}p_j\ll T^2/\sqrt D .
+\end{equation}
+对第二式，位置 \(l<j\le l_0\) 和 \(r_0\le j<r\) 都满足 \(p_j<D^{-1/2}\)，个数为 \(O(T^2)\)。事实上，除 \(l_0,r_0\) 本身外，这些位置的总熵为 \(O(T^2)\)，且 \(h_j\ge q_j\)。其余内部位置的 \(p\) 之和为 \(O(D^{-2})\)。
+
+\section{完成下界证明}\label{sec:finish}
+对区间 \([l,r]\) 的每个实际存在的端点，用 \(h^*\) 表示从该端开始读时在这个位置的条件熵，即左端取 \(h_l\)，右端取 \(h_r^\leftarrow\)。另一方向的条件熵至多为 \(h^*+o(1)\)，因为它不超过该坐标的无条件熵，再应用~\eqn{local} 即可。以 \(k\) 表示端点向内的相邻位置，即左侧为 \(l+1\)，右侧为 \(r-1\)。每一端各设 \(P=Dp_k\)。两端所涉及的输出步骤不同。
+
+若 \(h^*\ge T/8\)，称这个端点为大端点。回忆 \(\nu=1/256\)。从所讨论的一端开始读取，由~\eqn{indbudget} 得 \(I_k\ll(T^2+h^*)/D\)，因为在左边有 \(l<l_0\) 或 \(l=l_0\)，右边同理。引理~\ref{lem:zero} 给出
+\begin{equation}\eld{gain}
+   P\ll
+   \begin{cases}
+       T & h^*\ge T/8,\\
+       T^2 D^{2\nu} & D^{-\nu}\le h^*<T/8 .
+   \end{cases}
+\end{equation}
+
+\subsection{选取两端权重}
+所有内部位置以及所有大端点均取权重一，记其个数为 \(s_0\)。在受限情形下，由~\eqn{local} 和引理~\ref{lem:integer} 知 \(s_0\le D\)。对其余满足 \(h^*\ge D^{-\nu}\) 的端点取权重 \(1/2\)，但在受限且 \(s_0=D\) 时不取。其他位置权重为零。因此总权重 \(s\asymp D\)，且在受限情形下 \(s\le D\)。正权重位置形成连续块，倒序时各位置的权重保持不变。
+
+记 \(P_0\) 为各大端点的零点概率之和。任一方向被略去的总熵均为 \(O(D^{-\nu}+P_0)\)。只需说明 \(s_0=D\) 时的特殊规则。此时有
+\[
+  0\le D-Q\le P_0+O(T^2/\sqrt D),\qquad
+   \sum_{\text{略去的 }j}q_j\le P_0+O(T^2/\sqrt D).
+\]
+先由 \(D-Q\le2+o(1)\)，在各大端点用~\eqn{proj} 得 \(P_0=O(1/T)\)。于是略去的端点处 \(p_j\ge1/2\)，再用~\eqn{proj} 得 \(H_j\ll P_0+T^2/\sqrt D\)。在 \([l,r]\) 外使用~\eqn{local} 即可。
+
+对这个块采用第~\ref{sec:mesh} 节的 \(a_j\)。在~\eqn{profile} 的熵函数项中，暂将每个正权重端点的 \(q\) 换成 1，结果记为 \(B^*\)。将内部 \(q_j\) 从 1 恢复为真实值的损失乘以 \(s\) 后为 \(O(D^{-\nu})\)。事实上，\(l_0<j<r_0\) 时有 \(\sum p_j=O(D^{-2})\)。其余内部位置距离网格端点至多 \(O(T^2)\) 步，故在这些位置上 \(\eta(a_j)+\eta(1-a_{j+1})=O(T^3/s)\)，再由~\eqn{local} 求和即可。
+
+记权重为一半的端点个数为 \(m_{1/2}\)。在任一方向上，网格估计都给出
+\begin{equation}\eld{provisional}
+      sB^*\ge L+s^2/2-T/6+m_{1/2}T/16-O(1).
+\end{equation}
+这是因为每个半权端点由~\eqn{mesh} 增加 \(T/8\)，而在条件熵之和中至多损失 \(h^*/2+o(1)\le T/16+o(1)\)。若 \(m_{1/2}=0\)，单位网格对应的熵函数之和恰为 \(\beta_s\)，因而有更精确的估计
+\begin{equation}\eld{unitprofile}
+                  sB^*\ge L+s\beta_s-O(D^{-\nu}+P_0).
+\end{equation}
+
+\subsection{分出端点处零原子的一部分}
+在 \(B^*\) 中，每个被纳入的端点只改变一个输出步骤，因为该端点的两个 \(\eta\) 项中有一个为零。正序时，左侧对应 \(l+1\)，右侧对应 \(r\)。对权重为 \(w>0\) 的端点，置 \(z=w/s\)。在其对应步骤中，记 \(U\) 为内邻系数，\(V\) 为端点系数。按当前方向给定各自前缀时，两者的条件熵分别为 \(h_{\rm in},h_{\rm end}\)。扣除 \(L\) 前的暂定贡献至多为
+\[
+             D^*=(1-z)h_{\rm in}+z h_{\rm end}+b(z).
+\]
+以 \(1/s\) 为单位计算超过 \(D^*\) 的增益。记 \(p\) 为端点的零点概率。无论先前使用何种允许的耦合，对~\eqn{improved} 取 \(v=z\)，得到放大后的增益至少为
+\begin{equation}\eld{penalty}
+    -\mathcal L(sp_k,w p)\ \ge\
+     -w p\{1+\log(1+C P/(w p))\},
+\end{equation}
+这里用到了凹性及 \(s\asymp D\)，\(C\) 为绝对常数。若 \(w=1/2\)，则由关于 \(p\) 的单调性及~\eqn{gain}，损失至多为 \(\nu T+O(\log T)\)。
+
+设 \(w=1\)，则 \(h^*\ge T/8\)，且 \(P\ll T\)。若 \(p<D^{-2\nu}\)，式~\eqn{penalty} 在任一方向上都只损失 \(O(D^{-\nu})\)。否则先考虑从该端点出发的方向。先前的权重 \(a_j\) 全是一，故可无损使用独立前缀，且 \(h_{\rm end}=h^*\)。在 \(V\) 的条件分布中，给零点质量的一半加上标记。无条件的标记概率为 \(\lambda=p/2\)。
+
+有标记时取 \(V=0\)。无标记时，在 \(V\) 余下的归一化分布上使用~\eqn{improved}，取 \(v=z/(1-\lambda)\)。两个分支均保持 \(U\) 原有的条件边缘分布，平均后两个边缘分布都符合要求。给定标记只会降低和的条件熵。前缀独立使 \(U\) 的平均贡献恰为 \((1-z)h_{\rm in}\)。由链式法则，无标记时 \(V\) 的条件熵乘以 \(1-\lambda\) 后至少为 \(h^*-b(\lambda)\)。
+
+对无标记分支的损失函数 \(\mathcal L\) 连同分支概率一起取平均，再乘以 \(s\)，其值至多为 \(\mathcal L(sp_k,2p)\)。这是因为删去部分质量不会增加归一化之前的最大原子质量，且 \(sv\le2\)，而 \(\mathcal L\) 凹、一次齐次并单调不减。因此放大后的增益至少为
+\[
+ \frac{\lambda h^*-b(\lambda)}{1-\lambda}
+  +s\left((1-\lambda)b\left(\frac z{1-\lambda}\right)-b(z)\right)
+                -\mathcal L(sp_k,2p).
+\]
+中间一项由 \(b(u)=u\log(e/u)+O(u^2)\) 展开，等于 \(\log(1-\lambda)+O(1/s)\ge-p-O(1/s)\)。在相反的读取方向上，该端点处的前缀可能相关，使用~\eqn{penalty} 即可。两个方向的放大增益之和至少为
+\[
+ p\bigl(h^*/2-4\log(1/p)-O(1+\log T)\bigr)-O(1/s)
+                      \ge pT/64
+\]
+其中 \(D\) 充分大。这里 \(b(\lambda)/(1-\lambda)\le p\log(2e/p)\)，两个损失项之和至多为 \(3p(1+\log(1+C P/p))\)，且 \(\log(1/p)\le 2\nu T\)。这个论证只在每个方向遇到的第一个被纳入的端点处用到前缀独立性。
+
+\subsection{恢复整数维数}
+在两个方向上完成耦合，对所得 \(sF\) 的两个下界取平均。每个方向的第二个边界步骤均无须独立性。由~\eqn{provisional}、\eqn{penalty} 及刚刚证明的增益得
+\[
+       sF\ge L+s^2/2-T/6+m_{1/2}T/32-O(1).
+\]
+对极小集，上界构造给出 \(F\le f(D)-T/(6D)+O(1/D)\)。由于
+\[
+ L+s^2/2-s f(D)=\tfrac12(s-D)^2+\delta D(D-s)
+                                    \ge\tfrac12(s-D)^2,
+\]
+先得 \(s=D+O(\sqrt T)\)。于是 \(sT/D=T+o(1)\)，重新比较即知 \(m_{1/2}=0\)，且 \(s=D+O(1)\)。
+
+现在 \(s\) 是整数，可以使用~\eqn{unitprofile}。两种次序取平均后，大端点的总增益至少为 \(TP_0/128-O(D^{-\nu})\)，因为 \(p<D^{-2\nu}\) 时所略去的增益可吸收入误差。扣除 \(O(P_0)\) 的损失后得到
+\begin{equation}\eld{roundlower}
+      sF\ge L+s\beta_s+TP_0/256-O(D^{-\nu}).
+\end{equation}
+利用 \(\beta_s\) 的展开及 \(s=D+O(1)\)，得到
+\[
+ F\ge f(D)+\frac{(s-D)^2}{2D}
+       -\frac{\log D}{6D}-\frac{2\kappa}{D}-O(D^{-1-\nu}).
+\]
+当 \(D=R\) 时有 \(|s-D|\ge\rho(R)\)。当 \(D=d\le R\) 时舍弃平方项即可。压缩只会使 \(F\) 不增。结合~\eqn{upper} 和第~\ref{sec:down} 节，定理~\ref{thm:main} 和~\ref{thm:dyadic} 得证。\hfill\qedsymbol
+
+\paragraph{压缩后可恢复的结构。}
+在本节的参数范围内，若对数增长率与最小值相差 \(O(D^{-1-\nu})\)，将同一论证与~\eqn{upper} 比较，得 \(P_0\ll D^{-\nu}/T\) 且 \((s-D)^2\le\rho(D)^2+O(D^{-\nu})\)。压缩后，除去占比 \(O(D^{-\nu})\) 的点，其余点的支撑都恰为同一段 \(s\) 个连续位置。事实上，式~\eqn{local} 控制了外部熵及内部零点概率，略去的端点总熵为 \(O(D^{-\nu}+P_0)\)，又有 \(q_j\le h_j\)。对例外事件取并集即可。在受限情形下 \(s=d\)。命题~\ref{prop:shape} 还描述了压缩之前的条件熵。
+
+\section{固定倍增上界时的变化}\label{sec:fixed}
+本节证明定理~\ref{thm:fixed}。全节固定 \(K\)，令 \(d=\lfloor\log_2 K\rfloor\)，常数可依赖于 \(K\)。由上界~\eqn{upper} 和压缩，只需考虑满足以下条件的下闭集 \(B\)，
+\[
+              |B+B|\le Kn,\qquad F\le L/d+O_K(1).
+\]
+
+\subsection{有界个纤维}
+对点 \(x\)，以 \(N(x)\) 表示正坐标的个数。由下闭性，
+\begin{equation}\eld{support}
+             \sum_{x\in B}2^{N(x)}\le |B+B|.
+\end{equation}
+确实，考虑向量 \(2x-\varepsilon\)，其中 \(\varepsilon_j\in\{0,1\}\)，且非零位只能出现在 \(x\) 的正坐标上。这些向量都属于 \(B+B\)，且逐坐标除以二再向上取整就能还原 \(x\)。
+
+\(B\) 上取值不恒定的坐标数为 \(O_K(1)\)。为此记这样的坐标数为 \(a\)，对应的单位向量 \(e_j\) 都在 \(B\) 内。由~\eqn{support}，至少一半的点满足 \(N(x)\le\log_2(2K)\)。用这些点构造 \(x+e_j\)，每个结果至多有 \(1+\log_2(2K)\) 种表示，因为 \(j\) 必须是输出的正坐标。于是 \(an/2\le Kn(1+\log_2(2K))\)。
+
+由~\eqn{support}，至少 \(1-K/2^{d+1}>0\) 比例的点满足 \(N(x)\le d\)。可能的支撑只有 \(O_K(1)\) 个，所以可取大小至多为 \(d\) 的支撑 \(I\)，使支撑恰为 \(I\) 的点集 \(C\) 有 \(\gg_K n\) 个点。由~\eqn{tv} 及和集的包含关系，\(h_j(C)\le F_C\le L/d+O_K(1)\)。这些条件熵之和为 \(L+O_K(1)\)，故当 \(n\) 充分大时，\(|I|=d\)，且在 \(I\) 上有 \(h_j(C)\ge L/d-O_K(1)\)。每个这样的坐标至少有常数乘 \(n^{1/d}\) 个取值。由~\eqn{proj} 中的不交平移论证，
+\begin{equation}\eld{smallp}
+              \#\{x\in B:x_j=0\}=O_K(n^{1-1/d})\quad(j\in I).
+\end{equation}
+
+将 \(B\) 投影到 \(I\) 外的坐标，记不同投影值的个数为 \(m\)。每个投影值取一个代表，分别平移 \(C\)，即得 \(B+B\) 中 \(m\) 个互不相交的子集，故 \(m=O_K(1)\)。记投影值 \(z\) 处的纤维为 \(B_z\subset\Z_{\ge0}^d\)，其大小记为 \(n_z\)。事实上，当 \(n\) 充分大时，\(I\) 是一串连续位置。因为用独立输入读取 \(C+SC\) 时，\(I\cup(I+1)\) 的每个位置都至少贡献 \(L/d-O_K(1)\)，故 \(|I\cup(I+1)|\le d+1\)。
+
+在 \(B\) 上对 \(I\) 直接使用~\eqn{select}。\(I\) 外的条件熵之和不超过投影的熵，后者至多为 \(\log m\)。因此
+\begin{equation}\eld{fiberbound}
+              F\ge (L-\log m)/d+\beta_d-O_K(n^{-1/d}).
+\end{equation}
+这证明了第一条结论。
+
+\subsection{二次幂右侧的第一个区间}
+用取值两两不同且系数为正的线性泛函给投影 \(z_1,\ldots,z_m\) 排序，则 \(z_1=0\)。若 \(m\ge2\)，可使 \(n_{z_2}\) 在所有非零纤维中最大。事实上，由于下闭性，在单位向量处必能找到一个这样的最大纤维。给该单位向量对应的坐标选最小权重，对其他权重作一般位置的微扰即可。暂写 \(n_i=n_{z_i}\)，\(C_i=B_{z_i}\)。序列
+\[
+        2z_1,\ z_1+z_2,\ 2z_2,\ \ldots,\ z_{m-1}+z_m,\ 2z_m
+\]
+在该泛函下严格递增。记 \(U=n^{1-1/d}\)，在各个纤维内用~\eqn{support}，再结合~\eqn{smallp}，得到
+\[
+           \sum_i |C_i+C_i|\ge2^d n-O_K(U).
+\]
+这是因为在纤维中有 \(d\) 个正坐标的点各贡献 \(2^d\)。在相邻的两个自身和之间，还有
+\[
+       \sum_{i<m}|C_i+C_{i+1}|
+            \ge \sum_{i<m}(n_i+n_{i+1}-1)
+            =2n-n_1-n_m-(m-1)\ge n-O_K(1),
+\]
+这里对按字典序排列的群 \(\Z^d\) 使用同一个递增路径下界。若 \(K<2^d+1\)，充分大的 \(n\) 时上述计数排除了 \(m\ge2\)。再由~\eqn{fiberbound} 即得~\eqn{fixed} 中的下界。
+
+设 \(K=2^d+1\)，\(d\ge2\)。若 \(m\ge2\)，同一个计数给出
+\(|C_1+C_2|\le n_1+n_2+O_K(U)\)。取 \(v=n_2/(n_1+n_2)\le1/2\)，按权重 \(v\) 用~\eqn{couple} 同步读取 \(C_1+C_2\)。每个 \(C_i\) 下闭，且由~\eqn{smallp}，每位取零的概率为 \(O_K(U/n_i)\)。于是
+\begin{align*}
+ \log |C_1+C_2|
+ &\ge (1-v)\log n_1+v\log n_2+d b(v)
+            -O_K\left(U\left(\frac{\eta(1-v)}{n_1}+\frac{\eta(v)}{n_2}\right)\right)\\
+ &\ge \log(n_1+n_2)+(d-1)b(v)-O_K(n^{-1/d}\log(1/v)),
+\end{align*}
+这里 \(n_1\ge n/m\)。因为 \(b(v)\ge v\log(1/v)\)，比较上下界得 \(v=O_K(n^{-1/d})\)。故所有非零纤维的总大小为 \(O_K(U)\)。将集合限制在 \(C_1\) 上，保留原来的坐标位置并在其他位置补零，基数的对数只损失 \(O_K(n^{-1/d})\)。对它用~\eqn{select} 和~\eqn{smallp} 即得~\eqn{fixed}。上界来自~\eqn{upper}。
+
+\subsection{小于四的全部固定倍增上界}
+现在 \(d=1\)。仍将投影按上述次序排列，考虑从 \((1,1)\) 到 \((m,m)\)、每步沿一个正坐标方向移动一格的路径。路径上的 \(2m-1\) 个投影和 \(z_i+z_j\) 都不同，每个至少给出 \(n_i+n_j-1\) 个和。对所有路径均匀取平均。各行水平步数在 \(m-1\) 分成 \(m\) 个非负有序部分的全部分法中均匀分布。故每行期望经过 \(1+(m-1)/m\) 个顶点，每列同理。因此
+\[
+             |B+B|\ge (4-2/m)n-(2m-1).
+\]
+由于 \(m=O_K(1)\)，充分大的 \(n\) 时必有 \(m\le m_K\)，在分界点 \(K=4-2/m_K\) 处也成立。若 \(I=\{j\}\)，则 \(F\ge h_j\ge L-\log m\)，即 \(|B+SB|\ge n^2/m_K\)。
+
+上界取 \(m=m_K\)，写 \(n=am+r,\ 0\le r<m\)。选取所有 \(x+y\xi\)，其中 \(x,y\) 为整数，\(0\le y<m\) 且 \(0\le x<a+\ev{y<r}\)。普通和集共有 \(2m-1\) 层。当 \(r=0\) 时其大小为 \((2m-1)(2a-1)\)。当 \(r>0\) 时其大小为
+\[
+        (2m-1)(2a-1)+(2r-1)+(m+r-1)\le (4-2/m)n.
+\]
+两个附加项分别计入可以取两个较长输入的层，以及可以取至少一个较长输入的层。以下反复使用一个平面下闭集恒等式。记 \(a(C),b(C)\) 为 \(C\) 的第一、第二坐标各自的取值数。若这两个坐标相邻，则
+\begin{equation}\eld{plane}
+ |C+SD|=b(D)|C|+a(C)|D|-a(C)b(D).
+\end{equation}
+事实上，给定输出的首尾坐标后，中间坐标是 \(C\) 的一列与 \(D\) 的一行之和。两者均是从零开始的整数区间，故对两者长度之和减一求和即得~\eqn{plane}。对上面的构造使用此式，恰得~\eqn{layers} 右边的值。
+
+反过来，取达到最小值的下闭集。由于上述构造给出 \(F\le L-\log m_K+O_K(1/n)\)，必有 \(m=m_K\)。而且投影的熵至少为 \(L-h_j\ge\log m-O_K(1/n)\)。由紧性和熵最大点的唯一性，各纤维大小均为 \(n/m+o_K(n)\)。
+
+令 \(Z\) 为除去位置 \(j\) 后的投影集，在原位置补零。令 \(Z_-,Z_+\) 分别为其在严格左侧和严格右侧的投影，\(\pi\) 表示删去输出位置 \(j,j+1\)。固定一对输入纤维，其两个自由坐标可以独立变化，故 \(\pi(Z+SZ)\) 中每个值至少对应 \((1/m^2+o_K(1))n^2\) 个和。因此投影值至多有 \(m\) 个。由下闭性，分别取支撑在两侧的输入，就能得到 \(Z_-\) 与 \(SZ_+\) 的所有组合。于是
+\[
+           m\le |Z_-||Z_+|\le|\pi(Z+SZ)|\le m .
+\]
+等号迫使 \(Z=Z_-\times Z_+\)。只有位置 \(j-1,j+1\) 还可能取非零值。若左侧更远的位置非零，移位后会使整个有限集 \(Z_-\) 在左侧出现一个非零平移，与等号矛盾。右侧同理，改用不移位的输入即可。若 \(u=|Z_-|,v=|Z_+|\) 均至少为 2，则 \(Z\) 为矩形，且
+\[
+ |B+B|\ge(2u-1)(2v-1)(2n/m-o_K(n))\ge(9/2-o_K(1))n,
+\]
+这与 \(K<4\) 矛盾。必要时倒序，\(B\) 在相邻两坐标上有 \(m\) 行、至少 \(\lceil n/m\rceil\) 列。用~\eqn{plane} 即得~\eqn{layers}，也包括 \(m=1\) 的情况。
+
+\subsection{倍增上界为五时的两族例外}
+设 \(4\le K\le5\)。若只有一个平面纤维，令 \(a,b\) 为两边长，\(t=a+b\)。则 \(s\le t\le n+1\)，由~\eqn{plane} 得
+\[
+              |B+SB|=tn-ab\ge tn-J(t)\ge H_n ,
+\]
+最后一步用到 \(J(t+1)-J(t)=\lfloor(t+1)/2\rfloor\)。取 \(a=\lfloor s/2\rfloor,\ b=\lceil s/2\rceil\)，从末行右端删去 \(r=J(s)-n<a\) 个点即可达到 \(H_n\)。数普通和集的最后两行得其大小为 \((2a-1)(2b-1)-3r=4n-2s+1+r\le4n\)。当 \(K<5\) 时只有一个纤维，因而~\eqn{five} 已证。
+
+现在设 \(K=5\)，取有 \(m\ge2\) 个纤维的极小下闭集。记 \(C=C_1\)，\(n_0=|C|=n-c\)，\(a=a(C), b=b(C)\)，\(t=a+b\)。本小节用 \(c\) 表示例外点数。已知 \(c=O(\sqrt n)\)。由~\eqn{smallp} 及 \(ab\ge n_0\) 得 \(a,b\asymp\sqrt n\)。若 \(C_2\) 在某一轴上长为 \(w\)，则这个区间与 \(C\) 相加，至少给出 \(n_0+(w-1)\min(a,b)\) 个和。由于 \(|C+C_2|\le n_0+n_2+O(\sqrt n)\)，\(C_2\) 的两个轴长都有界。因此 \(c=O(1)\)。
+
+将输出投影到 \(I\cup(I+1)\) 以外的位置。每个例外输入在移位之前或之后至少有一次投影非零。每种非零投影与 \(C\) 配对，便给出至少 \(n_0\) 个在 \(C+SC\) 以外的和。若 \(t\ge s\)，则 \(t n_0-ab\ge H_n-O(\sqrt n)\)，容不下这些新和。若 \(t\le s-2\)，则在充分大的 \(n\) 下，\(ab\le J(s-2)<n-c\)。因此
+\[
+               t=s-1,\qquad 1\le g:=n-J(t)\le c .
+\]
+在 \(C+SC\) 以外至多还可容纳 \(n+O(\sqrt n)\) 个和，故只可能有一种非零投影。若有单位向量与 \(I\) 不相邻，移位前后就会给出两种不同投影。用下闭性还可排除左右邻位同时出现，以及邻位取值超过一的情形。倒序并重新编号后，不妨设 \(I=\{1,2\}\)，所有例外点均形如 \((x,y,1)\)。若 \(y\) 有两个不同的值，把这些例外点移位后与 \(C\) 相加，便在第四坐标为一处给出 \(C\) 的两个不交平移。故例外点集恰为
+\[
+              D=\{(x,0,1):0\le x<c\}.
+\]
+
+记 \(\delta=b-a\)，\(z=ab-n_0=c-g-J(\delta)\)，于是 \(\delta,z=O(1)\)。由~\eqn{support} 得 \(|C+C|\ge4n_0-2t+1\)。因而
+\[
+ 5n\ge |B+B|= |C+C|+n_0+b(c-1)+2c-1
+                       \ge 5n-3c-2t+b(c-1),
+\]
+由于 \(b=t/2+O(1)\)，充分大的 \(n\) 下必有 \(c\le5\)。在第四坐标为一处，\(C+SD\) 及 \(D+SD\) 分别给出 \(n_0+a(c-1)\) 及 \(c^2\) 个和，两者的第三坐标不同。第四坐标为零且第三坐标为 \(b\) 时，按 \(C\) 的末行长度，\(D+SC\) 还给出至少 \(c(a-z)\) 个和。因此
+\begin{align*}
+ |B+SB|-H_n
+ &\ge t n_0-ab+n_0+a(c-1)+c^2+c(a-z)-H_n\\
+ &= J(\delta+1)+c\bigl(g-1+J(\delta)-\delta\bigr).
+\end{align*}
+除非 \(g=1\) 且 \(\delta\in\{1,2,3\}\)，该式均非负。又因 \(t\equiv\delta\bmod 2\)，当 \(t\) 为偶数时下界为 \(-3\)，为奇数时下界为 \(-4\)。
+
+当 \(g=1\) 时，取 \(c=5\)，若 \(t\) 为偶数就取 \(\delta=2\)，若为奇数就取 \(\delta=1\)。从 \(a\) 乘 \(b\) 的矩形末行右端去掉 \(z=4-J(\delta)\) 个点得到 \(C\)，再添入 \(D\)。此时 \(|B+B|=5n-15+2\delta+z\le5n\)。移位和集的上述计数也恰好取等。事实上，在第一坐标为 \(x<c\)、第三坐标为 \(1\le j<b\) 时，\(C+SC\) 的第二坐标填满一个从零起、长度至少为 \(b+a-z-1\ge a\) 的区间，已经覆盖这里的 \(D+SC\)。这就证明了~\eqn{five}。
+
+\subsection{首项系数的变化}
+设 \(5\le K\le6\)。我们先证明，除去 \(O_K(\sqrt n)\) 个点，其余均落在最大的两个纤维中。由下闭性和~\eqn{smallp}，各纤维的两边长均为 \(O_K(\sqrt n)\)。对任意两个纤维 \(C_i,C_j\)，记 \(b_i=b(C_i)\)，\(b_j=b(C_j)\)。与前面一样，在 \(b_i\) 乘 \(b_j\) 的行对阵列中对单调单位步路径取平均，得到
+\begin{align}
+ |C_i+C_j|
+ &\ge (b_i+b_j-1)(n_i/b_i+n_j/b_j-1)\notag\\
+ &\ge (\sqrt{n_i}+\sqrt{n_j})^2-O_K(\sqrt n).\eld{pair}
+\end{align}
+其中第一个纤维的每一行平均被访问 \((b_i+b_j-1)/b_i\) 次，第二个纤维同理。
+
+这次按 \(n_1\ge\cdots\ge n_m\) 重新排序。对每个 \(i,j\)，前 \(i\) 个和前 \(j\) 个纤维的投影之和至少有 \(i+j-1\) 种。故 \(B+B\) 中第 \(i+j-1\) 大的输出纤维由~\eqn{pair} 至少有 \((\sqrt{n_i}+\sqrt{n_j})^2-O_K(\sqrt n)\) 个点。当 \(m\ge3\) 时，记 \(x=\sqrt{n_1},y=\sqrt{n_2},z=\sqrt{n_3}\)。在 \(O_K(\sqrt n)\) 误差内，最大的五个输出纤维的总大小至少为
+\begin{align*}
+  4x^2+(x+y)^2+\max(4y^2,(x+z)^2)&+(y+z)^2+4z^2\\
+                         &\ge 6(x^2+y^2+z^2)+2z^2 .
+\end{align*}
+若 \(x+z\le2y\)，则左边超过 \(6(x^2+y^2+z^2)\) 的量为 \(2y(x+z)-x^2-z^2\ge2xz\)。否则超出量为 \(2(xy+xz+yz-2y^2)\ge2z^2\)。对 \(i\ge4\)，使用 \((i-1,i)\) 和 \((i,i)\) 又可增加至少 \(8n_i-O_K(\sqrt n)\)。由于 \(m=O_K(1)\)，当 \(m\ge3\) 时有 \(6n+2\sum_{i\ge3}n_i\le Kn+O_K(\sqrt n)\)。这证明了所需断言，甚至在 \(K<6\) 时排除了 \(m\ge3\)。
+
+若 \(m=1\)，平面情形的下界已经足够。否则保留 \(C=C_1\) 和 \(D=C_2\)，遇有并列时取投影为单位向量的 \(D\)。记
+\[
+ N=n_1+n_2=n-O_K(\sqrt n),\qquad q=n_2/N,\qquad
+ a=a(C),\quad b=b(C),\quad y=b(D)/b .
+\]
+必要时在定义边长之前倒序，使移位后的单位向量在 \(I\cup(I+1)\) 以外。恢复各自的输出投影后，\(C+SC\) 与 \(C+SD\) 不交。由~\eqn{plane} 和 \(ab\ge n_1\) 得
+\begin{align*}
+ |B+SB| &\ge aN+n_1 b(1+y)-O_K(n)\\
+        &\ge 2(1-q)\sqrt{1+y}\,n^{3/2}-O_K(n).
+\end{align*}
+计入两个自和，再对混合和使用~\eqn{pair} 的第一行，得到
+\begin{equation}\eld{theta}
+          (1-q)y+q/y\le \theta+O_K(n^{-1/2}).
+\end{equation}
+对 \(\theta<1\)，由于 \(0<y\le1\)，\(y\) 与 1 的距离有正下界。解出 \(q\)，得到
+\[
+       (1-q)\sqrt{1+y}\ge
+        \frac{1-\theta y}{(1-y)\sqrt{1+y}}-O_K(n^{-1/2}).
+\]
+
+当 \(\theta=1\) 时，须注意~\eqn{theta} 的误差。仅使用带 \(O(n^{-1/2})\) 误差的不等式，在 \(q=1/2\) 时还允许 \(1-y\) 为 \(n^{-1/4}\) 量级。此时利用 \(D\subseteq C\)，得 \(b(D)a\ge n_2\)，故 \(a b(1+y)\ge n_1+n_2=N\)。直接在移位和集下界的第一行使用算术几何平均不等式，得到 \(2\sqrt{n_1}N-O_K(n)\ge\sqrt2\,n^{3/2}-O_K(n)\)，符合要求。
+
+式~\eqn{six} 中被极小化函数的导数与 \(1-2\theta+(3-\theta)y-\theta y^2\) 同号。当 \(\theta\le1/2\) 时，取一个平面纤维即可。当 \(1/2<\theta<1\) 时，存在唯一的极小点 \(y\in(0,\theta)\)。置 \(\theta'=\theta-D_0/\sqrt n\)，其中 \(D_0\) 是依赖 \(K\) 的充分大常数，并令
+\[
+       q=\frac{y(\theta'-y)}{1-y^2},\qquad
+       a=(1-q)\sqrt{n(1+y)},\quad b=(1-q)n/a,\quad
+       v=yb,\quad u=qn/v .
+\]
+在第三坐标为零和一处，分别取边长为 \(a,b\) 和 \(u,v\) 的矩形，各边向上取整。此时 \(u/a=(\theta'-y)/(1-\theta'y)<1\)。普通和集的大小为
+\[
+      4n+(a+u)(b+v)+O_K(\sqrt n)=(5+\theta')n+O_K(\sqrt n)\le Kn .
+\]
+当 \(\theta'\) 接近 \(\theta\) 时，这个误差一致成立。移位和集的末坐标确定第二个输入所在的层。固定这一层后，第一个输入中的小矩形至多在第三坐标上多贡献一个切片，代价为 \(O_K(n)\)。由~\eqn{plane} 得到 \(2\Phi(\theta)n^{3/2}+O_K(n)\)。再删去多余的点即可。
+
+当 \(K=6\) 时，取两个相同的矩形，\(b=\lfloor\sqrt{n/2}\rfloor\)，\(a=\lceil n/(2b)\rceil\)。由于 \(0\le2ab-n<2b\le a+b\)，普通和集大小为 \(3(2a-1)(2b-1)\le6n\)。删点前的移位和集大小为 \(2a(a+b-1)(b+1)=\sqrt2\,n^{3/2}+O(n)\)。定理~\ref{thm:fixed} 证毕。\hfill\qedsymbol
+
+\subsection{发生碰撞时的最小乘积}\label{sub:gap}
+下面完成定理~\ref{thm:bloom} 的证明。对非负整数 \(z\) 定义
+\[
+ T(h)=h(h+1)/2,\qquad
+ V(z)=\min\left\{\sum_i h_i:\ \sum_i T(h_i)=z,\ h_i\in\Z_{>0}\right\},
+\]
+约定 \(V(0)=0\)。先取不超过 \(z\) 的最大三角数，再用若干个 1 补齐，即知 \(V(z)=O(\sqrt z)\)。仍记 \(s=\lceil2\sqrt n\rceil\)，令
+\[
+ \mathcal Z_n=\{ab-n:a,b\in\Z_{>0},\ a+b=s,\ ab\ge n\}.
+\]
+在 \(\mathcal Z_n\) 上极小化 \(V\)，若有并列就取最大的一个 \(z_*\)。我们将证明，当 \(n\) 充分大时，
+\begin{equation}\eld{collision}
+ \min_{\substack{|A|=n\\|A+\xi A|<n^2}} EF
+ =\log\left(4-\frac{2s-1-V(z_*)}{n}\right)
+     \log\left(s-1-\frac{z_*}{n}\right).
+\end{equation}
+
+\paragraph{化为两个坐标。}
+证明~\eqn{five} 时使用的平衡矩形缩短末行后，在充分大的 \(n\) 下有碰撞，且 \(EF\le(\log2)L+2(\log2)^2+o(1)\)。发生碰撞的极小集经压缩后仍是发生碰撞的极小集。我们证明，充分大的 \(n\) 下，每个这样的压缩极小集都在一个坐标平面中。记 \(\ell=\log2\)。由同步估计 \(L-W\le E+2cQ\)（\(c=1+\log3\)）与~\eqn{first} 得
+\[
+ \frac{EF}{\ell}-L\ge
+ (E/\ell-Q)(F-\ell)+Q^2/2-(2c+4/e+\ell)Q .
+\]
+由于 \(Q\le E/\ell\) 且 \(F\ge R-O(1)\)，先知 \(Q\) 有界，再知 \(E\) 有界。取子列使 \(E\to E_*\)，由 \(|B+B|\ge2n-1\) 知 \(E_*\ge\ell\)。取 \(d=\lfloor E_*/\ell\rfloor\)，固定 \(e^{E_*}<K<2^{d+1}\)。定理~\ref{thm:fixed} 给出 \(F\ge L/d-O_K(1)\)。于是 \(E_*=d\ell\)，且 \(F=L/d+o(L)\)。若 \(d=1\)，最终可取 \(K<3\)，此时~\eqn{layers} 排除了任何碰撞。
+
+对 \(d\ge2\)，取 \(K=2^d+1/2\)，应用本节的共同支撑论证。有 \(\gg_K n\) 个点具有相同的支撑，位置数至多为 \(d\)。在这个子集上，每个条件熵至多为 \(L/d+o(L)\)，其和为 \(L+O_K(1)\)。所以恰有 \(d\) 个位置，每个至少取 \(n^{1/d-o(1)}\) 个值。回到全集，用证明~\eqn{proj} 时的不交平移，得到这些位置上均有 \(p_j\le n^{-1/d+o(1)}\)。因此~\eqn{support} 给出 \(E\ge d\ell-O(n^{-1/d+o(1)})\)。由~\eqn{fixed} 得
+\[
+ EF-\ell L\ge d\ell\beta_d-o(1)
+               \ge 2\ell^2\lfloor d^2/4\rfloor-o(1),
+\]
+最后一步用到凹性给出的 \(b(u)\ge2\ell\min(u,1-u)\)。这迫使 \(d=2\)，再由 \(E\) 的估计得 \(F\le L/2+O(1)\)。取 \(K=9/2\) 时的单纤维结论，便得到相邻两个坐标上的下闭集。若有无穷多个例外，对其取子列就会得到上述矛盾。
+
+\paragraph{选取矩形及其缺角。}
+记两边长为 \(a,b\)，令 \(t=a+b\)。有 \(s\le t\le n+1\) 及 \(tn-ab=O(n^{3/2})\)，故 \(t=O(\sqrt n)\)。由~\eqn{support} 和~\eqn{plane} 得
+\[
+      EF\ge P(t):=\log(4-(2t-1)/n)\log(t-J(t)/n).
+\]
+在此范围内，\(P\) 的向前差分为 \(\gg n^{-1/2}\)，因为第二因子增加 \(\gg n^{-1/2}\)，第一因子仅损失 \(O(1/n)\)。
+
+当 \(t=s\) 时，令 \(z=ab-n\)。删去短边上的一排点后至多剩 \(J(s-1)<n\) 个格点，故 \(z<\min(a,b)\)。对具有上述参数的下闭集，普通和集的最小大小恰为
+\begin{equation}\eld{missing}
+        (2a-1)(2b-1)-4z+V(z)=4n-2s+1+V(z).
+\end{equation}
+将矩形内的集合关于矩形中心反射，就在矩形中得到一个上闭集。加入非负象限内矩形外的所有点，得到上闭集 \(U\)。其补集有 \(z\) 个点，两个轴截距均至多为 \(z\)。加倍矩形中缺失的点恰为 \(U+U\) 的补集。事实上，记第 \(i\) 行的缺失点数为 \(d_i\)，则在高度 \(j\le2b-2\) 处，首个出现的横坐标是 \(d_i+d_{j-i}\) 的最小值。由于 \(d_i\) 单调不增且从 \(b-1\) 起为零，可以要求两个下标均不超过 \(b-1\)。从该最小值到 \(2a-2\) 的所有横坐标都能出现，而加倍矩形外的非负格点全部属于 \(U+U\)。反之，任一补集大小为 \(z\) 的上闭集都可用于构造。附录~\ref{app:corner} 的命题~\ref{prop:corner} 给出最大缺失点数 \(4z-V(z)\)。
+
+取 \(ab=J(s)\)，由~\eqn{missing} 得 \(EF=P(s)+O(Ln^{-3/4})\)。因此每个极小集都有 \(t=s\)。在 \(\mathcal Z_n\) 上，式~\eqn{collision} 的第二个对数变化 \(O(1/n)\)，而 \(V\) 每增加一，第一对数就增加 \(\gg1/n\)，再乘上 \(F\asymp L\)。故应先极小化 \(V\)，再极大化 \(z\)，这就证明了~\eqn{collision}。利用 \(s=2\sqrt n+O(1)\)，\(z_*=O(\sqrt n)\)，\(V(z_*)=O(n^{1/4})\) 展开，即得所述渐近式。
+
+无碰撞时，\(EF=EL\ge\log(2-1/n)L\)，连续整数区间取等。定理~\ref{thm:bloom} 证毕。\hfill\qedsymbol
+
+\section{多个同时作用的伸缩}\label{sec:multi}
+本节允许域的特征为素数 \(p\)。设 \(k\ge2\)，\(\xi_1,\ldots,\xi_k\) 在素域上代数独立。令 \(F_j=\log(|A+\xi_j A|/n)\)，\(E,L\) 沿用前面的定义。我们考察的是 \(k\) 个分别计算的增长倍数。Bloom~\cite[定理 4]{Bloom} 在 \(\mathbb F_p\) 上的 Laurent 级数域中给出了两个代数独立伸缩的乘积下界。
+
+\begin{theorem}\label{thm:multi}
+在特征零情形，令 \(C_0=3\)，则
+\begin{equation}\eld{mulchar0}
+       E\prod_{j=1}^k F_j\ge(\log2)\,(L-C_0 E)_+^k.
+\end{equation}
+乘积下界中的系数 \(\log2\) 最优。在特征 \(p>0\) 的情形，存在 \(C_p>0\)，使
+\begin{equation}\eld{mulcharp}
+           \prod_{j=1}^k F_j\ge(\log p)\,(L-C_p\min_j F_j)_+^{k-1}.
+\end{equation}
+固定 \(p,k\)，当 \(n\to\infty\) 时，
+\begin{equation}\eld{maxp}
+        \min_{|A|=n}\max_j F_j
+       =(\log p)^{1/k} L^{1-1/k}+O_{p,k}(L^{1-2/k}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+用 \(k\) 个不定元在 \(\Z\) 或 \(\mathbb F_p\) 上作多项式表示。将有限个系数块沿第一方向排开，相邻两块之间留一层零。按多重指标 \(\alpha\in\Z^k\) 的字典序读取系数，区间外补零。所有条件熵及相应的 \(q\) 只有有限个非零项。字典序在任意平移下保持，因而沿方向 \(j\) 使用~\eqn{tv} 可得
+\[
+ F_j\ge \tfrac12\sum_\alpha|h_\alpha-h_{\alpha-e_j}|
+         \ge\sum_{\pi_j\alpha} m_j(\pi_j\alpha),
+ \qquad m_j(y)=\max_{\pi_j\alpha=y}h_\alpha,
+\]
+其中 \(\pi_j\) 表示删去第 \(j\) 个坐标，最后一个求和遍历不同的投影。最后一步是对每条平行线分别用变差估计。
+
+令 \(r=k/(k-1)\)，由离散 Loomis--Whitney 不等式有
+\begin{equation}\eld{LW}
+               \left(\sum_\alpha h_\alpha^r\right)^{k-1}
+                                \le\prod_j F_j.
+\end{equation}
+这里给出一个短证。设 \(Z=\sum_\alpha h_\alpha^r\)，让 \(U\) 服从概率 \(h_\alpha^r/Z\) 给出的分布。由链式法则，\(\sum_j\hh(\pi_j U)\ge(k-1)\hh(U)\)，因为每个坐标共出现 \(k-1\) 次，每次所给的条件信息都不超过原来的前缀。由对数和不等式，
+\[
+       \log F_j\ge \hh(\pi_j U)+\E\log m_j(\pi_j U)
+                      \ge\hh(\pi_j U)+\E\log h_U .
+\]
+求和再用 \(\hh(U)=\log Z-r\E\log h_U\)，即得~\eqn{LW}。
+
+在特征零情形，可以先按字典序从大到小作第~\ref{sec:down} 节的压缩。每种平移都保持该顺序，故同一压缩不会增大任何一个所考察的和集。将上面的论证用于压缩后的条件熵。同步估计给出 \(Q\le E/\log2\) 及 \(W\ge L-3E\)。由 H\"older 不等式，
+\[
+       W^k\le Q\left(\sum_\alpha h_\alpha^r\right)^{k-1}.
+\]
+得证乘积下界。取区间 \(\{0,\ldots,n-1\}\)，有 \(E\to\log2\) 且每个 \(F_j=L\)，从而首项系数最优。
+
+在两种特征下都有 \(E\le4\min_jF_j\)。事实上，Ruzsa 三角不等式给出 \(|A-A|\le |A+\xi_jA|^2/n\)，Pl\"unnecke--Ruzsa 不等式给出 \(|A+A|\le|A-A|^2/n\)。后一式可取极小化 \(|X-A|/|X|\) 的非空子集 \(X\subseteq A\)，再由~\cite[命题 2.1]{Petridis} 得 \(|A+A|\le|X-A-A|\le|X-A|^2/|X|\)。
+
+在特征为 \(p\) 时，令 \(\lambda=\log p\)。使用 Guruswami 与 Velingker~\cite[定理 1]{GV} 的条件熵和集不等式。设 \((X,Y),(X',Y')\) 是两个独立同分布的副本，\(X\in\mathbb F_p\)，\(h=\hh(X\mid Y)\)。以自然对数为单位，该不等式写成
+\[
+           \hh(X+X'\mid Y,Y')-h\ge\alpha_p h(1-h/\lambda)
+\]
+其中 \(\alpha_p>0\)。对每个系数，以其前缀作为 \(Y\)，独立同步地读取普通和。链式法则给出
+\[
+      \sum_\alpha h_\alpha(1-h_\alpha/\lambda)
+                  \le E/\alpha_p\le (4/\alpha_p)\min_j F_j.
+\]
+因为 \(0\le h_\alpha\le\lambda\) 且 \(r-1\le1\)，有
+\(\sum h_\alpha^r\ge \lambda^{r-1}\sum h_\alpha(h_\alpha/\lambda)\).
+由~\eqn{LW} 得到~\eqn{mulcharp}，其中 \(C_p=4/\alpha_p\)。
+
+对~\eqn{maxp} 的上界，选 \(m=\lceil L/\lambda\rceil\) 个系数位置，使它们在边长 \(a=\lceil m^{1/k}\rceil\) 的立方体内组成下闭集，例如取字典序的初始段。各位置允许 \(\mathbb F_p\) 的全部 \(p\) 个取值，任选其中 \(n\) 个多项式。平移时每条非空平行线增加一个位置，故至多增加 \(a^{k-1}\) 个位置。因此
+\[
+    \max_j F_j\le\lambda (m+a^{k-1})-L
+                 \le\lambda^{1/k}L^{1-1/k}+O_{p,k}(L^{1-2/k}).
+\]
+在取到最小值的集合上，结合这一上界和~\eqn{mulcharp}，展开 \((L-O_{p,k}(L^{1-1/k}))^{1-1/k}\)，即得相应下界。
+\end{proof}
+
+\paragraph{素域条件熵估计的直接验证}
+为使证明完整，下面用一个非最优常数给出~\cite{GV} 中所用估计的短证。设 \(\mu,\nu\) 是 \(\mathbb F_p\) 上的两个概率分布。由 \(\eta''(x)\le-1\) 所给的强凹性，
+\[
+ \hh(\mu*\nu)-\hh(\mu)
+  \ge\tfrac14\sum_{a,b}\nu(a)\nu(b)\|\tau_a\mu-\tau_b\mu\|_2^2
+  \ge\frac{q(\nu)}{4p^3}(\lambda-\hh(\mu)),
+\]
+其中 \(\tau_a\) 表示平移，范数使用计数测度。当 \(a\ne b\) 时，每个平移均由至多 \(p\) 次按 \(a-b\) 的平移复合而得。对所有平移平均并用三角不等式，若 \(\mathbf u\) 为均匀分布，则 \(\|\mu-\mathbf u\|_2\le p\|\tau_a\mu-\tau_b\mu\|_2\)。由 \(\log x\le x-1\) 得 \(\lambda-\hh(\mu)\le p\|\mu-\mathbf u\|_2^2\)。再用 \(1-\sum\nu(a)^2\ge q(\nu)\) 即可。
+
+对两份独立条件分布平均，以 \(q\) 表示 \(q(\nu)\) 的均值，以 \(e\) 表示平均熵增。由此 \(e\ge q(\lambda-h)/(4p^3)\)。引理~\ref{lem:mode} 的标记论证适用于任意阿贝尔群，故 \(h\le e+(\lambda+2c)q\)。合并得 \(h(1-h/\lambda)\le(1+4p^3(1+2c/\lambda))e\)。
+
+\section{多个伸缩的首项常数}\label{sec:many}
+沿用第~\ref{sec:multi} 节的代数独立性假设。多个伸缩可以按两种方式组合。固定权重 \(w_0\ge0,\ w_1,\ldots,w_k>0\)，令
+\[
+ \Phi_{\rm box}=w_0E+\sum_{j=1}^k w_jF_j,\qquad
+ \Phi_{\rm sim}=\log\frac{|A+\xi_1A+\cdots+\xi_kA|}{n}.
+\]
+下标分别表示单项式指数空间里的长方体和单纯形。第一式对各个和集的对数增长量加权求和。第二式计算由 \(k+1\) 个输入组成的一个和集的对数增长量。
+
+\begin{theorem}\label{thm:many}
+固定 \(k\ge2\)，根据 \(\Phi\) 的下标选取相应常数
+\[
+ \begin{aligned}
+ V_{\rm box}&=\prod_{j=1}^k w_j,&
+ C_{\rm box}&=V_{\rm box}\left(w_0\log2+\tfrac12\sum_{j=1}^k w_j\right),\\
+ V_{\rm sim}&=1/k!,&
+ C_{\rm sim}&=\frac1{k!}\sum_{i=2}^{k+1}\frac1i.
+ \end{aligned}
+\]
+在特征零域中，
+\begin{equation}\eld{sharpzero}
+ \min_{|A|=n}\Phi=(k+1)C^{1/(k+1)}L^{k/(k+1)}
+                               +O_{k,w}(L^{(k-1)/(k+1)}).
+\end{equation}
+特别地，
+\begin{equation}\eld{maximum}
+ \min_{|A|=n}\max_j F_j
+     =\frac{k+1}{k}\left(\frac k2\right)^{1/(k+1)}
+         L^{k/(k+1)}+O_k(L^{(k-1)/(k+1)}).
+\end{equation}
+在特征 \(p>0\) 的域中，
+\begin{equation}\eld{sharpp}
+ \min_{|A|=n}\Phi=k(V\log p)^{1/k}L^{1-1/k}+O_{p,k,w}(L^{1-2/k}).
+\end{equation}
+\end{theorem}
+例如在特征零域中取 \(k=2\)，以 \(L^{2/3}\) 为尺度，\(\max(F_1,F_2)\) 的最小值具有首项系数 \(3/2\)，而 \(A+\xi_1A+\xi_2A\) 的最小对数增长量具有首项系数 \(3(5/12)^{1/3}\)。
+
+\subsection{格点上的可用权重}
+两个区域及其上的熵函数分别为
+\begin{align*}
+ \Omega_{\rm box}&=\prod_{j=1}^k[0,w_j],&
+ B_{\rm box}(u)&=w_0\log2+\sum_{j=1}^k w_j b(u_j/w_j),\\
+ \Omega_{\rm sim}&=\{u\ge0:\textstyle\sum_{j=1}^k u_j\le1\},&
+ B_{\rm sim}(u)&=\eta(1-\textstyle\sum_{j=1}^k u_j)+\sum_{j=1}^k\eta(u_j).
+\end{align*}
+本节用 \(\Omega,B\) 表示选定的区域和熵函数。于是体积 \(V=|\Omega|\)，且 \(C=\int_\Omega B(u)\,du\)。在单纯形上取归一化体积测度，每一个重心坐标在 \([0,1]\) 上的密度为 \(k(1-t)^{k-1}\)。对贝塔积分求导可知，\(\eta(t)\) 关于此密度的积分等于 \(\big(\sum_{i=2}^{k+1}i^{-1}\big)/(k+1)\)。
+
+对每一个格点 \(\beta\) 选取 \(a(\beta)\in\Omega\)。记
+\[
+ \Delta a(\alpha)=\sum_{j=1}^k\big(a_j(\alpha+e_j)-a_j(\alpha)\big).
+\]
+在特征零情形，我们断言
+\begin{equation}\eld{lattice}
+ \Phi\ge\sum_\alpha\{h_\alpha\Delta a(\alpha)+q_\alpha J_\alpha(a)\},
+\end{equation}
+其中 \(J_\alpha\) 的两种取法为
+\begin{align*}
+ J_{\alpha,{\rm box}}&=w_0\log2+\sum_{j=1}^k w_j\left\{
+  \eta\left(1-\frac{a_j(\alpha)}{w_j}\right)+
+  \eta\left(\frac{a_j(\alpha+e_j)}{w_j}\right)\right\},\\
+ J_{\alpha,{\rm sim}}&=\eta\left(1-\sum_{j=1}^k a_j(\alpha)\right)
+                         +\sum_{j=1}^k\eta(a_j(\alpha+e_j)).
+\end{align*}
+在特征 \(p\) 的情形，去掉 \(J_\alpha\) 项，所得不等式仍然成立。
+
+对于长方体，对每个 \(j\) 在输出位置 \(\beta\) 给移位输入权重 \(a_j(\beta)/w_j\)，使用~\eqn{profile}，再对 \(E\) 使用~\eqn{Q}。对于单纯形，令 \(e_0=0\)，\(a_0=1-\sum_{j=1}^k a_j\)。在输出位置 \(\beta\)，给来自 \(\beta-e_i\) 的输入权重 \(a_i(\beta)\)，其中 \(0\le i\le k\)。在两种特征下，独立输入时的和熵都至少为各输入熵的最大值，因而至少为它们的加权平均。将加权平均求和后减去 \(L\)，就得到 \(\Delta a\) 项。
+
+为得到特征零下单纯形的附加项，我们使用~\eqn{couple} 的多输入形式
+\[
+ \hh\left(\sum_i U_i\right)\ge
+        \sum_i\{a_i\hh(U_i)+q(U_i)\eta(a_i)\},\qquad
+                 a_i\ge0,\quad \sum_i a_i=1,
+\]
+这里对给定的整数值分布选择合适的耦合。与引理~\ref{lem:couple} 一样，取和熵最大的耦合，使用有限线性规划对偶，对每个输入引入一个势函数。先设权重均为正，给各势函数加上总和为零的常数，使 \(\exp(\alpha^{(i)}/a_i)\) 具有共同最大值 \(M\)。由于 \(k+1\) 个非空整数集的和集大小至少为各集合大小之和减去 \(k\)，分层积分给出所有指数项的总和至多为 \(1+kM\)。将每组中的一个最大值乘以 \(a_i\)，就使总和减少 \(kM\)。对按比例 \(a_i\) 拼成的分布用对数和不等式，再由连续性处理零权重。逐步对条件分布使用此耦合，即得~\eqn{lattice}。各输入始终按同一平移不变的次序读取。
+
+\subsection{用三角映射选取权重}
+下面给出输运步骤的细节。我们采用 Knothe 与 Rosenblatt 的逐次条件分位数映射~\cite{Knothe,Rosenblatt}。这里需要的是每个方向上的两个相对面能给相邻格点提供相容的权重。
+
+\begin{lemma}\label{lem:transport}
+在上述任一区域 \(\Omega\) 上，设 \(\rho\) 是连续概率密度，并在内部严格为正。设 \(\Z^k\) 上的 \(g_\alpha\ge0\) 只有有限支撑，且 \(G=\sum_\alpha g_\alpha>0\)。可以选取可用权重 \(a(\alpha)\)，并在每个 \(g_\alpha>0\) 的格点上构造随机量 \(u\in\Omega\) 和 \(d_1,\ldots,d_k>0\)，使得
+\begin{equation}\eld{transport}
+ \prod_j d_j=\frac{g_\alpha}{G\rho(u)},\qquad
+ \Delta a(\alpha)=\E\sum_j d_j,\qquad
+ J_\alpha(a)\ge\E B(u)-\Delta a(\alpha).
+\end{equation}
+第一式几乎处处成立。期望只对当前格点内的随机变量计算。
+\end{lemma}
+\begin{proof}
+取一个包含支撑及其各个 \(e_j\) 平移的有限整点长方体。先假设其中每个格点的质量 \(g_\alpha\) 均为正。令随机指标 \(\Gamma\) 服从 \(g_\alpha/G\) 给出的分布。在给定格点 \(\alpha\)，取独立均匀分布于 \((0,1)\) 的 \(t_1,\ldots,t_k\)。记 \(P_j(s)=\PP(\Gamma_j=s\mid\Gamma_{<j}=\alpha_{<j})\)。递归确定 \(u_j\)，使得
+\[
+   \int_0^{u_j}\rho_j(y\mid u_{<j})\,dy
+           =\sum_{s<\alpha_j}P_j(s)+t_jP_j(\alpha_j),
+\]
+其中 \(\rho_j\) 是 \(\rho\) 的第 \(j\) 个条件密度，支撑为从零开始的区间。导数 \(d_j=\partial u_j/\partial t_j\) 等于 \(P_j(\alpha_j)/\rho_j(u_j\mid u_{<j})\)。相乘即得第一式。
+
+固定先前的 \(t_i\)，记 \(t_j=0,1\) 时的端点为 \(u_j^-,u_j^+\)。由一元换元公式，\(\int_0^1 d_j\,dt_j=u_j^+-u_j^-\)，这在密度于端点为零时也成立。取 \(a_j(\alpha)=\E u_j^-\)。因为所有 \(j\) 同时满足 \(0\le u_j^-\le u_j\)，而两个区域都是凸的下闭集，所以该向量属于 \(\Omega\)。沿第 \(j\) 个方向的下一个格点，其下端点恰为当前格点的上端点，因为先前各坐标及其条件分位数完全相同。因此 \(a_j(\alpha+e_j)=\E u_j^+\)，得到第二式。我们只在所有正方向相邻点都在长方体内的格点上使用这些等式。
+
+当 \(0\le x\le y\le1\) 时，\(\eta(y)\ge\eta(x)-(y-x)\)。由凹性，可把随机端点放进各熵函数后再取期望，得到 \(J_\alpha\) 的下界。相对于 \(B(u)\) 中的自变量，这些自变量全都增大或保持不变。对长方体，第 \(j\) 个方向上两个增量之和在乘以 \(w_j\) 前为 \((u_j^+-u_j^-)/w_j\)。对单纯形，全部增量之和为 \(\sum_j(u_j^+-u_j^-)\)。这就给出最后一个不等式。
+
+若有零质量格点，则在长方体每个格点上加上质量 \(\eps>0\)，令 \(\eps\to0\)，对有限个权重取收敛子列。原先质量为正的格点具有正的各级前缀质量。条件概率收敛，由上述显式构造，分位数及其端点几乎处处收敛。对原质量用导数公式定义极限情形的 \(d_j\)，再对 \(t_j\) 积分仍等于两端点之差，因此无需把导数的极限移入积分。其余位置的权重补零。
+\end{proof}
+
+\subsection{下界}
+在特征零情形，令
+\[
+       g_\alpha=(h_\alpha-q_\alpha)q_\alpha^{1/k},\qquad
+                  G=\sum_\alpha g_\alpha,\qquad \rho(u)=B(u)/C .
+\]
+这里 \(h_\alpha>0\) 与 \(q_\alpha>0\) 等价，此时 \(h_\alpha\ge-\log(1-q_\alpha)>q_\alpha\)。所以 \(h,g\) 的支撑相同。由第~\ref{sec:first} 节的同步估计，
+\[
+             L\ge G\ge W-Q\ge L-O(E).
+\]
+由~\eqn{lattice} 和~\eqn{transport}，每个正质量格点的贡献至少为下式的期望
+\[
+ (h_\alpha-q_\alpha)\sum_j d_j+q_\alpha B(u)
+ \ \ge\ (k+1)\big((h_\alpha-q_\alpha)^k q_\alpha B(u)
+                  \textstyle\prod_j d_j\big)^{1/(k+1)}
+ \ =\ (k+1)(C/G)^{1/(k+1)}g_\alpha.
+\]
+求和得 \(\Phi\ge(k+1)C^{1/(k+1)}G^{k/(k+1)}\)。
+
+在特征 \(p\) 情形，取 \(g_\alpha=h_\alpha^{k/(k-1)}\)，\(G=\sum g_\alpha\)，\(\rho=1/V\)。此时 \(h_\alpha\sum d_j\ge k(V/G)^{1/k}g_\alpha\)，故
+\[
+      \Phi\ge kV^{1/k}G^{1-1/k},\qquad
+      G\ge(\log p)^{1/(k-1)}(L-O_p(E)),
+\]
+第二式用到了定理~\ref{thm:multi} 证明中的条件熵估计。
+
+在两种情形下均有 \(E\le4\min_j F_j\ll_w \Phi\)，因为多项和集包含每个二项和集的一个平移。在取到最小值的集合上，代入下文的上界，展开 \(L-O(\Phi)\) 的相应幂次，即得~\eqn{sharpzero} 和~\eqn{sharpp} 的下界。取 \(w_0=0,\ w_j=1\)，再除以 \(k\) 对 \(F_j\) 取平均，就得到~\eqn{maximum} 的下界。
+
+\subsection{整系数盒子}
+下面给出特征零情形的上界。令 \(t=(L/C)^{1/(k+1)}\)。对具有 \(N\) 个元素的有限指数集 \(\mathcal S\)，选取正整数 \(b_\alpha\)，令
+\[
+            \log\sigma=\frac{L-\sum_{\alpha\in\mathcal S}\log b_\alpha}{N}.
+\]
+在位置 \(\alpha\) 允许系数取从零开始的 \(\lceil\sigma b_\alpha\rceil\) 个连续整数。在此盒子中任选 \(n\) 个多项式，在 \((\xi_1,\ldots,\xi_k)\) 处求值。以下先用未取整的长度 \(\sigma b_\alpha\) 计算。由于每个输出因子都是若干边长之和，且因子数至多为 \((k+1)N\)，向上取整使各对数上界至多增加 \(O_k(N/\sigma)\)。我们把构造的尺度略微调小，保证 \(\sigma\ge t^2\)。
+
+对于分别计算的和集，令 \(s=t-M\log t\)，其中 \(M\) 是充分大的固定常数。取 \(m_j=\lfloor w_j s\rfloor\)，并令
+\[
+ \mathcal S=\prod_j\{0,\ldots,m_j-1\},\quad N=\prod_jm_j,\qquad
+ b_\alpha=\prod_j\binom{m_j-1}{\alpha_j}.
+\]
+由~\eqn{stirling}，有 \(\sum\log b_\alpha=N\sum_j(\log P_{m_j})/m_j \le C s^{k+1}+O_{k,w}(s^k)\)。这给出了所需的 \(\sigma\) 下界。沿方向 \(j\) 在每条直线上使用~\eqn{binom}，得到
+\[
+ E\le N\log2+O_k(N/\sigma),\qquad
+ F_j\le L/m_j+(N/m_j)\beta_{m_j}+O_k(N/\sigma).
+\]
+因为 \(\beta_{m_j}\le m_j/2\)，加权和至多为
+\[
+       kL/s+C s^k+O_{k,w}(t^{k-1}).
+\]
+事实上，把倒数中的 \(m_j\) 换为 \(w_j s\) 只损失 \(O_{k,w}(L/t^2)\)，把 \(N\) 换为 \(V s^k\) 只损失 \(O_{k,w}(t^{k-1})\)。函数 \(kL/s+C s^k\) 在 \(t\) 处导数为零，所以把 \(s\) 换成 \(t\) 只损失 \(O_{k,w}(t^{k-2}\log^2 t)\)。由此证明长方体情形的~\eqn{sharpzero}。当 \(w_0=0,\ w_j=1\) 时，各个上界完全相同，得到~\eqn{maximum}。
+
+对多项和集，取 \(m=\lfloor t-M\log t\rfloor\)，并用
+\[
+  \mathcal S_m=\{\alpha\in\Z_{\ge0}^k:|\alpha|_1\le m\},\qquad
+  b_\alpha^{(m)}=\frac{m!}{(m-|\alpha|_1)!\prod_j\alpha_j!}.
+\]
+这里 \(N=\binom{m+k}{k}\)。记 \(B=B_{\rm sim}\)，\(C=C_{\rm sim}\)。对整数 \(a\ge1\)，有
+\begin{equation}\eld{simplexsum}
+           \sum_{\alpha\in\mathcal S_a} B(\alpha/a)=Ca^k+O_k(a^{k-1}).
+\end{equation}
+由对称性，左边等于 \((k+1)\sum_{i=0}^a \binom{a-i+k-1}{k-1}\eta(i/a)\)。将二项式系数按 \(a-i\) 的多项式展开，再用 \((1-x)^{k-1}\eta(x)\) 在 \([0,1]\) 上的有界变差性即可。多项式展开给出 \(\log b_\alpha^{(m)}\le m B(\alpha/m)\)，故只要 \(M\) 充分大，仍有 \(\sigma\ge t^2\)。
+
+在每个输出位置 \(\beta\in\mathcal S_{m+1}\)，由 Pascal 恒等式可知，各输入边长之和为 \(\sigma b_\beta^{(m+1)}\)，所占比例恰为 \(\beta/(m+1)\) 的 \(k+1\) 个重心坐标。在对数展开中，每个输入 \(\alpha\) 在其 \(k+1\) 个输出上的总权重为 \(1+k/(m+1)\)，因为分子分别为各 \(\alpha_j+1\) 及 \(m-|\alpha|_1+1\)。因此由~\eqn{simplexsum} 得
+\[
+     \Phi_{\rm sim}\le kL/(m+1)+C(m+1)^k+O_k(t^{k-1}).
+\]
+再用同样的驻点计算即得~\eqn{sharpzero} 的另一种情形。
+
+\subsection{素特征下的上界}
+令 \(\lambda=\log p\)，\(b=\lceil L/\lambda\rceil\)。选取 \(b\) 个系数位置，每处允许全部 \(p\) 个值，再任选 \(n\) 个点。于是 \(E\le b\lambda-L=O_p(1)\)。在长方体情形，令 \(t=(b/V_{\rm box})^{1/k}\)，在各边长为 \(\lceil w_jt\rceil\) 的长方体中取一个大小为 \(b\) 的下闭集。沿方向 \(j\) 移位至多增加 \(\prod_{i\ne j}\lceil w_i t\rceil\) 个位置。乘以 \(\lambda w_j\) 并求和，再计入 \(b\lambda-L\) 带来的 \(O_{p,k,w}(1)\) 误差，即得所需上界。
+
+在单纯形情形，选 \(m\) 使 \(|\mathcal S_{m-1}|<b\le|\mathcal S_m|\)。取整个 \(\mathcal S_{m-1}\)，再从 \(|\alpha|_1=m\) 这一层补足至 \(b\) 个位置。补入部分在删去最后一个坐标后应投影成下闭集，例如在投影中选字典序的初始段。支撑与其 \(k\) 个平移的并集在次数不超过 \(m\) 的部分恰为 \(\mathcal S_m\)。新顶层的投影是上述下闭集与其 \(k-1\) 个平移的并集。每个平移在每条平行线上至多增加一点，因此新顶层比补入部分多 \(O_k(m^{k-2})\) 个位置。支撑的总增量为
+\[
+  \binom{m+k-1}{k-1}+O_k(m^{k-2})
+        = k V_{\rm sim}^{1/k} b^{1-1/k}+O_k(b^{1-2/k}).
+\]
+乘以 \(\lambda\)，再加 \(b\lambda-L\)，得到~\eqn{sharpp}，定理~\ref{thm:many} 证毕。\hfill\qedsymbol
+
+\subsection{存在代数关系的多个伸缩}
+如果只求量级，就可以去掉代数独立的要求。决定量级的参数是这些伸缩因子生成的域的超越次数。
+
+\begin{prop}\label{prop:rank}
+设 \(\xi_1,\ldots,\xi_k\) 为域中的任意固定元素，它们在素域上的超越次数为 \(r\ge1\)。则 \(\min_{|A|=n}\max_j F_j\) 和 \(\min_{|A|=n}\Phi_{\rm sim}\) 都具有以下量级
+\[
+ \begin{cases}
+ L^{r/(r+1)} & \text{特征为零},\\
+ L^{1-1/r} & \text{特征为正}.
+ \end{cases}
+\]
+隐含常数可以依赖于给定的伸缩因子组。
+\end{prop}
+\begin{proof}
+选出极大的代数独立子组 \(t_1,\ldots,t_r\)。各自的二项和集平移后均包含在多项和集中。当 \(r\ge2\) 时，由定理~\ref{thm:multi} 和~\ref{thm:many} 即得下界。若 \(r=1\)，在特征零下使用定理~\ref{thm:main}。在特征 \(p\) 下，对超越的那个伸缩因子用一维估计 \(F\ge\max h_j\)。若 \(F<(\log p)/2\)，则定理~\ref{thm:multi} 证明中的条件熵估计给出 \(L/2\le E/\alpha_p\le4F/\alpha_p\)，在 \(n\) 足够大时矛盾。
+
+记素域为 \(P\)。由伸缩因子生成的域是 \(P(t_1,\ldots,t_r)\) 的有限扩张，设次数为 \(a\)。在此扩张的一组基下，恒等映射和乘以各 \(\xi_i\) 的映射都由固定的有理函数矩阵表示。对所有输出同乘一个非零公分母后，矩阵元成为固定的多项式，特征零时可取整系数。令输入的每个坐标多项式支撑在指数立方体 \(\{0,\ldots,m-1\}^r\) 上。输出至多有 \(a(m+O(1))^r\) 个系数位置，各输出系数都是有界个输入系数的固定线性组合。
+
+在特征零情形，取 \(m=\lceil L^{1/(r+1)}\rceil\)，每个系数取从零起的 \(\lceil\exp(L/(a m^r))\rceil\) 个连续整数。多项和集大小的对数至多为 \(L+O(L/m+m^r)\)。在特征 \(p\) 情形，取 \(m=\lceil (L/(a\log p))^{1/r}\rceil\)，每个系数取整个素域，相应上界为 \(L+O(m^{r-1})\)。两种构造中都可以恰好取出 \(n\) 个输入。
+\end{proof}
+
+\section{多个小和集迫使伸缩因子落在同一数域中}\label{sec:field}
+现在回到特征零情形。Bloom 猜想要求的量级还有一个较短的结构性证明。它使用整数上的弱多项式 Freiman--Ruzsa 定理，可以同时处理任意多个伸缩因子，允许它们之间有代数关系。
+
+\begin{theorem}\label{thm:field}
+设 \(\K\) 为特征零域，\(A\) 是 \(\K\) 上某向量空间中的 \(n\ge2\) 个点。取非空集 \(T\subseteq\K^\times\)，记
+\[
+     E=\log(|A+A|/n),\qquad F_T=\sup_{t\in T}\log(|A+tA|/n).
+\]
+存在一个在 \(\Q\) 上维数为 \(O(E)\) 的有理线性子空间 \(U\)，满足每个 \(t\in T\) 都有 \(tU=U\)，且 \(A\) 可以由 \(U\) 的 \(\exp(O(E F_T))\) 个平移覆盖。特别地，存在绝对常数 \(C>0\)，使得
+\begin{equation}\eld{field}
+      L>C E F_T\quad\Longrightarrow\quad
+             [\Q(T):\Q]\le C E .
+\end{equation}
+常数与 \(T\)、其大小及环境空间维数均无关。
+\end{theorem}
+
+\begin{proof}
+记 \(N(W)\) 为与 \(A\) 相交的有理子空间 \(W\) 的陪集数。使用 Gowers、Green、Manners 与 Tao 的弱多项式 Freiman--Ruzsa 定理~\cite[定理 1.3]{GGMT}，其推导用到~\cite[推论 1.12]{GMT}。由 \(A\) 生成的加法群有限生成且无挠，可表示成 \(\Z^D\)。上述定理给出 \(A'\subseteq A\)，其大小至少为 \(n\exp(-O(E))\)，仿射维数为 \(O(E)\)。整向量的实秩与有理秩相同。即使要求倍增上界至少为 2，也只损失绝对常数，因为 \(|A+A|\ge2n-1\)。取 \(V\) 为 \(A'-A'\) 的有理线性包，维数 \(r=O(E)\)。在每个与 \(A\) 相交的 \(V\) 陪集中选一个 \(A\) 的元素，分别平移 \(A'\)，得到 \(A+A\) 中互不相交的子集。故 \(\tau:=\log N(V)=O(E)\)。
+
+对有理子空间 \(W,W'\) 及 \(s\in T\cup T^{-1}\)，有两个初等不等式
+\begin{equation}\eld{cosets}
+      N(W\cap W')\le N(W)N(W'),\qquad
+      N(sW)\le e^{F_T}N(W).
+\end{equation}
+第一式只需同时记录两个陪集。对第二式，取 \(A\) 在某个 \(W\) 陪集中最大的截集 \(B\)。用 \(A\) 模 \(sW\) 的各个代表平移 \(sB\)，得到 \(N(sW)|B|\le |A+sA|\)，而 \(|B|\ge n/N(W)\) 且 \(|A+s^{-1}A|=|A+sA|\)。
+
+建一棵以 1 为根、顶点为非零标量的树。若当前顶点集为 \(D\)，记 \(U_D=\bigcap_{b\in D}bV\)。若存在 \(t\in T\) 使 \(tU_D\ne U_D\)，由有限维性知 \(U_D\not\subseteq tU_D\)。因为 \(tU_D=\bigcap_{b\in D}tbV\)，存在 \(b\in D\)，将 \(tb\) 加为 \(b\) 的子节点会使交空间维数严格下降。最多添加 \(r\) 次，就得到对全部 \(t\) 都不变的交空间 \(U\)。
+
+每条边正反各走一次，得到游走 \(b_0=1,b_1,\ldots,b_m\)，其中 \(m\le2r\)，相邻比值 \(s_i=b_i/b_{i-1}\in T\cup T^{-1}\)。于是 \(U=\bigcap_{i=0}^m b_iV\)。为使每走一步只使用一次~\eqn{cosets}，令 \(W_m=V\)，从 \(i=m\) 到 1 依次令 \(W_{i-1}=V\cap s_iW_i\)。展开即有 \(W_0=U\)，且
+\[
+          \log N(U)\le(m+1)\tau+mF_T\ll E F_T ,
+\]
+这里用到第~\ref{sec:multi} 节的 \(E\le4F_T\) 及 \(E\ge\log(3/2)\)。在~\eqn{field} 的假设下，上界小于 \(L\)，故 \(U\ne0\)。将 \(U\) 映入自身的标量构成一个域，因为其中每个非零标量都在有限维有理空间 \(U\) 上双射。取 \(0\ne u\in U\)，映射 \(x\mapsto xu\) 将 \(\Q(T)\) 作为有理线性空间嵌入 \(U\)。这就证明了~\eqn{field}。
+\end{proof}
+
+单个超越伸缩因子就与~\eqn{field} 的结论矛盾，因而也能得到 Bloom 猜想所需的量级。更一般地，若生成的域次数为 \(d\)，允许 \(d=\infty\)，则
+\[
+             F_T\gg\min\{d,\sqrt L\}.
+\]
+这里对次数的依赖在量级上最优。取 \(\xi=2^{1/d}\)，并取所有 \(\sum_{j=0}^{d-1}a_j\xi^j\)，其中 \(a_j\) 为 \(0\le a_j<M\) 的整数。由 Eisenstein 判别法知次数为 \(d\)，普通和集与伸缩和集的大小分别为 \((2M-1)^d\) 及 \((3M-2)(2M-1)^{d-1}\)。因此 \(E,F=O(d)\)，而 \(L=d\log M\) 可以任意大。
+
+\section{允许整系数随集合大小增长}\label{sec:rational}
+对固定的互素整数 \(a_1,\ldots,a_k\)，Bukh~\cite{Bukh} 证明了伸缩和集的下界 \((\sum_i|a_i|)n-o(n)\)。Shakan~\cite[定理 1.1]{Shakan} 将误差改进为仅依赖系数组的常数。Yan~\cite[定理 1.1]{Yan} 对固定整数矩阵族给出了相应的行列式下界及幂次误差。这里研究对整系数大小和项数均一致的估计。
+
+\begin{theorem}\label{thm:rational}
+设 \(A\subseteq\Z\) 有 \(n\ge2\) 个元素。给定 \(k\ge2\) 个非零整数 \(a_1,\ldots,a_k\)，满足 \(\gcd(a_1,\ldots,a_k)=1\)。记
+\[
+ S=\sum_i|a_i|,\qquad H=\max_i |a_i|,\qquad B=\log(2H),\qquad
+ G=\log\frac{|a_1A+\cdots+a_k A|}{n}.
+\]
+存在绝对常数 \(c,c'>0\)，使得
+\begin{equation}\eld{integer}
+ E(1+\min(\log H,G))\le cL
+       \quad\Longrightarrow\quad
+ G\ge \log S-O(\exp(-c'L/B)).
+\end{equation}
+特别地，若 \(B\log(2S/k)\le c L\)，必要时减小 \(c\)，则
+\begin{equation}\eld{growing}
+ \min_{\substack{A\subseteq\Z\\|A|=n}}|a_1A+\cdots+a_k A|
+       =Sn\big(1+O(\exp(-c'L/B))\big).
+\end{equation}
+所有常数均与 \(k\) 无关。因此当 \(B\le\sqrt{cL}\) 时，式~\eqn{growing} 一致成立。
+极小值的估计还在以下另一条件下成立。
+\begin{equation}\eld{largek}
+           B\left(\log(2+B)+\frac{\log(2S/k)}{\log(2k)}\right)\le c L .
+\end{equation}
+因此调整常数后，允许 \(B\) 达到 \(c\min\{L/\log(2+L),\sqrt{L\log(2k)}\}\)。
+\end{theorem}
+这些结论也适用于任何非零无挠阿贝尔群。输入生成有限秩自由阿贝尔群，可选取一个到 \(\Z\) 的线性映射在输入和两个和集上均单射，只需避开有限个超平面。反过来，每个这样的群都包含一份 \(\Z\)。
+
+\subsection{每个商群上的条件熵增长}
+对有限值随机标记 \(I\) 和取值于阿贝尔群的有限支撑随机变量 \(U\)，记
+\[
+ h(U)=\hh(U\mid I),\qquad
+ e(U)=\hh(U+U'\mid I,I')-h(U),
+\]
+其中 \((U',I')\) 是独立副本。取商时仍使用原来的标记。下面这条由 Green、Manners 与 Tao 的小熵距离定理推出的引理将使用两次。
+
+\begin{lemma}\label{lem:quotient}
+假设对 \(U\) 的每个条件分布取其支撑内部的点差，所得全部点差共同生成环境阿贝尔群 \(B\)。若 \(U\) 的每个商像 \(V\) 都满足 \(e(V)\le\theta h(V)\)，包括 \(U\) 自身，且 \(\theta\) 和 \(\theta h(U)\) 都小于充分小的绝对常数，则 \(B\) 有限，且
+\[
+                        \log |B|\le (1+26\theta)h(U).
+\]
+\end{lemma}
+\begin{proof}
+对两个分布 \(P,Q\)，记 \(d(P,Q)=\hh(P-Q)-(\hh(P)+\hh(Q))/2\)，计算差的熵时取独立样本。它满足三角不等式~\cite[(1.3)]{GMT}，且至少为两熵之差绝对值的一半。记给定 \(I=i\) 后的分布为 \(P_i\)。对独立标记取平均有 \(e=e(U)=\E_{i,j}d(P_i,-P_j)\)。选 \(j\) 使 \(\E_i d(P_i,-P_j)\le e\)，再选 \(i_0\) 使 \(d(P_{i_0},-P_j)\le e\)。由~\cite[命题 1.3]{GMT}，存在有限子群 \(H\)，使得 \(d(-P_j,U_H)\le12e\)，其中 \(U_H\) 在 \(H\) 上均匀。于是 \(\E_i d(P_i,U_H)\le13e\)。记 \(v=h(U\bmod H)\)，由 \(\hh(P_i-U_H)=\log|H|+\hh(P_i\bmod H)\) 得
+\[
+        |h(U)-\log |H||\le26e,\qquad v\le26e.
+\]
+第二式还用到了 \(h(U)\le v+\log|H|\)。对 \(U\bmod H\) 重复此论证，其增长至多为 \(\theta v\)。这次所得子群大小的对数至多为 \((1+26\theta)v<\log2\)，故为平凡子群。于是 \(v\le26\theta v\)，从而 \(v=0\)。再由生成假设即得 \(B=H\)。
+\end{proof}
+
+熵极小化的思路与 Gowers、Green、Manners 和 Tao~\cite{GGMT} 及 Raghavan~\cite[定义 2.10 及命题 2.11]{Raghavan} 的距离泛函有关。这里固定输入分布，只改变陪集划分，并以划分的熵作为惩罚项。
+
+令 \(X\) 在 \(A\) 上均匀，\(\Gamma\) 遍历 \(A\) 所生成群的全部子群，或者遍历某个指定初始子群的全部子群。令 \(I=X\bmod\Gamma\)，记 \(e_\Gamma=e(X)\)。给定参数 \(\theta>0\)，取一个子群使下式最小
+\begin{equation}\eld{minimize}
+           e_\Gamma+\theta\hh(I).
+\end{equation}
+这些子群在 \(A\) 上只诱导有限种划分。可以把取到最小值的子群换成由各类内部点差共同生成的子群，划分保持不变。每类在 \(A\) 中选代表 \(x_I\)，记 \(Y=X-x_I\in\Gamma\)。
+
+对 \(Y\) 的每个商像 \(U\)，按 \(U\) 细分使标记熵增加 \(h(U)\)，同时使 \(e_\Gamma\) 至少减少 \(e(U)\)。这是因为 \(X+X',I,I'\) 决定 \(U+U'\)，再给定 \(U,U'\) 只会降低剩余的条件熵，而细分恰好是按核的陪集划分。因此
+\begin{equation}\eld{quotientcost}
+                        e(U)\le\theta h(U).
+\end{equation}
+
+\subsection{子群逐层细分时的熵增量}
+以下在 \(\Z\) 中工作。对任一非零子群 \(\Gamma\)，沿用上面的 \(I,Y\)。在有限循环群中，对带标记的变量 \(V\) 取 \(k\) 份独立副本，若系数互素，则
+\begin{equation}\eld{primitive}
+        \hh\left(\sum_i a_i V_i\mid I_1,\ldots,I_k\right)\ge h(V).
+\end{equation}
+分解成素数幂分量。逐个分量读取，每一步先给定全部标记和各输入先前的分量。在当前分量上至少有一个系数是单位，再给定其余输入的当前分量，仍留下该输入对应的条件熵。用链式法则求和即得。标记为常数时也成立。
+
+取 \(X\) 的独立副本 \(X_i\)，令 \(Z=\sum_i a_i X_i\)，定义
+\[
+ \Delta(\Gamma)=\hh(Z\bmod\Gamma)-\hh(I),\qquad
+ d_m(\Gamma)=\log m-h(Y\bmod m\Gamma)\qquad(m\ge1).
+\]
+两者均非负。先给定输出的粗剩余类，再给定各输入的标记，用链式法则得
+\begin{align}
+ \Delta(m\Gamma)-\Delta(\Gamma)
+ &\ge \hh\Big(\sum_i a_iY_i\bmod m\Gamma\ \Big|\ I_1,\ldots,I_k\Big)
+                   -h(Y\bmod m\Gamma)\ge0 .\eld{surplus}
+\end{align}
+还有 \(0\le\Delta(\Gamma)\le G\)，因为给定全部标记后，和的熵仍至少为 \(h(X)\)。
+
+先把~\eqn{integer} 的假设化为 \(EB\le c_0L\)，其中 \(c_0\) 为充分小的绝对常数。从整个群出发，在~\eqn{minimize} 取 \(\theta=2E/L\)。于是 \(\hh(I)\le L/2\)，故 \(\Gamma\ne0\)。由~\eqn{primitive}，给定全部标记后，\(Z\) 的条件熵至多为 \(h(X)+G\)。固定 \(i\)。减去代表元的贡献后，输出模 \(a_i\Gamma\) 的条件熵由~\eqn{primitive} 至少为 \(h(Y\bmod a_i\Gamma)\)，且该剩余值由其余输入及各标记决定。即使给定所有这些输入，和的熵仍有 \(h(X)\)。因此
+\[
+                  h(Y\bmod a_i\Gamma)\le\min(\log H,G).
+\]
+当 \(|a_i|=H\) 时，假设保证 \(\theta\) 及 \(\theta h(Y\bmod H\Gamma)\) 充分小。用引理~\ref{lem:quotient} 和~\eqn{quotientcost} 得 \(\log H\le(1+26\theta)\min(\log H,G)\)，故完成归约。
+
+\subsection{利用前缀最大公因数计数}
+我们断言，当 \(\hh(I)\le L/2\)，\(E,B\le L/16\) 且 \(n\) 充分大时，
+\begin{equation}\eld{fiberuniform}
+ G\ge\log S+\Delta(\Gamma)-2\max_{m\le H}d_m(\Gamma)-O(n^{-1/8}).
+\end{equation}
+特别地，损失项中的模数不会超过最大系数绝对值。固定标记 \(I_i\)，令 \(C_i=(A-x_{I_i})\cap\Gamma\)，\(N_i=|C_i|\)。记 \(g_i=\gcd(a_1,\ldots,a_i)>0\)。对 \(i\ge2\) 定义
+\[
+ u_i=g_{i-1}/g_i,\quad v_i=|a_i|/g_i,\quad
+ D_i=\sum_{j\le i}(a_j/g_i)C_j
+       =u_iD_{i-1}+\operatorname{sgn}(a_i)v_i C_i ,
+\]
+其中 \(D_1=\operatorname{sgn}(a_1)C_1\)，\(v_1=1\)。记 \(R_i\) 为 \(C_i\) 模 \(u_i\Gamma\) 的剩余类数，\(T_i\) 为 \(D_{i-1}\) 模 \(v_i\Gamma\) 的剩余类数，约定 \(R_1=0,T_1=1\)。由于 \(\gcd(u_i,v_i)=1\)，不同的剩余类对给出模 \(u_i v_i\Gamma\) 的不交输出类。在每一类中使用有序群和集下界，得到
+\[
+            |D_i|\ge R_i |D_{i-1}|+T_i (N_i-R_i)\qquad(i\ge2).
+\]
+由于 \(v_i\prod_{j>i}u_j=|a_i|\)，迭代得到
+\begin{equation}\eld{prefixgcd}
+ \frac{|D_k|}S\ge\sum_i w_i e^{-b_i}(N_i-R_i),\qquad
+ w_i=\frac{|a_i|}S,\qquad
+ b_i=\log\frac{v_i}{T_i}+\sum_{j>i}\log\frac{u_j}{R_j}.
+\end{equation}
+这里 \(0\le b_i\le\log H\)。在各标记独立时，
+\[
+ \E \log (u_j/R_j)\le d_{u_j}(\Gamma)\ (j\ge2),\qquad
+ \E \log (v_i/T_i)\le d_{v_i}(\Gamma).
+\]
+第一式由熵不超过支撑大小的对数得到。第二式同理，对定义 \(D_{i-1}\) 的互素系数组使用~\eqn{primitive} 即可，\(i=1\) 时显然。
+
+同一个素数可能整除多个 \(u_j\)。为控制重复次数，将系数按独立于标记的均匀随机排列排序。固定一个指定的系数 \(a\)，记其随机位置为 \(i\)。所有 \(j>i\) 的 \(u_j\) 以及 \(v_i\) 都整除 \(|a|\)。在 \(a\) 的素因子上存在非负数 \(c_p\)，使得
+\[
+   \sum_{p\mid a} c_p=d_{|a|}(\Gamma),\qquad
+       d_m(\Gamma)\le\sum_{p\mid m} c_p\quad(m\mid |a|).
+\]
+事实上，按固定次序读取模 \(|a|\Gamma\) 的各素数幂分量，将分量大小的对数减去给定标记及较早分量时的条件熵，作为 \(c_p\)。给定同样的条件，换成较小的幂不会增加该差值，减少条件也只会使差值不增。
+
+对固定的 \(p\mid a\)，只有 \(p\) 进赋值严格刷新最小值，后续的 \(u_j\) 才会被 \(p\) 整除。按赋值从小到大给 \(k\) 个系数排名，预先打破并列。若排名为 \(r\) 的一项在 \(a\) 之后刷新最小值，则它在随机排列中必须先于全部 \(r-1\) 个较小排名，且 \(a\) 在它之前。若 \(a\) 属于这 \(r\) 项，事件不可能发生，否则事件的必要次序出现的概率为 \(1/(r(r+1))\)。故在 \(a\) 之后刷新最小值的期望次数小于一。先对标记再对排列取平均，属于 \(a\) 的期望损失至多为 \(2d_{|a|}(\Gamma)\)。从而存在一个次序使
+\[
+              \sum_i w_i\E b_i\le 2\max_{m\le H}d_m(\Gamma).
+\]
+
+下面说明如何在~\eqn{prefixgcd} 中取对数并保持对 \(k\) 一致。最大的 \(\Gamma\) 类大小至少为 \(n\exp(-\hh(I))\)，故在 \(A+A\) 中取不交平移可知，类数至多为 \(\exp(E+\hh(I))\le n^{9/16}\)。称大小不足 \(n^{1/4}\) 的类为小类。每个 \(C_i\) 为小类的概率至多为 \(p_*=n^{-3/16}\)。由于 \(H\le n^{1/16}\)，对其余类有 \(N_i-R_i\ge(1-p_*)N_i\)。
+
+记小类所占总权重为 \(b\)。若 \(b\le1/2\)，在剩余各项上用权重 \(w_i/(1-b)\) 应用 Jensen 不等式，得到
+\[
+      \log(|D_k|/S)\ge\sum_i w_i(\log N_i-b_i)-O(p_*+bL).
+\]
+这里用到 \(|\log N_i-b_i|\le L\)。若 \(b>1/2\)，但至少半数的类并非小类，则由 \(|D_k|\ge1+\sum_i(N_i-1)\ge k/2\) 及 \(S\le kH\) 得同样估计。剩余情况下，可能的额外损失为 \(O(L+\log k)\)，由独立性，其概率至多为 \(2^k p_*^{k/2}\)。由于 \(\E b\le p_*\)，期望误差为 \(O(n^{-1/8})\)，对 \(k\ge2\) 一致成立。
+
+给定各标记，恢复代表元，在所得的 \(D_k\) 的平移上均匀选择输出。其模 \(\Gamma\) 的剩余值仍与 \(Z\) 相同。故 \(L+G\ge\hh(Z\bmod\Gamma)+\E\log |D_k|\)。代入 \(\E\log N_i=L-\hh(I)\)，即得~\eqn{fiberuniform}。
+
+\subsection{在更细的商群上检测熵的亏损}
+固定任意两个系数，置 \(Q=|a_1a_2|\)，与前面计数时所用的次序无关。我们断言，若 \(M=mQ\) 且 \(d_M(\Gamma)\le1/8\)，则
+\begin{equation}\eld{detect}
+       \Delta(M\Gamma)-\Delta(\Gamma)\ge\tfrac12 d_m(Q\Gamma).
+\end{equation}
+
+先回忆 Dobrushin 收缩不等式的一种形式，见~\cite[定理 1]{PW}。记有限群 \(C\) 上的分布 \(P\) 相对于均匀分布 \(U\) 的相对熵为 \(D(P)=\log |C|-\hh(P)\)。对有限阿贝尔群上的卷积有
+\[
+             D(P*R)\le 2\|R-U\|_{\rm TV}\,D(P)
+                          \le\sqrt{2D(R)}\,D(P).
+\]
+为完整起见，当 \(t\ge1\) 时，按正负部分写 \(P-tU=aP_1-bP_2\)，其中 \(b\ge a\)。与 \(R\) 卷积后，正部总质量至多为 \(a\|P_1*R-P_2*R\|_{\rm TV}\le 2a\|R-U\|_{\rm TV}\)，最后一步对平移取平均。若 \(t\le1\) 则使用负部。以 \(dt/t\) 为权重积分，并利用
+\[
+ x\log x-x+1=\int_0^1(t-x)_+\frac{dt}t+\int_1^\infty(x-t)_+\frac{dt}t .
+\]
+即得第一式，第二式为 Pinsker 不等式。
+
+将 \(\Gamma/M\Gamma\) 视作 \(\Z/M\Z\)，记 \(V=Y\bmod M\Gamma\)。对 \(p^e\Vert M\)，令 \(r_p\) 为 \(e\) 与各系数的 \(p\) 进赋值中次小者的较小值，计算次小时保留重复项。置 \(D_0=\prod_{p\mid M}p^{r_p}\)，则 \(D_0\mid Q\)。先读取输出 \(\sum a_i V_i\) 模 \(D_0\) 的值。由~\eqn{primitive}，所获熵至少为 \(h(V\bmod D_0)\)。再依次对各素数读取剩余部分，该部分有 \(p^{e-r_p}\) 个取值。
+
+在 \(r=r_p<e\) 的素数处，选择不同的 \(j,l\)，使得 \(p\nmid a_j\) 且 \(v_p(a_l)=r\)。给定全部标记，以及与已读输出对应的全部输入分量，但保留第 \(l\) 份输入在当前素数处的低 \(r\) 位。由于 \(p^r\mid a_l\)，此前的输出无须这些位即可确定。再给定 \(j,l\) 以外的所有输入。此时在 \(p\) 处的剩余输出是以下两个独立变量模 \(p^{e-r}\) 的和的平移
+\[
+     a_j\left\lfloor\frac{V_j\bmod p^e}{p^r}\right\rfloor,\qquad
+      (a_l/p^r)(V_l\bmod p^{e-r}),
+\]
+其中剩余类用非负代表元表示。第一个分布的平均熵亏损等于给定自身标记、模 \(D_0\) 的全部低位及此前已读高位后，\(V\) 当前高位的熵亏损。第二个分布的平均熵亏损至多为 \(d_M(\Gamma)\)，因为所保留的位与所给定的位不交，它们的总亏损不超过整组的亏损。两个条件分布分别取决于来自不同输入的独立数据。因此由收缩不等式和 Jensen 不等式，该步输出的平均亏损至多为第一个分布平均亏损的 \(\sqrt{2d_M(\Gamma)}\le1/2\) 倍。
+
+第一个分布的平均亏损对各步求和为 \(d_M(\Gamma)-d_{D_0}(\Gamma)\)。由于 \(D_0\mid Q\mid M\)，链式法则表明它至少为 \(d_M(\Gamma)-d_Q(\Gamma)=d_m(Q\Gamma)\)。在~\eqn{surplus} 中比较输入与输出的熵，即得~\eqn{detect}。
+
+\subsection{迭代以及对项数的一致性}
+设 \(EB\le c_0L\)，把 \(c_0\) 取得充分小，使 \(E,B\le L/16\)。取 \(\theta=\varepsilon_0/B\)，其中 \(\varepsilon_0>0\) 为充分小的绝对常数，\(c_0\) 远小于 \(\varepsilon_0\)。从 \(A\) 生成的整个群出发。每一轮在当前群的子群中极小化~\eqn{minimize}，记所得子群为 \(\Gamma\)。取 \(m\le H\) 使 \(d_m(Q\Gamma)\) 最大，然后转入 \(mQ\Gamma\)。
+
+令 \(N=\lfloor L/(24B)\rfloor\)，可以执行 \(N+1\) 轮。事实上，每次极小化使标记熵增加的量至多为 \(e_\Gamma\) 的下降量除以 \(\theta\)。由~\eqn{quotientcost} 前的细分论证，转入子群时 \(e_\Gamma\) 总不增。故全部极小化操作使标记熵增加至多 \(E/\theta\le L/8\)。每次额外细分至多再增加 \(\log(mQ)\le3B\)。因此标记熵始终小于 \(L/2\)，所有子群均非零。在每个极小点，对 \(Y\bmod mQ\Gamma\) 使用~\eqn{quotientcost} 及引理~\ref{lem:quotient}，得到 \(d_{mQ}(\Gamma)\le26\theta\log(mQ)\le1/8\)。
+
+记第 \(j\) 个极小点处的熵增量为 \(\Delta_j\)，令 \(b=\log S-G-Cn^{-1/8}\)，其中 \(C\) 取自~\eqn{fiberuniform}。在 \(Q\Gamma\) 处用~\eqn{fiberuniform}，在 \(\Gamma\) 处用~\eqn{detect}。由单调性得
+\[
+     b+\Delta_j\le2d_m(Q\Gamma)\le1/4,\qquad
+     \Delta_{j+1}-\Delta_j\ge\tfrac14(b+\Delta_j)
+                       \quad(1\le j\le N).
+\]
+第一个界对 \(j=N+1\) 也成立。于是当 \(b>0\) 时有 \(b\le (4/5)^N/4\)，这就证明了~\eqn{integer}。
+
+为证~\eqn{growing}，取整数区间知极小集有 \(G\le\log S\)。将各项任意配对，至多剩一项。由第~\ref{sec:multi} 节的两项不等式 \(E\le4F\)，每对至少给出 \(n\exp(E/4)\) 个和。再对各对使用有序群和集下界，得到
+\[
+       Sn\ge 1+\lfloor k/2\rfloor(n\exp(E/4)-1)
+                         \ge kn\exp(E/4)/6 .
+\]
+因此 \(E\ll\log(2S/k)\)，常数与 \(k\) 无关。由~\eqn{integer} 得~\eqn{growing}。
+
+\subsection{项数较多时的辅助和}
+在~\eqn{largek} 下证明~\eqn{growing}。上述迭代还有一种选择。取独立副本之和 \(\sum_i a_iX_i\) 的任一非空部分和 \(U\)，这里令 \(e(U)=\hh(U+U')-\hh(U)\)，不加标记。我们证明只要满足
+\[
+          E,\ B\le L/32,\qquad B e(U)\le c_1 L
+\]
+即可得到所需的下界，其中 \(c_1>0\) 是充分小的绝对常数。
+
+在~\eqn{minimize} 中用 \(U\) 代替 \(X\)，从 \(\Z\) 出发。将相应亏损记为 \(d^U_m\)。对于任一非零子群 \(\Gamma\)，有
+\begin{align}
+  \hh(X\bmod\Gamma)&\le \hh(U\bmod\Gamma)+\log H,\notag\\
+  \Delta(m\Gamma)-\Delta(\Gamma)&\ge d_m(\Gamma)-d^U_m(\Gamma).
+  \eld{aux}
+\end{align}
+第一行只需保留一项。其系数在循环商上作乘法，核的大小至多 \(H\)。在零子群处乘法是单射，故第一行仍成立。对于第二行，读出 \(Z\bmod\Gamma\) 后，给出 \(U\bmod\Gamma\) 和完整的其余各项之和。由独立性，\(Z\bmod m\Gamma\) 中剩余的熵恰等于 \(U\) 在这次细分中新增的熵。
+
+沿用上面的 \(\theta,N\)。\(U\) 的标记熵至多消耗 \(e(U)/\theta+3B(N+1)\)，故由~\eqn{aux}，\(X\) 的标记熵小于 \(L/2\)，所有子群均非零。必要时减小 \(\varepsilon_0\)，在极小点由引理~\ref{lem:quotient} 得到对全部 \(m\le H\) 均有 \(d^U_{mQ}(\Gamma)\le1/16\)。仍然选 \(m\) 使 \(X\) 的 \(x=d_m(Q\Gamma)\) 最大。如果 \(d_{mQ}(\Gamma)\le1/8\)，用~\eqn{detect}。否则对 \(mQ\) 用~\eqn{aux}，增量至少 \(d_{mQ}(\Gamma)/2\ge x/2\)。两种情形中 \(b+\Delta_j\) 的递推都不变。最后可用 \(b+\Delta_{N+1}\le2x\le2B\)。
+所以对数误差为 \(O(n^{-1/8}+B\exp(-c_2L/B))\)，其中 \(c_2>0\) 为绝对常数。在~\eqn{largek} 下减小指数中的常数即可吸收 \(B\) 因子。
+
+下面选取 \(U\)。令 \(2^d\le k<2^{d+1}\)。取 \(2^d\) 个输入 \(a_iX_i\) 作满二叉树的叶子，每个结点表示下方所有叶子之和。对于兄弟结点 \(V,W\)，父结点的熵减去两个子结点熵的平均值等于熵距离 \(d(V,-W)\)。每层取这一增量的平均值，再对 \(d\) 层求和，所得至多为 \(G\)，因为每个叶子的熵为 \(L\)，树根的熵至多为 \(L+G\)。因此某对兄弟满足 \(d(V,-W)\le G/d\)。取 \(U=V\)，则
+\[
+            e(U)\le2d(V,V)\le4d(V,-W)\le4G/d .
+\]
+事实上对 \(V+V'\) 加入独立的 \(-V''\)，再用熵的次模性，得到 \(\hh(V+V')\le2\hh(V-V')-\hh(V)\)，下一个不等式为三角不等式。在极小点 \(G\le\log S\)，而配对论证给出 \(E\ll\log(2S/k)\)。故只须将~\eqn{largek} 中的常数取充分小。特别地，对任一固定 \(C\)，一旦 \(k\) 超过仅依赖 \(C\) 的常数，对充分大的 \(n\)，此论证就覆盖 \(B\le C\sqrt L\) 的范围。\hfill\qedsymbol
+
+项数本身也会产生限制。当 \(\log k=o(L)\) 时，固定 \(\epsilon>0\)，取一个大系数 \(b=\lceil\exp((2+\epsilon)\sqrt{L\log k})\rceil\)，其余 \(k-1\) 项均取一。取最接近 \(\sqrt{L/\log k}\) 的整数 \(d\)，从以 \(b\) 为底、共 \(d\) 位且每位允许 \(q=\lceil\exp(L/d)\rceil<b\) 个连续值的盒中选取 \(n\) 个点。形式和的两个外侧长度至多为 \((k-1)q,q\)，中间 \(d-1\) 项至多为 \(kq\)。故
+\[
+        G\le (d+1)\log q+d\log k-L\le(2+o(1))\sqrt{L\log k}.
+\]
+和集大小与 \(Sn\) 之比趋于零。在 \(\log k=O(L/\log^2 L)\) 的范围内，这与~\eqn{largek} 允许的系数对数量级相符。下面确定同时适用于全部 \(k\ge2\) 的最优首项常数。
+
+\section{整系数伸缩的一致临界范围}\label{sec:transition}
+沿用定理~\ref{thm:rational} 的记号，令 \(R=\sqrt{2L}\)。本节的系数均允许随 \(n\) 变化。
+
+\begin{theorem}\label{thm:transition}
+存在绝对常数 \(c>0\)，使对于固定的 \(0<\epsilon<1\) 及所有项数和互素系数组，一致有
+\begin{equation}\eld{threshold}
+     \log H\le(1-\epsilon)R\quad\Longrightarrow\quad
+     \min_{|A|=n}\left|\sum_i a_i A\right|
+              =Sn\big(1+O_\epsilon(R^{-c\epsilon})\big).
+\end{equation}
+对于两项，允许互素非零整数 \(a,b\) 任意大，令 \(S=|a|+|b|\)，一致有
+\begin{equation}\eld{pairtransition}
+   \min_{|A|=n}\log\frac{|aA+bA|}{n}
+              =\min(\log S,R)+O(R^{13/16}).
+\end{equation}
+当 \(\log S\ge(1+\epsilon)R\) 时，最小和集大小与 \(Sn\) 之比趋于零。
+\end{theorem}
+
+先说明思路。对一项能被 \(b\) 整除的和式，按 \(b\) 进位读取时，这一项与其余项在相邻两位相加。如果数位填满子群，循环加法可能失去引理~\ref{lem:couple} 给出的增长。用 Kneser 定理可定位这种损失。当某个因数对应的熵很小而分布远离均匀时，下一步只读取一个因数。其余步骤要么给出与超越移位相同的首项下界，要么很快找到接近均匀的一位。后一种情形中，我们利用~\eqn{surplus} 的增量，在同一个子群上同时得到所有系数的近均匀剩余类。
+
+\subsection{循环群上的耦合}
+所谓随机分布，是指由有限标记选出的概率分布。两个分布之间的距离 \(d\) 均使用独立输入。对于随机分布 \(P\)，记 \(h(P)=\E\hh(P)\)，商分布也用此记号。下面估计两族分布的熵增长，计算熵时已给定两份标记。
+
+\begin{lemma}\label{lem:cyclic}
+设 \(P,Q\) 是 \(\Z/m\Z\) 上的随机分布，\(T\ge10\)，\(D\) 为标记独立时 \(d(P,-Q)\) 的均值。设
+\[
+  h(P)\le\log m-3T,\qquad
+  h(P\bmod s)\ge T\quad(s\mid m,\ \log s\ge 3T/2).
+\]
+对于边缘不变的任意标记联合分布及 \(0\le w\le1\)，可以在给定标记后耦合两份输入，使和的平均条件熵至少为
+\begin{equation}\eld{cyclic}
+            (1-w)h(P)+w h(Q)+b(w)-O((1+D)/\sqrt T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+固定一个分布 \(W=P\) 或 \(-Q\)，写 \(\chi(W)=\E_{P'}d(W,P')\)，其中 \(P'\) 从第一族重新独立选取。由三角不等式，\(\E\chi(P)\le2D\)，并且 \(\E\chi(-Q)=D\)。下面给出 \(W\) 的两个估计。
+
+第一，在概率至少为 \(e^{2T}/m\) 的原子之外，总质量至多 \(C(1+\chi(W))/T\)。事实上，取固定分布 \(W,P'\) 的独立变量 \(X,Y\)，记 \(S_X,S_Y,S_{X-Y}\) 为各自实际取值的概率的负对数。对每个 \(Y\) 先对 \(X\) 求和，有 \(\E\exp(S_X-S_{X-Y})\le1\)，\(S_Y\) 同理。于是 \(\E(S_X-S_{X-Y})_+\) 和 \(\E(S_Y-S_{X-Y})_+\) 均至多为一，从而
+\[
+             \E |S_X-S_Y|\le2d(W,P')+4 .
+\]
+再对 \(P'\) 平均并用 Jensen 不等式将 \(S_Y\) 替换为 \(h(P)\)。由大小为 \(T\) 的间隔得到所述估计。
+
+第二，任一指数为 \(s\) 且 \(\log s\ge3T/2\) 的子群的每个陪集，其 \(W\) 质量至多为 \(C(1+\chi(W))/T\)。取商不会增大熵距离，这是因为给定两个输入的剩余类后，差的剩余熵至少为两份输入剩余熵的平均值。若 \(W\) 投影后有质量为 \(p\) 的原子，就按是否取到该原子分组。商上差的熵至少为 \(\hh(W\bmod s)-\log2+p\hh(P'\bmod s)\)。减去 \(\hh(W\bmod s)\) 后所得至多 \(2d(W,P')\)，对 \(P'\) 平均即得第二个估计，它对上述全部指数同时成立。
+
+固定一对标记，记 \(a=C(1+\chi(P)+\chi(-Q))/T\)，其中 \(C\) 足以满足上述两个估计。只需对这一对标记给出 \(O(\sqrt a)\) 的误差。若 \(a\ge1/16\)，用独立输入即可。否则分别限制到第一个估计中的大原子并归一化。两份限制分布的支撑大小均至多 \(me^{-2T}\)，每个有关陪集的质量至多 \(2a\)。
+
+对两个限制分布取和的熵最大的耦合。对 \(0<w<1\)，按引理~\ref{lem:couple} 用权重 \(1-w,w\) 得到两列 \(x,y\)，使最大值相等。对低于最大值的正数 \(z\)，记 \(A_z,B_z\) 为两列严格大于 \(z\) 的指标集。若
+\[
+        |A_z+B_z|<(1-\sqrt a)(|A_z|+|B_z|),
+\]
+则称这一层为例外层，并记和集的稳定子为 \(K\)。由 Kneser 加法定理~\cite{DeVos}，
+\[
+   |A_z+B_z|\ge |A_z+K|+|B_z+K|-|K|,
+       \qquad |K|>\sqrt a(|A_z|+|B_z|).
+\]
+因 \(|K|\le |A_z+B_z|\)，\(K\) 的指数至少为 \(e^{2T}/2\)。\(A_z,B_z\) 各自至多碰到 \(K\) 的 \(1/\sqrt a\) 个陪集，因为各自与 \(K\) 的和集都可平移进 \(A_z+B_z\)。故在对应的限制分布中二者的质量均至多为 \(2\sqrt a\)。每列的例外层指标集彼此嵌套，并集若非空就等于其中最大的一个，也有同样的质量界。
+
+将两个并集内的项各乘 \(1/2\)，其余项乘 \(1-\sqrt a\)。修改后两列的总和至多为一。事实上，按原来的层积分，例外层的加权数目至多 \((|A_z|+|B_z|)/2\)，其余层至多 \((1-\sqrt a)(|A_z|+|B_z|)\)。两者在各自情形下都不超过 \(|A_z+B_z|\)。由对偶势函数，后者的积分至多为一。因此使用引理~\ref{lem:couple} 的对数和不等式时，从 \(b(w)\) 中损失的量为 \(O(\sqrt a)\)。
+
+独立选取两个限制标记。在两项都落入限制集时按上述方法耦合，其余情形使用独立输入。给定限制标记后估计和的熵，由链式法则和其余分支的概率，所得下界额外损失至多 \(O(b(a)+a)\)。这就证明了固定标记时的结论，端点权重显然也成立。对标记平均即可得~\eqn{cyclic}，因为 \(a\) 的均值只依赖于边缘分布。
+\end{proof}
+
+\subsection{按一个底数的因数逐步读取}
+记 \(\ell(\Gamma)=\hh(X\bmod\Gamma)\)，\(h_\Gamma(m)=\ell(m\Gamma)-\ell(\Gamma)\)，因此 \(d_m(\Gamma)=\log m-h_\Gamma(m)\)。我们要用引理~\ref{lem:quotient} 的熵距离论证所给出的以下推论。若 \(P\) 是有限循环群上的随机分布且 \(e=\E d(P,P')\) 充分小，则存在子群 \(K\) 满足
+\begin{equation}\eld{subgroup}
+          |h(P)-\log |K||+h(P\bmod K)\ll e.
+\end{equation}
+这只用该引理证明中第一次应用~\cite[命题 1.3]{GMT} 的论证，无须生成条件。换成 \(e=\E d(P,-P')\) 也成立。特别地，如果 \(h(P)\) 小于某个充分小的绝对常数，则两个版本中都有 \(h(P)\ll e\)。
+
+下一个引理沿用第~\ref{sec:rational} 节中的 \(X,Z,G\)。指定绝对值为 \(H\) 的一个系数，记其余所有系数的正最大公因数为 \(c_0\)。于是 \(\gcd(H,c_0)=1\)。取
+\[
+                  T=R^{1/2},\qquad R^{-1/16}\le \tau\le\tau_0
+\]
+其中 \(\tau_0>0\) 充分小。给定底数 \(m\) 和初始子群 \(\Gamma\)，我们会转到 \(t\Gamma\)，这里 \(t\) 整除 \(m\) 的某个幂。
+
+\begin{lemma}\label{lem:search}
+设 \(G\le\min(R,\log H)+C\)，其中 \(C\ge1\) 固定，且 \(\ell(\Gamma)\le L/2\)。当 \(n\) 充分大时，有下列估计，常数允许依赖 \(C\)。
+\begin{enumerate}[label=(\roman*)]
+\item 取底数 \(H\)，则要么
+\begin{equation}\eld{noh}
+             L-\ell(\Gamma)\le G^2/2+O(R^{29/16}),
+\end{equation}
+要么某个 \(t\) 满足 \(d_H(t\Gamma)<\tau\)。在后一种情形中可以使 \(h_\Gamma(t)\ll L/\log R\)。
+\item 若 \(d_H(\Gamma)<\tau\)，则取底数 \(c_0\)，存在 \(t\) 满足 \(h_\Gamma(t)\ll L/\log R\) 并且
+\begin{equation}\eld{secondbase}
+           d_{c_0}(t\Gamma)<\tau\qquad\text{或}\qquad
+              h_\Gamma(H)-h_{t\Gamma}(H)>\tau .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+底数为一时可取 \(t=1\)。对于底数 \(m\ge2\)，简记 \(h(t)=h_\Gamma(t)\)。依次取模数 \(t_0=1,\ t_1=m,\ t_i=t_{i-1}s_i\)，其中 \(s_i\mid m,\ s_i\ge2\)。在 \(t=t_{i-1}\) 处，若相应结论所要求的剩余类条件成立就停止，从 \(1\) 处开始检验。否则，第一步之后按下述规则选择。
+
+如果有 \(s\mid m\) 满足
+\begin{equation}\eld{cheap}
+             h_{t\Gamma}(s)\le T,\qquad d_s(t\Gamma)\ge\tau,
+\end{equation}
+就选取 \(s\) 的一个因数 \(s_i\)，使
+\[
+      u_i=h(t_i)-h(t_{i-1})\ll (T/\tau)e_i^{+},
+\]
+其中 \(e_i^{+}\) 是这一位的两份独立副本相加、给定各自此前剩余类时的普通条件熵增长。事实上，若因数 \(s\) 对应的增长至少为 \(c\tau\)，其中 \(c\) 充分小，就取 \(s_i=s\)。否则由亏损条件和~\eqn{subgroup} 得到真子群，取其指数作为 \(s_i\)。新的一位熵充分小，由~\eqn{subgroup} 有 \(u_i\ll e_i^+\)。由~\eqn{quotientcost} 的细分论证，\(\sum e_i^+\le E\)，因此这些步骤共消耗 \(O(TE/\tau)\) 的熵。
+
+若没有 \(s\) 满足~\eqn{cheap}，就取 \(s_i=m\)，称之为完整步。首步另计。如果模 \((t_i/m)\Gamma\) 的剩余类已经区分 \(A\) 的所有点，就结束搜索。模数不断增长，故一定终止。因符合所需剩余类条件而停止时，称为命中。
+
+\paragraph{两种读取次序。}
+若 (i) 在至少一步后命中，再附加一个因数为 \(m\) 的步骤，也单独计数。用 \(j\) 记最后一步，包括可能附加的这一步。任一情形下，若在 \(1\) 已命中，则无须继续。对每步记
+\[
+ \begin{split}
+  u_i&=h(t_i)-h(t_{i-1}),\quad
+  v_i=h(t_i/m)-h(t_{i-1}/m),\\
+  D_i&=h(t_i)-h(t_i/m),\quad
+  D_i-D_{i-1}=u_i-v_i,\quad 0\le D_i\le\log m ,
+ \end{split}
+\]
+其中 \(h(t_0/m)=0\)，\(D_0=0\)。完整步有 \(D_i=u_i\)。从独立输入出发，在读出 \(Z\bmod\Gamma\) 后给定各输入模 \(\Gamma\) 的标记，减去代表元。下面分成两组输入。第一组的全部系数与 \(m\) 的最大公因数为一。第二组的系数都能被 \(m\) 整除，除去 \(m\) 后与 \(m\) 的最大公因数也为一。
+
+第 \(i\) 步读出第一组输入模 \(t_i\Gamma\) 和第二组输入模 \((t_i/m)\Gamma\) 的剩余类，这决定了 \(Z\) 的相应一位。给定此前各输入剩余类后，这一位是循环群 \(\Z/s_i\Z\) 上两项之和的平移，取 \(s_1=m\)。将两组贡献的条件分布记为 \(P_i,Q_i\)。进位已由此前剩余类确定。第一步的第二项是常数。两类分布的平均熵均按各自的历史计算。
+
+在 (i) 中第二组只含指定项，在 (ii) 中第二组由其余各项组成。在 (ii) 中，初始标记给定后还要先读出 \(Z\bmod H\Gamma\)，再给定第二组各输入模 \(H\Gamma\) 的剩余类。由~\eqn{primitive}，这一步贡献至少 \(h_\Gamma(H)\)，因为指定项的系数模 \(H\) 为零。此后一直保留这些额外剩余类，且 (ii) 中 \(\gcd(H,m)=1\)。
+
+由~\eqn{primitive} 分别用于每一位及其商，得到
+\begin{equation}\eld{firstlaw}
+  h(P_i\bmod s)\ge h_{t_{i-1}\Gamma}(s)\quad(s\mid s_i),
+       \qquad h(Q_i)\ge v_i-\lambda_i .
+\end{equation}
+其中 (i) 的 \(\lambda_i=0\)。(ii) 的 \(\lambda_i\) 是在计算 \(v_i\) 时额外给定模 \(H\Gamma\) 的剩余类所损失的熵，故
+\[
+     \sum_{i\le j}\lambda_i
+         =h_\Gamma(H)-h_{(t_j/m)\Gamma}(H)\le\tau .
+\]
+这是因为 \(t_j/m\mid t_{j-1}\)，而~\eqn{secondbase} 中第二个停止条件在 \(t_{j-1}\) 处尚未成立。固定 \(H\) 时，任意细分子群 \(\Lambda\) 未必减小 \(h_\Lambda(H)\)。这里只用与 \(H\) 互素的因数细分，差值恰为条件互信息。
+
+记 \(J_i\) 为给定两组历史时第 \(i\) 个输出数位的平均熵，暂取独立输入。令 \(g_i=J_i-u_i\ge0\)，并记
+\[
+       A_i=J_i-\tfrac12(u_i+v_i)+\lambda_i
+              =g_i+\tfrac12(D_i-D_{i-1})+\lambda_i .
+\]
+于是 \(A_i\ge |D_i-D_{i-1}|/2\)，\(A_i\ge\E d(P_i,-Q_i)\)，且 \(h(P_i)-u_i\le2A_i\)。由链式法则，在 (i) 和 (ii) 中分别有
+\begin{equation}\eld{twobudgets}
+ \begin{aligned}
+   \sum_i g_i+D_j&\le G-\Delta(\Gamma),\\
+   \sum_i g_i&\le G-\Delta(\Gamma)-h_\Gamma(H)\le C+\tau .
+ \end{aligned}
+\end{equation}
+事实上，最后一位之后给定指定项以外的全部输入，因指定项的系数非零，输出剩余熵在 (i) 中至少为 \(L-\ell(\Gamma)-h(t_j/m)\)，在 (ii) 中至少为 \(L-\ell(\Gamma)-h(t_j)\)。
+
+每步给定两组历史后，可以耦合两组而保持各组条件分布不变。此时新的 \(J_i-u_i\) 之和也满足上面的相同上界。具体地，先耦合两组的数位贡献，再按每组给定自身贡献和历史后的原条件分布抽取各输入数位。最后一步后给定两组历史，独立补全两组。这保留了每组的边缘分布，包括组内的独立性，也保证了刚才计算的剩余熵。初始读出的剩余类保持原来的联合分布。由支撑大小，总熵仍至多为 \(L+G\)。
+
+\paragraph{完整步的计数。}
+仍用独立输入计算的 \(A_i\)。由~\eqn{twobudgets} 有 \(\sum A_i=O(R)\)，因为在 (ii) 中由初始条件和第二个上界有 \(D_j\le\log c_0\le\log H\le G+\tau\)。每个完整步都有
+\[
+                       A_i\gg\tau .
+\]
+否则 \(\E d(P_i,P_i')\le2A_i\)，可用~\eqn{subgroup}。若得到指数为 \(s\) 的真子群，则由~\eqn{firstlaw} 有 \(h_{t_{i-1}\Gamma}(s)\ll A_i\)，与~\eqn{cheap} 无解矛盾。若得到整个群，则 \(\log m-u_i\ll A_i\)，与尚未停止矛盾。
+
+若完整步满足 \(D_i=u_i\ge\log m-4T\)，称为高位步。两种情形中高位步都只有 \(O(T/\tau)\) 个。为此取 \(a=(\log m-5T)_+\)，\(D_i'=\min(D_i,a)\)。在高位步，
+\[
+            A_i-\tfrac12|D_i'-D_{i-1}'|\gg\tau .
+\]
+事实上，要么截断后的差为零，要么截断至少节省 \(T\) 的绝对差。其余项均非负。在 (i) 中补上从 \(D_j\) 回到零的终步，代价 \(D_j/2\)，这样总代价至多 \(G\)。只要出现高位步，截断路径就到达 \(a\) 后又回到零。故剩余总量至多 \(G-a=O(T)\)。在 (ii) 中即使只从 \(\sum A_i\) 减去 \(D_j'/2\)，所余也至多 \(C+2\tau+5T/2\)。这就给出所需计数。
+
+在其余 \(N\) 个完整步使用引理~\ref{lem:cyclic}。这些步骤中 \(u_i<\log m-4T\)。若 \(A_i\le T/2\)，则 \(h(P_i)\le\log m-3T\)，且由~\eqn{firstlaw} 和~\eqn{cheap} 无解可知商条件成立。若 \(A_i>T/2\)，可将 \(b(w)\) 的增益略去，代价为 \(O((1+A_i)/\sqrt T)\)。对于所有步骤，取条件独立的输入数位总能得到加权平均下界。因此对任意 \(0\le w_i\le1\)，均可使新的 \(J_i-u_i\) 之和至少为
+\begin{equation}\eld{digitprofile}
+      \sum_i w_i(v_i-u_i)+\sum_i^* b(w_i)-O(R^{13/16}),
+\end{equation}
+星号表示上述 \(N\) 步。事实上 \(N\ll R/\tau\)，总误差为 \(O(\sum\lambda_i+(N+\sum A_i)/\sqrt T)\)。此外，
+\begin{equation}\eld{digitmass}
+          h(t_j)=\sum_i^* D_i+O(R^{25/16}).
+\end{equation}
+保留任意两项可知 \(E\le4G\)。来自~\eqn{cheap} 的步骤消耗 \(O(TE/\tau)\)，高位步消耗 \(O(TR/\tau)\)，首步和可能附加的一步消耗 \(O(R)\)。这里用到 \(D_i\le2\sum A_i=O(R)\)，且因数为 \(m\) 的步骤都有 \(u_i=D_i\)。
+
+若 (i) 结束时没有命中，则 \(D_j=0\)，\(h(t_j)=L-\ell(\Gamma)\)，故 \(N>0\)。令权重从零开始，每个带星号的步骤结束后立即增加 \(1/N\)。对~\eqn{digitprofile} 的第一项求和消去中间量，得 \(\sum^* D_i/N\)，第二项为 \(\beta_N\ge N/2-O(1)\)。由~\eqn{twobudgets} 的第一个上界得到
+\[
+   G+O(R^{13/16})\ge
+     \frac{h(t_j)-O(R^{25/16})}{N}+\frac N2 .
+\]
+由算术与几何平均不等式即得~\eqn{noh}。
+
+若 (i) 命中，则附加步骤给出 \(D_j\ge\log H-\tau\)。于是与 (ii) 同样有 \(\sum_i g_i\le C+\tau\)。一开始就停止时已得到结论。现在在~\eqn{digitprofile} 中统一取 \(w_i=w=R^{-1/16}\)。两种情形都有
+\[
+           N b(w)\le C+\tau+wD_j+O(R^{13/16}).
+\]
+因此 \(N=O(R/\log R)\)，由~\eqn{digitmass} 得 \(h(t_j)=O(L/\log R)\)。对于 (ii)，这排除了未命中就读完全部输入的情形。在 (i) 中删去附加步骤只会减少消耗，结论得证。
+\end{proof}
+
+\subsection{在同一子群上保留两个底数的信息}
+接下来要让所需模数共用一个子群。令 \(B_0=Hc_0\)。对于与 \(H\) 互素的任意 \(D\ge1\)，
+\begin{equation}\eld{lossH}
+     h_\Gamma(H)-h_{D\Gamma}(H)
+                      \le\Delta(HD\Gamma)-\Delta(\Gamma).
+\end{equation}
+事实上，给定 \(\Gamma\) 标记后读出 \(Z\) 模 \(H\Gamma\) 的剩余类，由其余输入和~\eqn{primitive} 得熵至少为 \(h_\Gamma(H)\)。再给出这些输入的全部信息，读取模 \(D\Gamma\) 的剩余类，从指定项得到 \(h_\Gamma(D)\)。这两项给出模 \(HD\Gamma\) 的细分。减去 \(h_\Gamma(HD)\) 即可。同样，如果 \(\gcd(D,c_0)=1\)，则
+\begin{equation}\eld{lossc}
+     h_\Gamma(c_0)-h_{D\Gamma}(c_0)
+                      \le\Delta(c_0D\Gamma)-\Delta(\Gamma).
+\end{equation}
+此时通过输出读出指定项模 \(c_0\Gamma\) 的剩余类，再给出该项的全部信息。其余系数在 \(D\) 的各素因数处至少有一项为单位。
+
+\begin{lemma}\label{lem:allmod}
+固定 \(C\ge1\)，设 \(G\le\min(R,\log H)+C\)。存在 \(K=K(C)\)，使当
+\[
+ \ell(\Gamma)\le L/3,\qquad
+ L-\ell(\Gamma)>G^2/2+K R^{29/16},
+\]
+时，要么存在细分 \(\Lambda\subseteq\Gamma\) 满足
+\begin{equation}\eld{surstep}
+ \ell(\Lambda)-\ell(\Gamma)\le K L/\log R,\qquad
+                    \Delta(\Lambda)\ge\Delta(\Gamma)+\tau ,
+\end{equation}
+要么
+\begin{equation}\eld{almost}
+                 \log S-G+\Delta(\Gamma)\le K\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+假设在指定熵消耗之内，没有细分能使 \(\Delta\) 增加 \(\tau\)，取 \(K\) 足够大以容纳下述估计。应用引理~\ref{lem:search}(i) 得到 \(d_H(\Gamma_1)<\tau\) 的 \(\Gamma_1\)。可在此处应用引理~\ref{lem:search}(ii)，因为 \(\ell(\Gamma_1)\le L/2\)。
+特别地，\(\log H\le G+\tau\)，因为~\eqn{lossH} 的初始读取得到的熵至少为 \(h_{\Gamma_1}(H)\)，此后还可保留完整的指定项。由~\eqn{lossH}，式~\eqn{secondbase} 中的第二种情形不可能。从而得到 \(\Gamma_2\subseteq\Gamma_1\)，使
+\[
+           d_H(\Gamma_2)\le2\tau,\qquad d_{c_0}(\Gamma_2)<\tau .
+\]
+两次搜索共消耗 \(O_C(L/\log R)\)，继续乘以不超过 \(H^6\) 的因数只消耗 \(O(R)\)。若 \(D\) 与 \(B_0\) 互素，且 \(B_0D\Gamma_2\) 满足熵消耗条件，对 \(c_0D\) 用~\eqn{lossH}，对 \(D\) 用~\eqn{lossc}，得到
+\begin{equation}\eld{savebase}
+          d_{B_0}(D\Gamma_2)
+           =d_{c_0}(D\Gamma_2)+d_H(c_0D\Gamma_2)\le5\tau .
+\end{equation}
+从 \(\Gamma_2\) 开始，只要当前子群 \(\Lambda\) 上有素数 \(p\nmid B_0\) 满足 \(h_\Lambda(p)\) 小于某个充分小的固定常数，就转到 \(p\Lambda\)。由~\eqn{subgroup} 和细分论证，每步的普通条件熵增长至少下降该步熵消耗的常数倍。因此即使素数很大，这些步骤总共也只消耗 \(O(E)=O(R)\)。指数不断增大，而熵界不允许区分全部点，所以过程一定终止。记最后的子群为 \(\Lambda\)。
+
+我们证明对于每个 \(m\le H\)，有 \(d_m(\Lambda)\ll\tau\)，常数绝对。在 \(\Lambda\) 内取模 \(M=\operatorname{lcm}(m,B_0)\)。令 \(D\) 为 \(m\) 的与 \(B_0\) 互素的最大因数。在 \(D\) 阶商上，指定项是输入的单位倍数，其余各项之和的条件熵由~\eqn{primitive} 至少为 \(h_\Lambda(D)\)。将第二个分布取负后，两者的平均距离由~\eqn{surplus} 至多为 \(\tau\)。以第二个分布为中介，由三角不等式，指定项的两个独立条件分布之间的平均距离至多 \(2\tau\)。在~\eqn{subgroup} 中若得到真子群，则对某个素数 \(p\mid D\) 有 \(h_\Lambda(p)\ll\tau\)，在 \(\tau_0\) 充分小时与停止规则矛盾。故 \(d_D(\Lambda)\ll\tau\)，当 \(D=1\) 时也显然成立。由~\eqn{savebase}，
+\[
+           d_{D B_0}(\Lambda)=d_D(\Lambda)+d_{B_0}(D\Lambda)\ll\tau .
+\]
+
+为避免对每个素数各累积一次误差，下面详细说明如何升到更高素数幂。从 \(N=D B_0\) 开始，每次乘一个素数，直到 \(M\)。在 \(N\to pN\) 的一步中，写 \(N=p^s N'\)，其中 \(p\nmid N'\)。此时 \(p\mid B_0\)，各系数在 \(p\) 处的第二小赋值 \(r\) 至多为 \(s\)。事实上，若 \(p\mid H\)，则指定项的赋值至多为 \(s\)，另有一项为单位。否则 \(p\mid c_0\)，且 \(r=v_p(c_0)\)。归纳假设 \(d_N(\Lambda)\le1/32\)，记 \(x=d_{pN}(\Lambda)-d_N(\Lambda)\)。
+
+选一个单位输入和另一个赋值为 \(r\) 的输入。与~\eqn{detect} 一样，给定各输入先前的剩余类，只对所选第二项在 \(p\) 处少给几位，仅给出低 \(s-r\) 位。这已足以决定此前的输出。未选的各项全部给出。新的输出数位是两个独立数位各乘单位后相加的平移。第一项的平均亏损为 \(x\)。若 \(r>0\)，第二项的平均亏损至多为 \(d_N(\Lambda)\)，因为给定原标记后，这一位和它的全部条件信息都属于模 \(N\) 的输入信息。
+
+若 \(r=0\)，第二项亏损也为 \(x\)。为说明 \(x\le1/8\)，换一个读取次序，先给定各输入模 \(N'\) 的剩余类，再一次读出模 \(p^{s+1}\) 的整个分量。由从 \(N'\Lambda\) 到 \(pN\Lambda\) 的~\eqn{surplus}，此分量相对单份条件输入的熵增量至多为 \(\tau\)。保留两个单位项。如上对整个分量上的一份输入应用三角不等式与~\eqn{subgroup}。若得到真子群，则给定模 \(N'\) 的剩余类时首位的熵为 \(O(\tau)\)。但由归纳假设及 \(s\ge1\)，它至少为 \(\log p-1/32\)。因此整个条件分量亏损 \(O(\tau)\)，得到所需的 \(x\) 界。
+
+两种情形下，~\eqn{detect} 证明中的收缩估计都将平均输出亏损控制在 \(x/2\) 以内。故
+\[
+             \Delta(pN\Lambda)-\Delta(N\Lambda)\ge x/2 .
+\]
+左端的增量总和小于 \(\tau\)，故每个中间亏损都不超过 \(d_{D B_0}(\Lambda)+2\tau\le1/32\)，取充分小的 \(\tau_0\) 即完成归纳。特别地 \(d_m(\Lambda)\le d_M(\Lambda)\ll\tau\)。在 \(\Lambda\) 处标记熵小于 \(L/2\)，故由~\eqn{fiberuniform} 和 \(\Delta\) 的单调性得到~\eqn{almost}，必要时可增大 \(K\)。
+\end{proof}
+
+\subsection{定理~\ref{thm:transition} 的证明}
+由~\eqn{largek}，证明~\eqn{threshold} 时只须考虑 \(2\le k\le k_0\)，其中 \(k_0\) 是绝对常数。取极小集 \(A\)，由区间得 \(G\le\log S\le\log H+\log k_0\)。对于固定 \(\epsilon>0\) 及充分大的 \(n\)，有 \(G\le(1-\epsilon/2)R\)。从 \(\Gamma=\Z\) 开始，以 \(C=1+\log k_0\) 使用引理~\ref{lem:allmod}。只要 \(\ell(\Gamma)\le\epsilon L/4\)，引理就适用，且证明的第一次搜索给出
+\[
+                \Delta(\Gamma)\le G-\log H+\tau\le\log k_0+1 .
+\]
+事实上第一次搜索总能给出 \(h_{\Gamma_1}(H)\ge\log H-\tau\) 的 \(\Gamma_1\)。读出输出的这一剩余类后仍可保留指定输入，因此 \(G\ge\Delta(\Gamma_1)+h_{\Gamma_1}(H)\)，且 \(\Delta(\Gamma_1)\ge\Delta(\Gamma)\)。
+
+令 \(z=\log S-G\ge0\)。若 \(z\ge2K R^{-1/16}\)，每步取
+\[
+             \tau=\min\{\tau_0,(z+\Delta(\Gamma))/(2K)\}.
+\]
+此时~\eqn{almost} 不可能成立，故由~\eqn{surstep}，\(z+\Delta\) 在 \(\tau\) 达到 \(\tau_0\) 之前每步至少增加自身的固定比例，此后每步至少增加 \(\tau_0\)。由 \(\Delta\) 的上界，阶段数至多为 \(O(1+\max(0,\log(1/z)))\)。另一方面，按熵消耗至少可以走 \(\lfloor\epsilon\log R/(4K)\rfloor\) 步。故存在绝对常数 \(c>0\)，使 \(z=O_\epsilon(R^{-c\epsilon})\)，初始 \(z\) 更小时也成立。这证明了~\eqn{threshold}。
+
+对两项情形，可设 \(G\le\min(R,\log S)\)，否则下界显然成立。在 \(\Z\) 处取 \(C=1\) 使用引理~\ref{lem:search}(i)。要么 \(G\ge R-O(R^{13/16})\)，要么由命中得到 \(G\ge\log H-\tau\ge\log S-\log2-\tau\)。上界方面，若 \(\log S\le R\) 就用区间。否则用第~\ref{sec:box} 节的多项式盒在 \(a/b\) 处求值，取最接近 \(R\) 的整数 \(d\)。最大边长至多 \(\exp((\log 2+o(1))R)<H\)，故各输入求值互异。事实上，若某非零多项式差在此取零，除去其所含的变量幂后，由有理根定理，非零常数项和首项系数必分别被 \(a,b\) 整除。求值只能减小形式移位和集，因此极小值满足 \(G\le R+o(1)\)。这就证明了~\eqn{pairtransition} 和最后一个结论。\hfill\qedsymbol
+
+\section{控制最小多项式的系数}\label{sec:height}
+最后考虑允许随 \(A\) 变动的代数伸缩因子。最小多项式取首项系数为正的本原整系数形式，以 \(\|P\|_1\) 表示其各系数绝对值之和。
+
+\begin{theorem}\label{thm:poly}
+设 \(A\) 如定理~\ref{thm:field}，\(\xi\in\K^\times\)，\(F=\log(|A+\xi A|/n)\)。存在绝对常数 \(c>0\)，使得若
+\[
+                   E\big(F+E\log(2+E)\big)\le c L ,
+\]
+则 \(\xi\) 为代数数，且其次数为 \(d\) 的最小多项式 \(P\) 满足
+\begin{equation}\eld{polysize}
+                  d\ll E,\qquad
+                  \log\|P\|_1\ll F+E\log(2+d).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由定理~\ref{thm:field} 即得次数上界。若 \(\xi\in\Q\)，对互素的分子分母使用定理~\ref{thm:rational} 即可。以下设 \(d\ge2\)。
+
+取独立均匀输入 \(X,X'\)。沿用第~\ref{sec:rational} 节的标记 \(I=X\bmod\Gamma,\ I'=X'\bmod\Gamma\)，这次极小化
+\[
+       e_\Gamma+(E/F)f_\Gamma+\theta\hh(I),\qquad
+       f_\Gamma=\hh(X+\xi X'\mid I,I')-h(X),\qquad \theta=4E/L .
+\]
+仍取各类内部点差生成的 \(\Gamma\)。与常标记比较有 \(e_\Gamma\le2E\)，\(f_\Gamma\le2F\)，\(\hh(I)\le L/2\)。因此 \(\Gamma\) 是秩 \(r\ge1\) 的有限秩自由阿贝尔群。令
+\[
+         \Delta=\{v\in\Gamma:\xi v\in\Gamma\},\qquad
+         B_m=\Gamma/(\xi-m)\Delta\quad(0\le m\le d,\ m\in\Z).
+\]
+记 \(Y=X-x_I\)，其在 \(B_m\) 中的像为 \(U_m\)。对 \(U_m\) 的每个商像 \(V\)，给定 \(I,I'\) 后，和 \(X+\xi X'\) 决定 \(V+mV'\)。事实上，若两个和相同，第二份输入的差属于 \(\Delta\)，第一份输入的差等于它乘以 \(-\xi\)。因此用 \(V\) 细分使 \(f_\Gamma\) 至少减少 \(\hh(V+mV'\mid I,I')-h(V)\ge0\)。普通和对应的项与~\eqn{quotientcost} 中一样至少减少 \(e(V)\)。故极小性在上述全部商上给出 \(e(V)\le\theta h(V)\)。
+
+为了控制 \(h(U_m)\)，记 \(K(s)=\hh(X-sX'\mid I,I')-h(X)\)。我们用到
+\[
+    K(1)\le2K(-1),\qquad K(st)\le K(s)+K(t),\qquad
+    K(s+t)\le K(s)+K(t)+K(1).
+\]
+前两式分别对 \(X,-X',X''\) 及 \(X,sX',stX''\) 使用熵三角不等式，各副本独立并给定全部标记。若 \(st=0\)，第二式显然成立。对最后一式，另取带标记的独立副本 \(W\)。二元组 \((X-sX'-W,W-tX')\) 决定 \(X-(s+t)X'\)，而在给定该和后仍至少有 \(h(X)\) 的熵，只需再给定 \(X,X'\) 即可。给定全部标记后，\(X-sX'-W\) 的熵至多为 \(h(X)+K(s)+K(1)\)，因为在 \(X-W\) 上加入独立噪声 \(-sX'\) 后，关于 \(W\) 的互信息只会减小。三式得证。
+
+因为 \(K(-1)=e_\Gamma\)，按二进制展开反复倍乘及加一，得 \(K(m)\ll E\log(2+m)\)。又 \(K(-\xi)=f_\Gamma\)，故
+\[
+                   h(U_m)\le K(m-\xi)\ll F+E\log(2+d).
+\]
+第一式是因为给定标记后，\(X+(\xi-m)X'\) 决定 \(U_m\)，这里用到 \(\Gamma\cap(\xi-m)\Gamma=(\xi-m)\Delta\)。由于 \(\xi\ne m\)，即使给定 \(X\)，这个和仍有 \(h(X)\) 的熵。假设保证 \(\theta h(U_m)\) 充分小。由引理~\ref{lem:quotient}，每个 \(B_m\) 都有限，且 \(\log|B_m|\ll F+E\log(2+d)\)。
+
+这说明 \(\Delta\) 在 \(\Gamma\) 中满秩。在 \(\Delta\) 与 \(\Gamma\) 中各取一组基，记包含映射及乘以 \(\xi\) 的映射所对应的整矩阵分别为 \(M_0,M_1\)。多项式 \(D(z)=\det(zM_0-M_1)\) 非零、整系数，且在 \(\Z[z]\) 中被 \(P\) 整除。事实上 \(\Gamma\) 的有理线性包在乘以 \(\xi\) 时不变，该乘法算子的最小多项式就是 \(P\)，再用 Cayley--Hamilton 定理和 Gauss 引理即可。因此
+\[
+                 |P(m)|\le |D(m)|=|B_m|\qquad(0\le m\le d).
+\]
+在 \(0,\ldots,d\) 上插值，得 \(\|P\|_1\le(d+1)2^d\max_m|P(m)|\)，因为第 \(m\) 个 Lagrange 基多项式的系数绝对值之和至多为 \(\prod_{j\ne m}(1+j)/|m-j|\le(d+1)\binom d m\)。由此得~\eqn{polysize}。
+\end{proof}
+
+\paragraph{进一步的问题}
+在~\eqn{main} 的精度下，维数取整留下了可见项。更小尺度上，相邻整数区间之和的长度比两区间长度之和少一。能否确定由此产生的下一项？定理~\ref{thm:fixed} 所列区间以外的固定 \(K>6\) 的首项系数，以及一般代数相关伸缩组的首项常数，也仍待确定。定理~\ref{thm:transition} 在 \(\log H=R+o(R)\) 的临界窗口中仍允许较大误差。
+
+\appendix
+\section{缺角与乘积理想的余长}\label{app:corner}
+上闭集 \(U\subseteq\Z_{\ge0}^2\) 在加上非负整数向量后仍落在自身内。记 \(\lambda(U)\) 为其在非负象限内的补集大小，并假设该数有限。记 \(\mathcal H(z)\) 为所有单调不增、最终为零、满足 \(\sum_i T(h_i)=z\) 的非负整数序列组成的集合，其中 \(T(h)=h(h+1)/2\)。约定序列末尾补零，\(rU\) 表示 \(r\) 份 \(U\) 的和。
+
+\begin{prop}\label{prop:corner}
+给定非负整数 \(z_j\) 与正整数 \(r_j\)，\(1\le j\le k\)，则
+\begin{equation}\eld{mixedcorner}
+  \max_{\lambda(U_j)=z_j}\lambda\Big(\sum_j r_jU_j\Big)=
+  \max_{h^{(j)}\in\mathcal H(z_j)}
+     \sum_i T\Big(\sum_j r_j h_i^{(j)}\Big).
+\end{equation}
+特别地，在 \(\lambda(U)=z\) 时，\(\lambda(rU)\) 的最大值为
+\[
+               r^2 z-\binom r2 V(z)
+\]
+且存在同一个上闭集对所有 \(r\ge1\) 同时取等。
+\end{prop}
+
+\begin{proof}
+令 \(h=\min\{x+y:(x,y)\in U\}\)。对 \(t\ge0\)，令 \(A_t\) 表示 \(U\) 在总次数为 \(h+t\) 的对角线上所有第一坐标的集合，置 \(d_t=h+t+1-|A_t|\)。由于 \(A_t+\{0,1\}\subseteq A_{t+1}\)，\(d_t\) 单调不增且 \(d_0\le h\)。定义 \(U'=\{(x,t)\in\Z_{\ge0}^2:x\ge d_t\}\)，则
+\[
+     \lambda(U)=T(h)+\lambda(U'),\qquad
+     \min_{(x,t)\in U'}(x+t)\le d_0\le h .
+\]
+迭代便得到 \(\mathcal H(\lambda(U))\) 中的一个序列。只要上闭集还未填满象限，就有 \(h\ge1\)，故迭代终止。
+
+对多个允许重复的输入 \(U_j\)，记 \(H=\sum_j h^{(j)}_1\)。考虑总次数为 \(H+t\) 的对角线，固定和为 \(t\) 的非负整数 \(t_j\)。各 \(A_{t_j}^{(j)}\) 相加，至少得到 \(\sum_j|A_{t_j}^{(j)}|-k+1\) 个第一坐标，故至多缺少 \(\sum_j d_{t_j}^{(j)}\) 个点。对所有这样的分拆取最小值，恰得 \(\sum_j U'_j\) 在第 \(t\) 行缺少的点数。因此
+\[
+           \lambda\Big(\sum_j U_j\Big)
+                  \le T(H)+\lambda\Big(\sum_j U'_j\Big).
+\]
+迭代此式，并对每个集合的所有副本使用同一序列，即得上界。
+
+反过来，从任意指定的序列构造集合，空尾对应整个象限。设尾序列已由 \(U'\) 实现，且第零行首个出现的横坐标恰为尾序列首项，因而至多为 \(h\)。记其各行缺失点数为 \(d_t\)。让次数低于 \(h\) 的对角线为空，取 \(A_t=\{d_t,\ldots,h+t\}\)。所得集合上闭，第零行首个出现的横坐标为 \(h\)，变换后恰为 \(U'\)。这种构造中，各组对角线区间之和都终止于同一右端点 \(H+t\)，故每步均取等。最后用 \(T(rh)=r^2 T(h)-\binom r2 h\) 即得末项结论。
+\end{proof}
+
+例如 \(5=3+1+1\)，\(6=T(3)\)，相应地 \(V(5)=4\) 而 \(V(6)=3\)。这解释了为何~\eqn{collision} 选取矩形时要优先极小化三角数表示的代价。给定 \(V(0)=0\)，可按 \(V(z)=\min_{1\le T(h)\le z}(h+V(z-T(h)))\) 递推计算，其中 \(h\) 为正整数。
+
+\paragraph{二维正则局部环中的解释。}
+经典的 Hoskin--Deligne 公式用三角数计算整闭理想的余长，见~\cite[定理 4.1 及 4.2]{HSV}。这里可以直接对给定余长的全部理想取极大值，无须整闭假设。
+
+\begin{prop}\label{prop:ideal}
+设 \((D,\mathfrak m)\) 为二维正则局部环，记 \(\lambda(I)=\operatorname{length}_D(D/I)\)。对给定 \(\lambda(I_j)=z_j>0\) 的 \(\mathfrak m\) 准素理想 \(I_j\)，\(\lambda(\prod_j I_j^{r_j})\) 的最大值等于~\eqn{mixedcorner} 的右边。特别地，给定余长 \(z\) 时，\(\lambda(I^r)\) 与 Hilbert--Samuel 重数 \(e(I)\) 的最大值分别为 \(r^2z-\binom r2V(z)\) 及 \(2z-V(z)\)。对单个理想的问题，所有这些最大值可由同一理想达到。
+\end{prop}
+\begin{proof}
+取正则参数 \(x,y\)。对于 \(\mathfrak m\) 的相伴分次环是剩余域上以它们的初始形式为变量的多项式环~\cite[引理 10.106.1]{Stacks}。对理想先取最低次齐次形式，再按固定分次序取首项单项式。由商环的相伴分次及各次数上的行消元，余长保持不变。首项单项式的乘积仍是相应乘积的首项单项式，故乘积理想对应的指数上闭集包含各上闭集之和。用命题~\ref{prop:corner} 即得上界。
+
+为达到等号，以所构造上闭集中的指数对应的 \(x^a y^b\) 生成理想。单项式理想的余长恰是相应补集大小。事实上，模去 \(\mathfrak m\) 的充分高次幂并固定一套含零的剩余类代表元，逐次展开即可将每个元素唯一表示为以这些代表元为系数的参数单项式之和。对生成元的倍数求和时，将系数化为代表元所产生的余项仍是原单项式的更高次倍数。因此只能出现上闭集中的单项式。乘积理想同理。最后取极限 \(e(I)=\lim_{r\to\infty}2\lambda(I^r)/r^2\) 即可。
+\end{proof}
+
+\begin{thebibliography}{99}\raggedright\small\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
+\bibitem{Bloom}
+T. F. Bloom,
+\href{https://arxiv.org/abs/2501.11580}{A polynomial Freiman--Ruzsa inverse theorem for function fields},
+\emph{Discrete Analysis} (2025), Paper No.~24, 11 pp.
+\bibitem{Bukh}
+B. Bukh,
+\href{https://arxiv.org/abs/0711.1610}{Sums of dilates},
+\emph{Combin. Probab. Comput.} \textbf{17} (2008), 627--639.
+\bibitem{CL}
+D. Conlon and J. Lim,
+\href{https://arxiv.org/abs/2212.10128}{Sums of transcendental dilates},
+\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023), 2400--2406.
+\bibitem{CLalg}
+D. Conlon and J. Lim,
+\href{https://arxiv.org/abs/2508.18586}{Sums of algebraic dilates},
+arXiv:2508.18586 (2025).
+\bibitem{DeVos}
+M. DeVos,
+\href{https://arxiv.org/abs/1303.3539}{A short proof of Kneser's addition theorem for abelian groups},
+arXiv:1303.3539 (2013).
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\href{https://arxiv.org/abs/2311.05762}{On a conjecture of Marton},
+\emph{Ann. of Math.} \textbf{201} (2025), 515--549.
+\bibitem{GMT}
+B. Green, F. Manners and T. Tao,
+\href{https://arxiv.org/abs/2306.13403}{Sumsets and entropy revisited},
+\emph{Random Structures Algorithms} \textbf{66} (2025), e21252.
+\bibitem{GV}
+V. Guruswami and A. Velingker,
+\href{https://eccc.weizmann.ac.il/report/2014/165/download/}{An entropy sumset inequality and polynomially fast convergence to Shannon capacity over all alphabets},
+ECCC Report TR14-165 (2014).
+\bibitem{HSV}
+C. Huneke, I. Smirnov and J. Validashti,
+\href{https://arxiv.org/abs/1711.06951}{A generalization of an inequality of Lech relating multiplicity and colength},
+arXiv:1711.06951 (2017).
+\bibitem{Knothe}
+H. Knothe,
+\href{https://doi.org/10.1307/mmj/1028990175}{Contributions to the theory of convex bodies},
+\emph{Michigan Math. J.} \textbf{4} (1957), 39--52.
+\bibitem{KL}
+S. Konyagin and I. \L aba,
+\href{https://personal.math.ubc.ca/~ilaba/preprints/polyg_distances.pdf}{Distance sets of well-distributed planar sets for polygonal norms},
+\emph{Israel J. Math.} \textbf{152} (2006), 157--179.
+\bibitem{Petridis}
+G. Petridis,
+\href{https://arxiv.org/abs/1101.3507}{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+arXiv:1101.3507 (2011).
+\bibitem{PW}
+Y. Polyanskiy and Y. Wu,
+\href{https://arxiv.org/abs/1508.06025}{Strong data-processing inequalities for channels and Bayesian networks},
+arXiv:1508.06025 (2015).
+\bibitem{Raghavan}
+R. Raghavan,
+\href{https://arxiv.org/abs/2512.11217}{Improved bounds for the Freiman--Ruzsa theorem},
+arXiv:2512.11217v2 (2026).
+\bibitem{Rosenblatt}
+M. Rosenblatt,
+\href{https://doi.org/10.1214/aoms/1177729394}{Remarks on a multivariate transformation},
+\emph{Ann. Math. Statist.} \textbf{23} (1952), 470--472.
+\bibitem{Shakan}
+G. Shakan,
+\href{https://arxiv.org/abs/1402.4721}{Sum of many dilates},
+\emph{Combin. Probab. Comput.} \textbf{25} (2016), 460--469.
+\bibitem{SS}
+M. Sharma and S. Singh,
+\href{https://doi.org/10.1007/s12044-026-00855-8}{On folded and transcendental dilated sumsets},
+\emph{Proc. Indian Acad. Sci. Math. Sci.} \textbf{136} (2026), Paper No.~3.
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00NN}{Tag 00NN, Regular local rings}.
+\bibitem{Tao}
+T. Tao,
+\href{https://arxiv.org/abs/0906.4387}{Sumset and inverse sumset theorems for Shannon entropy},
+\emph{Combin. Probab. Comput.} \textbf{19} (2010), 603--639.
+\bibitem{Yan}
+X.-H. Yan,
+\href{https://arxiv.org/abs/2612.05519}{Sums of several linear transformations},
+arXiv:2612.05519 (2026).
+\end{thebibliography}
+\end{document}

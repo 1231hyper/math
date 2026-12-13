@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[final]{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{0B3D6B}
+\usepackage[
+  bookmarksnumbered=true,
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Lattice points in simplices and Fano superrigidity},
+  pdfauthor={Lutian Wang}
+]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\N}{\mathbb{Z}_{\ge0}}
+\newcommand{\OO}{\mathbb{R}_{\ge0}}
+\newcommand{\la}{\lambda}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\eld}[1]{\label{eq:#1}}
+
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+
+\title[Lattice points in simplices and Fano superrigidity]{Lattice points in simplices and Fano superrigidity}
+
+\author{Lutian Wang}
+%\address{}
+\email{carolejouault294@gmail.com}
+%\thanks{}
+%\date{}
+
+\subjclass[2020]{Primary 14J45, 11P21; Secondary 14E05, 14F18, 52C07}
+\keywords{Lattice points in simplices, Fano manifolds, birational superrigidity, K-stability, log canonical threshold}
+
+\begin{abstract}
+We count nonnegative lattice points below a hyperplane through \((t/d,\ldots,t/d)\). For integral \(t>0\) the minimum with the sloping face excluded is \(\binom{t+d-1}{d}\). This yields sharp minimal non-klt colengths at smooth points. The section argument of Zhuang and Suzuki then implies birational superrigidity and K-stability for smooth \(2r\)-normal anticanonically embedded Fano manifolds of index one and codimension \(r\) in dimension at least \(4.6481r\). Including the face leads at \(t=d\) to a question of Koll\'ar. We bound the minimum in every dimension, determine it through dimension eight with computer assistance, and express its asymptotic constant as an infimum over independent geometric variables. When \(t=ds\) and the integers \(s,d\) both grow, including the face increases the minimum by a relative \((1/\mathrm e+o(1))/s\).
+\end{abstract}
+
+\maketitle
+
+\section{Two counts and their applications}
+Write \(\N=\{0,1,2,\ldots\}\), \({\bf1}=(1,\ldots,1)\) and \(|v|=\sum_i v_i\) for \(v\in\N^d\). Let \(a\in(0,\infty)^d\), and write \(\bar a=d^{-1}\sum_i a_i\). For \(t>0\) consider
+\[
+ N_{<}(a,t)=\#\{v\in\N^d:a\cdot v<t\bar a\},\qquad
+ N_{\le}(a,t)=\#\{v\in\N^d:a\cdot v\le t\bar a\}.
+\]
+Only the treatment of the sloping face differs. Put \(B_d(u)=\binom{u+d-1}{d}\) for real \(u\ge0\), using the polynomial convention, and let \(L_d\) be its linear interpolation between successive nonnegative integers.
+
+\begin{theorem}\label{thm:open}
+For all \(a,t\) as above,
+\begin{equation}\eld{open}
+       N_{<}(a,t)\ge L_d(t)\ge B_d(t),\qquad N_{\le}(a,t)>L_d(t).
+\end{equation}
+If \(t\) is a positive integer, the minimum of \(N_{<}(a,t)\) is \(B_d(t)\), attained only for equal coefficients.
+\end{theorem}
+
+For the second count Koll\'ar~\cite[Paragraphs 56--57]{Kollar} asks for the optimal value of
+\[
+       M_d=\min_{a>0} N_{\le}(a,d),\qquad
+       T_d=B_d(d)=\binom{2d-1}{d}=\tfrac12\binom{2d}{d}.
+\]
+Here and below \(a>0\) means coordinatewise positivity. For example, the cyclic argument in~\cite{Kollar} gives \(M_d\ge\binom{2d}{d}/d\). The next theorem gives the order \(4^d/\sqrt d\), leaving a gap in the leading constant.
+
+\begin{theorem}\label{thm:closed}
+Let \(\tau_d=[z^d](1+z+z^2)^d\). Then
+\begin{equation}\eld{closed}
+ T_d+\max\left\{\frac{\tau_d+1}{2},\,\frac{T_d}{64}\right\}
+       \le M_d\le 1+\sum_{j=1}^d T_j .
+\end{equation}
+In particular \((65/128)\binom{2d}{d}\le M_d\le(2/3+o(1))\binom{2d}{d}\). By Section~\ref{sec:columns} for \(d\le4\) and an exact computer-assisted subdivision in Appendix~\ref{app:sub} for \(5\le d\le 8\),
+\[
+                (M_1,\ldots,M_8)=(2,5,15,50,176,638,2354,8789).
+\]
+More generally \(\min_a N_{\le}(a,2m)=2m^2+2m+1\) in dimension two for every positive integer \(m\).
+\end{theorem}
+
+At a smooth point the first count governs the minimum colength of a primary ideal with log canonical threshold at most \(d/t\). The second count corresponds to a strict inequality on the threshold. We explain these identifications in Section~\ref{sec:local} and apply the distinction to the following geometric consequence.
+
+\begin{theorem}\label{thm:Fano}
+Let \(X\subseteq\mathbb P^{n+r}_{\mathbb C}\) be a smooth nondegenerate Fano manifold of dimension \(n\), codimension \(r\ge1\) and index one, with \(-K_X\sim H=\mathcal O_X(1)\). Suppose that the restriction map on sections of \(\mathcal O(2r)\) from the ambient space to \(X\) is surjective. If \(n\ge c_* r\), where \(c_*=4.648025\ldots\) is the unique root in \((9/2,5)\) of
+\[
+           (c+1)^{c+1}=4^{c-1}(c-1)^{c-1},
+\]
+then \(X\) is birationally superrigid and K-stable. The conclusion also holds for \(r=2,\ n=9\).
+\end{theorem}
+
+This applies in particular to smooth complete intersections of index one in their natural embedding. Zhuang~\cite[Theorems 1.2--1.3]{Zhuang} proved the conclusion in that setting for \(n\ge10r\). Suzuki~\cite[Theorem 4.1]{Suzuki} proved it under the surjectivity assumption for \(n\ge10r\), with a further criterion in his Theorem 4.3. Our argument keeps their geometric reductions and changes the local colength estimate. The number \(c_*\) is the transition in a comparison of two binomial coefficients, with no assertion of geometric optimality. For the separate result on K-stability of smooth complete intersections of type \((2,n)\) in all dimensions \(n>1\), see Hu~\cite[Theorem A]{Hu}.
+
+The proofs of Theorem~\ref{thm:open} and of the first lower bound in~\eqn{closed} suffice for the geometric application. They use only Section~\ref{sec:columns}.
+
+There is also a limit problem for the closed face. Let \(s\) be a positive integer and put
+\[
+    T_{d,s}=B_d(ds),\qquad M_{d,s}=\min_{a>0} N_{\le}(a,ds),
+    \qquad \beta_s=1+1/s .
+\]
+Thus \(T_{d,1}=T_d\), \(M_{d,1}=M_d\). For independent geometric variables \(G_i\) with \(\Pr(G_i=j)=(s+1)^{-1}\beta_s^{-j}\) for \(j\in\N\), define
+\begin{equation}\eld{varproblem}
+ \mathcal V_s=\inf_{\substack{r\ge1\\w\in(-1,\infty)^r}}
+          \beta_s\,\E\,\beta_s^{-\lceil\sum_{i=1}^r w_i(G_i-s)\rceil}.
+\end{equation}
+
+\begin{theorem}\label{thm:limit}
+For each fixed \(s\), the limit \(M_{d,s}/T_{d,s}\to\mathcal V_s\) exists as \(d\to\infty\). In particular \(65/64\le\mathcal V_1\le4/3\). If both \(d\) and \(s\) tend to infinity, with no condition on their relative sizes, then
+\begin{equation}\eld{large}
+       M_{d,s}=T_{d,s}\left(1+\frac{1}{\mathrm e s}
+                                 +o\!\left(\frac1s\right)\right).
+\end{equation}
+\end{theorem}
+
+The ceiling in~\eqn{varproblem} includes ties. To handle atoms one must be free to choose a common scalar for the weights before replacing a uniform composition by independent geometric variables. Section~\ref{sec:slice} proves this approximation for all linear thresholds at once. For~\eqn{large} the relevant inequality is \(\E\{X\}\ge1/\mathrm e\) for a centered random variable with a log-concave density. We prove it in Section~\ref{sec:rounding}. The case \(s=1\) of~\eqn{varproblem} is not evaluated here.
+
+\section{Column sums}\label{sec:columns}
+Let \(m=\lfloor t\rfloor\) and \(\theta=t-m\). The indexing set for our columns is
+\[
+              \mathcal D_{d,m}=\{v\in\N^d:|v|=m\}.
+\]
+Choose a coordinate \(i\) with \(a_i=\min_j a_j\). Keeping all coordinates except \(i\) fixed at the entries of \(v\in\mathcal D_{d,m}\) defines a column. These columns are distinct since the omitted entry is the slack needed to bring the sum to \(m\). The upper endpoint in the \(i\)-th direction is
+\[
+     H(v)=\frac{t\bar a-\sum_{j\ne i}a_jv_j}{a_i}
+          =v_i+\frac{t\bar a-a\cdot v}{a_i}.
+\]
+With an open upper endpoint this column gives at least \(H(v)\) lattice points, even when \(H(v)<0\). With a closed endpoint it gives strictly more. The average of each coordinate on \(\mathcal D_{d,m}\) is \(m/d\). Hence
+\begin{align*}
+ \sum_{v\in\mathcal D_{d,m}} H(v)
+    &=\binom{m+d-1}{d-1}\left(\frac md+\theta\frac{\bar a}{a_i}\right)\\
+    &\ge B_d(m)+\theta\big(B_d(m+1)-B_d(m)\big)=L_d(t).
+\end{align*}
+The polynomial \(B_d\) is convex on \([0,\infty)\) by its coefficients. If \(t=m>0\) and some \(a_j>\bar a\), then the column indexed by \(m e_j\) has negative endpoint, making even the open bound strict. For equal coefficients the open count is the number of points with \(|v|<m\), namely \(B_d(m)\). This proves Theorem~\ref{thm:open}.
+
+\subsection{The contribution of the boundary}
+Take \(t=m\) integral. Write \(\psi(x)=1-\{-x\}\), with \(\{\cdot\}\) the fractional part in \([0,1)\). Thus \(\psi\) takes values in \((0,1]\). Put
+\[
+ Z_v=\frac{a\cdot v-m\bar a}{a_i},\qquad
+ D_v=\max\{0,\lfloor H(v)\rfloor+1\}-H(v).
+\]
+Since \(H(v)=v_i-Z_v\), the excess \(D_v\) is at least \(\psi(Z_v)\). Moreover \(D_v\ge (Z_v)_+\) when \(v_i=0\), where \(x_+=\max\{x,0\}\). We have
+\begin{equation}\eld{excess}
+      N_{\le}(a,m)\ge B_d(m)+\sum_{v\in\mathcal D_{d,m}}D_v
+              \ge B_d(m)+\sum_{v\in\mathcal D_{d,m}}\psi(Z_v).
+\end{equation}
+Any contributions from columns omitted in this sum are nonnegative.
+
+At \(m=d\), put \(p=v-{\bf1}\), so \(Z_v=a\cdot p/a_i\). There are \(\tau_d\) vectors with entries of \(p\) in \(\{-1,0,1\}\). Each pair \(p,-p\) with \(p\ne0\) contributes at least one to the last sum in~\eqn{excess}, and the zero vector contributes one. This proves the first lower bound in~\eqn{closed}. More generally, every nonempty class of vectors whose \(p\)'s sum to zero contributes at least one, since the corresponding sum of positive \(\psi\)'s is an integer. For instance, the cyclic orbits give at least \(T_d/d\) in excess of \(T_d\).
+
+For \(d=2,\ t=2m\), the same pairing works for every vector \(v-(m,m)\). It gives \(B_2(2m)+m+1=2m^2+2m+1\). Equality results from \(a=(1,1+\varepsilon)\) with sufficiently small \(\varepsilon>0\). Indeed every degree below \(2m\) is counted, no higher degree occurs, and at degree \(2m\) exactly the points with \(v_2\le m\) are counted.
+
+\subsection{A perturbation and the first four dimensions}
+For fixed \(d\) take \(a_j=1-\varepsilon^j\) with sufficiently small \(\varepsilon>0\). Degrees below \(d\) are counted and degrees above \(d\) are excluded, by comparing the largest and smallest coefficients. At degree \(d\), the center is counted, and for \(p\ne0\) the first nonzero entry of \(p\) must be positive. If \(j\) coordinates remain starting with this entry, their sum in \(v\) is \(j\) and the first is at least two. For \(j\ge2\) the number is \(\binom{2j-3}{j-2}=T_{j-1}\). This gives the upper bound in~\eqn{closed}. The ratio \(T_{d-1}/T_d\) tends to \(1/4\), so \((1+\sum_{j=1}^d T_j)/T_d\to4/3\).
+
+For \(d\le4\), any \(p\) outside the ternary set considered above has exactly one positive entry, say \(s-1\ge2\), and \(s-1\) entries equal to \(-1\). On each fixed support of size \(s\), the \(s\) choices sum to zero. Thus~\eqn{excess} yields
+\[
+              M_d\ge T_d+\frac{\tau_d+1}{2}+\sum_{s=3}^d\binom ds.
+\]
+For \(d=1,2,3,4\) this gives \(2,5,15,50\), matching the upper bound.
+
+\section{A fixed proportion from the closed face}\label{sec:moment}
+The ternary term in~\eqn{closed} is useful for small \(d\). To retain a fixed proportion as \(d\) grows, we use the variation of the endpoints of the columns. All probability spaces in this section are finite.
+
+\begin{lemma}\label{lem:moment}
+Suppose \(R\) is uniform on \(\mathcal D_{q,l}\) for \(l=q\) or \(q+1\), \(q\ge1\). Let \(Y=\sum_j c_jR_j\) where \(\sum_j c_j=0\). Then
+\[
+   \E Y=0,\qquad s^2=\E Y^2=\frac{l(l+q)}{q(q+1)}\sum_j c_j^2,\qquad
+   \E Y^4\le10s^4.
+\]
+Consequently \(\E Y_+\ge s/(2\sqrt{10})\), and
+\[
+                   \Pr(Y\le0)\ge (2\sqrt3-3)/10.
+\]
+\end{lemma}
+\begin{proof}
+Set \(p_j=\sum_i c_i^j\) and \(f_j=\prod_{i=0}^{j-1}(l-i)/(q+i)\) for \(j\le l\), with \(f_0=1\) and \(f_j=0\) for \(j>l\). Write \(h_j\) for the complete homogeneous symmetric polynomial of degree \(j\). Extracting the coefficient of \(z^l\) in
+\[
+ \prod_i(1-ze^{u c_i})^{-1}
+  =(1-z)^{-q}\sum_{j\ge0}
+     h_j(e^{u c_1}-1,\ldots,e^{u c_q}-1)\left(\frac z{1-z}\right)^j
+\]
+and dividing by \(\binom{l+q-1}{l}\) gives
+\[
+ \E e^{uY}=\sum_{j=0}^l f_j h_j(e^{u c_1}-1,\ldots,e^{u c_q}-1).
+\]
+Expanding through degree four, using \(p_1=0\), gives
+\begin{align*}
+ \E Y^2&=(f_1+f_2)p_2,\\
+ \E Y^4&=(f_1+7f_2+12f_3+6f_4)p_4+3(f_2+2f_3+f_4)p_2^2.
+\end{align*}
+For instance these coefficients follow by writing \(\sum_{j\ge0}h_j(x)v^j=\exp(\sum_{b\ge1}v^b\sum_i x_i^b/b)\). Now \(p_4\le p_2^2\), \(f_1\ge1\) and \(0\le f_4\le f_3\le f_2\le f_1\). For \(w=f_2/f_1\), one has \(1+37w\le10(1+w)^2\). This proves the moment bounds.
+
+By H\"older's inequality \(2\E Y_+=\E|Y|\ge s^3/(\E Y^4)^{1/2}\) if \(s>0\). To estimate the probability, normalize \(s=1\), and set \(Y_-=(-Y)_+\), \(v=\E Y_-^2\), \(p=\Pr(Y\le0)\). Both signs occur. By Cauchy--Schwarz and H\"older,
+\[
+ \E Y_-^4\ge v^2/p,\qquad
+ \E Y_+^4\ge\frac{(1-v)^3}{(\E Y_+)^2}\ge\frac{(1-v)^3}{pv}.
+\]
+The last step uses \(\E Y_+=\E Y_-\le\sqrt{pv}\). Thus
+\[
+ 10p\ge v^2+(1-v)^3/v=3v+1/v-3\ge2\sqrt3-3.
+\]
+For \(s=0\) both conclusions are immediate.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:closed}]
+We prove \(\E D_R\ge1/64\) when \(R\) is uniform on \(\mathcal D_{d,d}\). We can assume \(d\ge8\), since the cyclic bound suffices for smaller dimensions. Take \(i\) as in Section~\ref{sec:columns} and write
+\[
+ b_j=(a_j-a_i)/a_i,\qquad Z=Z_R=\sum_j b_j(R_j-1),\qquad \eta^2=\E Z^2.
+\]
+Here \(b_i=0\), \(b_j\ge0\) and \(\E Z=0\). Lemma~\ref{lem:moment} applies after subtracting the mean of the coefficients. If \(\eta\le11/50\), use
+\[
+       \psi(z)\ge {\bf1}_{\{z\le0\}}+z-(z_+)^4.
+\]
+For \(z\le0\) this follows from \(\{-z\}\le -z\), for \(0<z<1\) from \(\psi(z)=z\), and for \(z\ge1\) from positivity. Therefore
+\[
+ \E D_R\ge\E\psi(Z)\ge(2\sqrt3-3)/10-10(11/50)^4>1/64 .
+\]
+
+If \(\eta>11/50\), condition on \(R_i=0\), an event of probability \((d-1)/(2d-1)\). The remaining coordinates are uniform on \(\mathcal D_{d-1,d}\). Write \(u=\sum_{j\ne i}b_j/(d-1)\). Under this conditioning \(Z=u+Y\), where \(Y=\sum_{j\ne i}(b_j-u)R_j\) has mean zero. The two variance formulas in Lemma~\ref{lem:moment} give
+\begin{align*}
+ s^2&=\E(Y^2\mid R_i=0)=\frac{2d-1}{d-1}\sum_{j\ne i}(b_j-u)^2,\\
+ \eta^2&=\frac{2d}{d+1}\left(\sum_{j\ne i}(b_j-u)^2+\frac{d-1}{d}u^2\right)\le s^2+2u^2.
+\end{align*}
+Since \(u\ge0\), the conditional mean of \(Z_+\) is at least \(\max\{u,s/(2\sqrt{10})\}\ge\eta/\sqrt{42}\). On this event \(D_R\ge Z_+\). Hence
+\[
+       \E D_R\ge\frac{d-1}{2d-1}\frac{\eta}{\sqrt{42}}
+                >\frac{7}{15}\frac{11}{50\sqrt{42}}>1/64.
+\]
+The result follows from~\eqn{excess}.
+\end{proof}
+
+\section{Colengths at a smooth point}\label{sec:local}
+Work over \(\mathbb C\). Let \(x\in X\) be a smooth closed point of dimension \(d\), \(R=\mathcal O_{X,x}\), with maximal ideal \(\mm\). Denote by \(\operatorname{lct}_x(I)\) the log canonical threshold of an \(\mm\)-primary ideal \(I\). Following Zhuang~\cite[Definition 3.2]{Zhuang}, let \(\ell_{\mathrm{nklt}}(x,X;c)\) and \(\ell_{\mathrm{nlc}}(x,X;c)\) be the minimum colengths under the conditions \(\operatorname{lct}_x(I)\le c\) and \(\operatorname{lct}_x(I)<c\), respectively. The subscript distinguishes failure of the Kawamata log terminal condition from failure of log canonicity at coefficient \(c\).
+
+\begin{prop}\label{prop:local}
+For \(t>0\) one has
+\begin{align}
+ \ell_{\mathrm{nklt}}(x,X;d/t)&=\min_{a>0}N_{<}(a,t)\ge L_d(t),\eld{nklt}\\
+ \ell_{\mathrm{nlc}}(x,X;d/t)&=\min_{a>0}N_{\le}(a,t)> L_d(t).\eld{nlc}
+\end{align}
+In particular, at every positive integer \(t\) the minimum in~\eqn{nklt} equals \(\binom{t+d-1}{d}\), attained only by \(I=\mm^t\). At coefficient one the two minima are \(T_d\) and \(M_d\), respectively.
+\end{prop}
+\begin{proof}
+We recall the monomial reduction of de Fernex, Ein and Musta\c t\u a~\cite[Section 1]{dFEM} and Zhuang~\cite[Lemma 3.4]{Zhuang}. In local coordinates one may degenerate \(I\) to a monomial ideal \(J\) with the same colength and \(\operatorname{lct}_x(J)\le\operatorname{lct}_x(I)\). One may use an order taking lowest total degree first. Indeed one first passes to the tangent cone and then takes an initial monomial ideal of the resulting homogeneous ideal. Both are flat degenerations supported at the point and lower semicontinuity applies at each step. The first degeneration uses uniform scaling of the local coordinates and the second uses a weight refining the order in the finitely many relevant degrees. In both steps one can work modulo a fixed high power of \(\mm\) contained in \(I\).
+
+For the Newton polyhedron \(P\) of \(J\), Howald's formula~\cite{Howald} gives
+\[
+       \operatorname{lct}_x(J)^{-1}=\min\{u:u{\bf1}\in P\}.
+\]
+A supporting hyperplane through the first point of \(P\) on this ray has a positive normal \(a\). Indeed \(P\) is upper and meets each axis, and the supporting level is positive. If the reciprocal threshold is at least \(t/d\), every point counted by \(N_{<}(a,t)\) lies outside \(P\). Under strict inequality the same holds for \(N_{\le}(a,t)\). All these lattice points give independent classes modulo \(J\). This proves the lower comparisons, allowing for possible missing monomials inside \(P\).
+
+Conversely, take all monomials with \(a\cdot v\ge t\bar a\), or with \(a\cdot v>t\bar a\), respectively. These exponent sets are upper with finite complement. In the second case their minimum weight is strictly larger than \(t\bar a\), since only finitely many points have bounded weight. Thus their Newton polyhedra satisfy the required diagonal constraints, and the two colengths are exactly the asserted counts. Apply Theorem~\ref{thm:open}. For equality in~\eqn{nklt} at integral \(t\), the supporting normal must be constant, so \(J=\mm^t\) by colength. Since the degenerations preserve the lowest degree, \(I\subseteq\mm^t\). Comparing colengths again gives equality.
+\end{proof}
+
+The two minima in this proposition are \(\bar\sigma_{d,t/d}\) and \(\sigma_{d,t/d}\) in the notation preceding~\cite[Lemma 3.4]{Zhuang}. To see the second identification, slightly increase the cutoff for the open simplex to include its original sloping face, without admitting any higher weight. In dimension two this gives \(\sigma_{2,m}=2m^2+2m+1\), sharpening the lower estimate in~\cite[Lemma 5.1]{Zhuang} for \(m>1\).
+
+\section{The section criterion}\label{sec:criterion}
+We record explicitly the part of the reduction of Zhuang and Suzuki that involves the colength. We use their conventions for pairs, movable boundaries and singularities. A smooth Fano manifold of Picard number one is called birationally superrigid here if every birational map from it to the source of a Mori fiber space is an isomorphism.
+
+\begin{lemma}\label{lem:global}
+Let \(Y\) be smooth projective of dimension \(d\ge1\), \(D\) an effective rational divisor and \(L\) a line bundle. Assume that for all small \(\epsilon>0\), the divisor \(L-(K_Y+(1-\epsilon)D)\) is nef and big and \((Y,(1-\epsilon)D)\) is klt outside a fixed finite set. Write \(h=h^0(Y,L)\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(h<M_d\), then \(\operatorname{lct}(Y;D)\ge1/2\).
+\item If \(h<L_d(t)\) for \(t>0\), then \(\operatorname{lct}(Y;D)>d/(d+t)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Zhuang's Theorem 1.6 in~\cite{Zhuang} gives \(\operatorname{lct}(Y;D)\ge\lambda/(1+\lambda)\) if all zero-dimensional subschemes supported on the exceptional finite set with length at most \(h\) have threshold at least \(\lambda\). Equality requires a subscheme having threshold exactly \(\lambda\). The threshold of a finite subscheme is the minimum over its support, and its length dominates each local length. By Proposition~\ref{prop:local}, in (i) each local threshold is at least one, and in (ii) each is strictly greater than \(d/t\). This gives both conclusions.
+\end{proof}
+
+\begin{prop}\label{prop:criterion}
+Let \(X\subseteq\mathbb P^{n+r}\) be a smooth nondegenerate complex Fano manifold of dimension \(n\), codimension \(r\ge1\) and index one, with \(-K_X\sim H=\mathcal O_X(1)\). Assume \(n\ge\max\{3r-2,2r+1\}\) and put \(d=n-2r+1\). For a general linear section \(Y\) of \(X\) of codimension \(2r-1\) set \(h_j=h^0(Y,jH)\). If
+\begin{equation}\eld{criterion}
+                    h_{2r}<M_d,\qquad h_{2r-1}<T_d ,
+\end{equation}
+then \(X\) is birationally superrigid and K-stable.
+\end{prop}
+\begin{proof}
+We follow~\cite[proof of Theorem 1.2]{Zhuang} and~\cite[Section 4]{Suzuki}. The dimension hypotheses give \(\operatorname{Pic}(X)=\Z[H]\) by Barth--Larsen and imply the ramification condition of~\cite[Lemma 2.2]{Suzuki}. Thus Suzuki's Proposition 3.1 applies. Any effective cycle numerically equivalent to \(b H^s\), \(s=1,2\), has multiplicity at most \(b\) away from a closed set of dimension at most \(rs-1\).
+
+A general linear section \(Y\) of codimension \(2r-1\) through any prescribed point \(x\in X\) is smooth of dimension \(d\), with \(K_Y\sim(2r-2)H\). Its numbers \(h_j\) are independent of the choice of such a section. Indeed Kodaira vanishing and duality give \(H^i(X,\mathcal O_X(jH))=0\) for all \(j\in\Z\) and \(0<i<n\). Restrict successively by hyperplanes, as in~\cite[Lemma 4.2]{Suzuki}. This also shows that surjectivity from the ambient space in a given degree descends to \(Y\).
+
+Take a movable system \(\mathcal M\subseteq |mH|\), and write \(B=\mathcal M/m\). We recall Step 1 of~\cite[proof of Theorem 4.1]{Suzuki}. Applying the cycle bounds to a general member and to the proper intersection of two general members shows that
+\begin{itemize}
+\item \((X,B)\) is canonical off a closed set of dimension at most \(r-1\),
+\item \((X,2B)\) is log canonical off a closed set of dimension at most \(2r-1\).
+\end{itemize}
+For the latter assertion, on a general surface through a point outside the second set, the intersection at a base point has length at most \(m^2\). It is a complete intersection there. By~\cite[Theorem 0.1]{dFEM} its threshold is at least \(2/m\), and one uses inversion of adjunction. The ideal of the system contains the ideal of the two members. The former assertion uses the multiplicity-one criterion as in the cited step.
+
+Take the section \(Y\) through \(x\) as above. It meets the second exceptional set in at most finitely many points. Off these points and \(x\), a general pointed section preserves log canonicity by Bertini on a log resolution, since the cutting systems have no other base point. Thus \(D=2B|_Y\) satisfies the hypotheses of Lemma~\ref{lem:global} with \(L=2rH|_Y\). Indeed \(D\sim_{\mathbb Q}2H|_Y\), and decreasing its coefficient leaves a positive multiple of \(H\) in the positivity condition.
+
+For clarity, one can apply the divisor statement of the lemma to a sufficiently long average of general members representing \(2B|_Y\). On a log resolution of the base ideal the moving parts are general with simple normal crossings together with the exceptional and fixed divisors. Each moving component can be given coefficient less than one. The fixed orders along the divisors of the resolution agree with those for the system, so the log canonical conclusion for the divisor implies the same one for the system.
+
+By the first bound in~\eqn{criterion} and Lemma~\ref{lem:global}(i), \((Y,B|_Y)\) is log canonical. If \((X,B)\) were noncanonical at \(x\), then it would be noncanonical there but canonical off a set of dimension at most \(r-1<2r-1\). The cutting lemma~\cite[Lemma 3.10]{Zhuang}, in the form used for movable systems in the proof of his Theorem 1.2, would make \((Y,B|_Y)\) non-log-canonical at \(x\). Thus every such system gives a canonical pair. The Noether--Fano criterion as in~\cite[Section 4]{Suzuki} proves birational superrigidity.
+
+For K-stability take any effective \(A\sim_{\mathbb Q}H\). The codimension-one cycle bound gives \(\operatorname{mult}_z A\le1\) off a set of dimension at most \(r-1\), hence log canonicity there. On the same type of pointed section take \(D=A|_Y\), \(L=(2r-1)H|_Y\). The hypotheses of Lemma~\ref{lem:global} hold again. By the second bound in~\eqn{criterion} and continuity of \(L_d\), choose \(0<t<d\) with \(h_{2r-1}<L_d(t)\), independently of \(A,x\). Lemma~\ref{lem:global}(ii) and inversion of adjunction along the section now give
+\[
+     \alpha(X)=\inf_{A\sim_{\mathbb Q}H,\ A\ge0}\operatorname{lct}(X;A)
+                    \ge\frac d{d+t}>\frac12 .
+\]
+The criterion of Stibitz and Zhuang~\cite[Theorem 1.2]{SZ} proves K-stability.
+\end{proof}
+
+\section{The numerical range}\label{sec:range}
+\begin{proof}[Proof of Theorem~\ref{thm:Fano}]
+Set \(d=n-2r+1\). The section \(Y\) lies in \(\mathbb P^{n-r+1}\). By surjectivity and multiplication by a nonzero linear form,
+\begin{equation}\eld{ambient}
+                 h_{2r-1}\le h_{2r}\le\binom{n+r+1}{2r}.
+\end{equation}
+If \(n\ge5r\), then \(n+r+1\le2d-1\) and \(2r<d-1\). Thus~\eqn{ambient} is strictly smaller than \(T_d=\binom{2d-1}{d-1}\), proving both inequalities in~\eqn{criterion}.
+
+For the sharper constant put \(c=n/r\), \(k=n-2r=d-1\), and
+\[
+ g(c)=(c+1)\log(c+1)-(c-1)\log(c-1)-(c-1)\log4 .
+\]
+The derivative \(\log((c+1)/(4(c-1)))\) is negative on \([9/2,5]\) and the endpoint signs of \(g\) are \(+,-\), respectively. The root lies between \(4.6480\) and \(4.6481\). For example the signs at \(c=p/q\) can be checked by comparing \((p+q)^{p+q}\) with \(4^{p-q}(p-q)^{p-q}q^{2q}\).
+
+Assume \(c_*\le c<5\), so \(r\ge2\) and \(k\ge5\). By Stirling's estimate~\cite{Robbins},
+\begin{align*}
+ \frac{\binom{n+r+1}{2r}}{T_d}
+  &=\frac{n+r+1}{n-r+1}\frac{k+1}{2k+1}
+                       \frac{\binom{n+r}{2r}}{\binom{2k}{k}}\\
+  &\le\frac{n+r+1}{n-r+1}\frac{k+1}{2k+1}
+     \sqrt{\frac{(c+1)(c-2)}{4(c-1)}}
+                           \exp\left(rg(c)+\frac1{6k}\right).
+\end{align*}
+Indeed, in the numerator binomial the logarithmic correction to the main Stirling terms is negative, using \(1/(12j+1)<\log(j!)-\log(\sqrt{2\pi j}(j/e)^j)<1/(12j)\). In the denominator it is at least \(-1/(6k)\). Since \(g(c)\le0\), the last bound is at most
+\[
+               \frac{11}{7}\cdot\frac6{11}\cdot
+                \sqrt{\frac{18}{16}}\cdot e^{1/30}<1.
+\]
+Here the expression inside the square root increases on the interval. This proves the desired strict comparison. For any fixed \(9/2<c<c_*\) the same ratio grows exponentially along integer pairs with \(n/r\to c\), by the two-sided Stirling estimate.
+
+Finally, for \(r=2,\ n=9\), one has \(d=6,\ T_6=462,\ \tau_6=141\). By Section~\ref{sec:columns},
+\[
+                 h_4\le\binom{12}{4}=495<533\le M_6 .
+\]
+To bound \(h_3\), take a general hyperplane section of \(Y\), of dimension five. The image of degree-four sections on this section has dimension at least \(\binom94=126\), by taking products of six linear forms defining a dominant projection to \(\mathbb P^5\). The kernel of restriction has dimension \(h_3\), so \(h_3\le369<T_6\). Proposition~\ref{prop:criterion} now completes the proof.
+\end{proof}
+
+\section{Integral points of the diagonal}\label{sec:integral}
+For \(t=ds\), the number of columns used in Section~\ref{sec:columns} is \(T_{d,s}/s\). The same perturbation \(a_j=1-\varepsilon^j\) gives
+\begin{equation}\eld{lexall}
+            M_{d,s}\le 1+\sum_{j=1}^d T_{j,s}.
+\end{equation}
+Indeed, for points of degree \(ds\) distinct from the center \(s{\bf1}\), the first differing entry must exceed \(s\). When \(j+1\) entries remain, including that entry, this gives \(\binom{(s+1)j-1}{j}=T_{j,s}\) choices for \(j\ge1\), by subtracting \(s+1\) from that entry.
+
+In fact~\eqn{lexall} is an equality for \(d\le3\) and every \(s\). To see this, write \(p=v-s{\bf1}\) at degree \(ds\). Whenever both \(p\) and \(-p\) occur, a nonzero pair costs at least one in~\eqn{excess}, and the perturbation admits just one. The center costs one. In dimension three all remaining vectors have one entry larger than \(s\) and two strictly negative entries. Each orbit of cyclic rotations consists of three vectors summing to zero, and hence costs at least one. The perturbation again admits just one per orbit.
+
+Set \(\alpha_s=s^s/(s+1)^{s+1}\). Since \(T_{j,s}=\frac{s}{s+1}\binom{(s+1)j}{j}\), Stirling's estimate gives, uniformly for \(s\ge1,\ j\ge2\),
+\[
+          T_{j-1,s}/T_{j,s}=\alpha_s\big(1+O(1/j)\big).
+\]
+These ratios are at most \(1/(s+1)\), by adjoining a single choice from a new block of size \(s+1\) in the binomial coefficient. Also \(T_{1,s}=s\). Hence the ratio of the right side of~\eqn{lexall} to \(T_{d,s}\) is \(1+O(1/s)\). For fixed \(s\) it tends to \(1/(1-\alpha_s)\) by geometric domination. If \(d,s\to\infty\), the first ratio accounts for the excess up to \(O(s^{-2})\), and \(s\alpha_s\to1/\mathrm e\). This proves the upper estimate in~\eqn{large}.
+
+\subsection{How far can the coefficients spread?}
+The following estimate uses the geometric mean instead of the diagonal intercept. To keep the argument self-contained we give the simplex case of a summation formula from our companion manuscript on Lech's inequality. For comparison, Liu, Yau and Zuo~\cite{LYZ} and Leng, Lu, Tong and Zhu~\cite{LLTZ} give upper bounds for counts or Riesz means with strictly positive coordinates. Here the origin and all coordinate faces are retained.
+
+\begin{lemma}\label{lem:geo}
+For \(a>0\), \(u>0\) and \(A=(\prod_i a_i)^{1/d}\),
+\begin{equation}\eld{prod}
+      \#\{v\in\N^d:a\cdot v<u\}\ge B_d(u/A).
+\end{equation}
+If \(\bar a=1\) and \(N_{\le}(a,ds)\le (1+C/s)T_{d,s}\), then
+\begin{equation}\eld{compact}
+   \sum_i(a_i-1-\log a_i)\le 2C/s,\quad
+   \min_i a_i\gg_C1,\quad \sum_i(a_i-1)^2\ll_C1/s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(c(n,j)\) for the coefficient of \(x^j\) in \(n!B_n(x)\). In dimension \(q\), let \(w>0\), and write \(A_j(w)\) for the average of \(\prod_{i\in J}w_i^{-1}\) over subsets \(J\) of size \(j\), including the empty product. We first prove
+\begin{equation}\eld{riesz}
+ \sum_{v\in\N^q}(u-w\cdot v)_+
+     \ge \frac1{(q+1)!}\sum_{j=0}^q c(q+1,j+1)A_j(w)u^{j+1}.
+\end{equation}
+
+On a coordinate face of size \(j\), order the coordinates uniformly at random, and round a point \(x\ge0\) in this order by
+\[
+  Y_i(x)=\left\lfloor U+\sum_{k\le i}x_k\right\rfloor
+           -\left\lfloor U+\sum_{k<i}x_k\right\rfloor ,
+      \qquad U\sim\operatorname{Unif}[0,1).
+\]
+Restore the coordinates to their places. Let \(D_j(f)\) be the average over these faces of \(\int\E f(Y(x))\,dx\), taking \(D_0(f)=f(0)\). For finitely supported lattice data, \(D_j\) is a linear combination of the sums on the strata with exactly \(0,\ldots,j\) nonzero coordinates, with coefficient \(1/\binom qj\) on the last. Indeed write \(x=n+v\) with \(n\) integral and \(0\le v_i<1\). Then \(Y(x)=n+Y(v)\), \(Y(v)\) is binary, and a prescribed output is obtained from exactly one \(n\) if \(Y(v)\) vanishes where that output is zero. Averaging over orders and faces gives the assertion.
+
+Thus \(\sum_{v\in\N^q} f(v)=\sum_j b_jD_j(f)\) for universal coefficients \(b_j\). Test on \(f(x)=(l-\sum_i x_i)_+\) with \(l\) a positive integer. The sum of the rounded coordinates is a rounding of their sum to one of its two neighboring integers and \(\E Y=x\). Thus \(\E f(Y)=f(x)\), giving
+\[
+    B_{q+1}(l)=\sum_{j=0}^q b_j\frac{l^{j+1}}{(j+1)!},\qquad
+      b_j=\frac{(j+1)!\,c(q+1,j+1)}{(q+1)!}>0 .
+\]
+Here the left side counts nonnegative integral \((q+1)\)-tuples of sum less than \(l\). For \(f(x)=(u-w\cdot x)_+\), Jensen's inequality gives \(\E f(Y)\ge f(x)\). The average integral is \(A_j(w)u^{j+1}/(j+1)!\), proving~\eqn{riesz}.
+
+For each direction \(i\), sum the column lengths using~\eqn{riesz} in the other \(d-1\) coordinates and divide by \(a_i\). Average over \(i\). As each \(j\)-subset is counted for all \(j\) of its possible distinguished elements, we get the lower bound
+\[
+            \frac1{d!}\sum_{j=1}^d c(d,j) A_j(a)u^j\ge B_d(u/A)
+\]
+by the arithmetic--geometric mean inequality. Finally assume \(\bar a=1\), so \(A\le1\). On \(v\ge ds\) the logarithmic derivative \(v B_d'(v)/B_d(v)\) is at least \(ds/(s+1)\). Comparing at \(ds\) and \(ds/A\) gives
+\[
+             -d\log A\le (1+1/s)\log(1+C/s)\le 2C/s .
+\]
+This is the first inequality of~\eqn{compact}. Each summand is nonnegative, tends to infinity at both ends of \((0,\infty)\) and has a quadratic zero at one. The other two bounds follow.
+\end{proof}
+
+\section{A uniform composition and independent geometric variables}\label{sec:slice}
+Fix the positive integer \(s\) throughout this section. The \(G_i\) have the law in~\eqn{varproblem}, with mean \(s\) and variance \(s(s+1)\). Let \(R^{(j)}\) be uniform on \(\mathcal D_{d,ds+j}\) for an integer \(j\) with \(ds+j\ge0\). This is the conditional law of \((G_1,\ldots,G_d)\) given their sum. Write \(d_{\mathrm K}\) for the supremum of the absolute difference of two distribution functions.
+
+\begin{lemma}\label{lem:slice}
+Fix \(J\ge0\). For any real vector \(a\) of length \(d\) one can choose a real \(b\) with
+\begin{equation}\eld{allowed}
+  \min_i a_i\le b\le\max_i a_i,\qquad
+           \sqrt d\,|b-\bar a|\le\|a-\bar a{\bf1}\|_2
+\end{equation}
+such that, as \(d\to\infty\), uniformly in \(a\),
+\begin{equation}\eld{decond}
+ \max_{|j|\le J} d_{\mathrm K}\left(
+      a\cdot R^{(j)},\ b(ds+j)+\sum_{i=1}^d(a_i-b)G_i\right)=o(1).
+\end{equation}
+\end{lemma}
+
+Centering at \(b=\bar a\) alone need not work. With \(a=e_1\) and \(j=0\) the independent expression is \(G_1+s-d^{-1}\sum_iG_i\). At the threshold zero, about half of the mass from \(G_1=0\) lies above the threshold, while \(R^{(0)}_1=0\) contributes its full mass. This follows from the ordinary central limit theorem for the other \(d-1\) variables. The lemma allows \(b=0\) in this example.
+
+\begin{proof}
+For fixed \(d,J\) let \(\delta_{d,J}\) be the supremum over \(a\) of the infimum over admissible \(b\) of the left side of~\eqn{decond}. We take \(ds\ge J\). Put
+\[
+                  \delta=\sup_{J\in\N}\limsup_{d\to\infty}\delta_{d,J}.
+\]
+We show \(\limsup_d\delta_{d,J}\le\delta/(s+1)\) for each fixed \(J\). Choose a sequence approaching this limsup. Constant vectors are exact, so we may normalize \(\sum_i a_i=0,\ \sum_i a_i^2=1\) by translation and positive scaling. Order by decreasing absolute value. Pass to a subsequence such that \(a_i\to c_i\) for each fixed \(i\). Then \(\sum_i c_i^2\le1\).
+
+\emph{The common weak limit.} For each fixed \(j\), both \(a\cdot R^{(j)}\) and \(\sum_i a_iG_i\) converge in law to
+\begin{equation}\eld{weak}
+     X=\sum_{i\ge1} c_i(G_i-s)
+          +\sqrt{s(s+1)\left(1-\sum_{i\ge1}c_i^2\right)}\,Z ,
+\end{equation}
+where \(Z\) is an independent standard normal and the series converges in \(L^2\). Here are details that also justify moment convergence. For the independent sum expand the logarithm of the moment generating function at zero. Each coefficient of degree \(k\) for a centered geometric variable is multiplied by \(\sum_i a_i^k\). The second power sum is one. For \(k>2\) the tail after index \(h\) is bounded in absolute value by \((h+1)^{-(k-2)/2}\) since \(|a_{h+1}|\le(h+1)^{-1/2}\). Thus the coefficients converge to those for~\eqn{weak}. The series for the centered log moment generating function is analytic near zero and begins in degree two. The sum of these series for the \(c_i\)'s converges absolutely there. The partial sums in~\eqn{weak} have bounded exponential moments in a neighborhood of zero by the same estimate, which identifies the limiting moment generating function by uniform integrability.
+
+For the composition use the generating function in Lemma~\ref{lem:moment}, now with \(q=d,\ l=ds+j\). In degree \(k\) in the expansion variable \(u\), only \(h_b(e^{ua_1}-1,\ldots,e^{ua_d}-1)\) with \(b\le k\) enter. Their coefficients in that degree are bounded uniformly in \(d\), being fixed polynomials in power sums of orders at most \(k\). The factors \(f_b\) tend to \(s^b\), which are exactly the factors in the independent expansion
+\[
+ \prod_{i=1}^d \big(1-s(e^{ua_i}-1)\big)^{-1}
+       =\sum_{b\ge0}s^b h_b(e^{ua_1}-1,\ldots,e^{ua_d}-1).
+\]
+Thus all moments have the same limits. This gives weak convergence, since bounded second moments give tightness, higher even moments allow passage of moments to any weak limit, and the limiting law is determined by its moment generating function.
+
+If \(X\) has no atoms, convergence of distribution functions is uniform by subdivision at finitely many quantiles, so \(b=0\) suffices. This holds if the Gaussian part is nonzero or if infinitely many \(c_i\)'s are nonzero. Indeed in the latter case, conditionally on any finite prefix, a given value still has probability at most \(1/(s+1)\) by conditioning on all but one nonzero summand in the tail. If the event had positive probability, the same bound on its conditional probability for all prefix events would extend to the generated sigma field, a contradiction on the event itself.
+
+\emph{The atomic case.} Now \(c_1,\ldots,c_r\) are the nonzero entries for some fixed \(r\ge1\), with sum of squares one. The remaining coefficients have norm \(o(1)\). Fix \(H\ge1\) and restrict the first \(r\) coordinates to \(x\in\{0,\ldots,H\}^r\). Under each composition law their joint distribution tends to that of the corresponding \(G_i\)'s, since for fixed \(x,j\) the probability is
+\[
+ \frac{\binom{ds+j-|x|+d-r-1}{d-r-1}}
+      {\binom{ds+j+d-1}{d-1}}
+       \longrightarrow (s+1)^{-r}\beta_s^{-|x|}.
+\]
+The omitted probabilities tend uniformly to zero as \(H\to\infty\) after \(d\to\infty\). Conditional on \(x\), the remaining composition has offset \(j'=j+rs-|x|\), bounded by \(J'=J+r(s+H)\) in absolute value. Choose one almost optimal \(b\) for the remaining \(d-r\) coefficients at \(J'\), with error at most \(\delta_{d-r,J'}+1/d\). Their mean is \(O(1/d)\), so \(\sqrt d\,|b|=o(1)\) by the norm bound on the tail. In particular~\eqn{allowed} holds for the original vector for large \(d\).
+
+On conditioning both sides of~\eqn{decond} on \(x\), the deterministic head is the same and the remaining comparison is precisely the one just chosen at \(j'\). Both conditional laws concentrate at \(\sum_{i\le r}c_i(x_i-s)\), by the variance formula of Lemma~\ref{lem:moment} for general \(l,q\) after centering the tail, and by independence on the other side. Take thresholds and offsets approaching the maximum discrepancy and pass to a subsequence with converging thresholds in the extended real line. Only heads whose limiting value equals that threshold can contribute a nonvanishing discrepancy. Their total limiting mass is at most \(1/(s+1)\), by fixing all but one geometric variable in the head. Consequently the limsup is at most \(\delta/(s+1)\) plus the omitted probabilities. Let \(H\to\infty\), and then take the supremum over \(J\). This proves \(\delta=0\).
+\end{proof}
+
+\subsection{The variational formula}
+\begin{proof}[Proof of Theorem~\ref{thm:limit} for fixed \(s\)]
+Write \(\beta=\beta_s\). For the upper bound take fixed \(r,w\) as in~\eqn{varproblem} and use coefficients \(1+w_i\) in the first \(r\) positions and one thereafter. Given \(x\in\N^r\), put \(z_x=\sum_i w_i(x_i-s)\). The number of completions is
+\[
+       \binom{ds-|x|-\lceil z_x\rceil+d-r}{d-r},
+\]
+interpreted as zero if the allowed remaining degree is negative. Dividing by \(T_{d,s}\) and taking \(d\to\infty\) gives, for fixed \(x\),
+\[
+                  \beta(s+1)^{-r}\beta^{-|x|-\lceil z_x\rceil}.
+\]
+Indeed with \(k=|x|+\lceil z_x\rceil\), the ratio to \(\binom{(s+1)d}{d}\) tends to \((s+1)^{-r}\beta^{-k}\) by factorial cancellation. For \(k\ge0\), each unit increase of \(k\) multiplies the count by at most \(ds/(ds+d-r)\), bounded away from one for large \(d\). Also \(k\ge\min_i(1+w_i)|x|-s\sum_iw_i\). This gives summable domination. Summing proves the upper bound by~\eqn{varproblem}.
+
+For the lower bound take minimizers with \(\bar a=1\). By~\eqn{lexall} and~\eqn{compact}, all entries lie in a fixed compact subinterval of \((0,\infty)\) and \(\|a-{\bf1}\|_2\) is bounded. For fixed \(J\) choose \(b\) as in Lemma~\ref{lem:slice}. Put \(w_i=a_i/b-1\) and \(X_w=\sum_i w_i(G_i-s)\). The \(w_i\) lie in a fixed compact subinterval of \((-1,\infty)\) and \(\sum_i w_i^2\) is bounded independently of \(d,J\) by~\eqn{allowed}. On the layer of degree \(ds+j\), using the threshold \(ds\) in~\eqn{decond} gives
+\[
+ \Pr(a\cdot R^{(j)}\le ds)=\Pr(X_w\le-j)+o(1),\qquad
+             |\mathcal D_{d,ds+j}|/T_{d,s}\to\beta^j/s .
+\]
+The layer ratio follows by successive multiplication from \(j=0\). Discard the other layers. This gives
+\[
+       \frac{M_{d,s}}{T_{d,s}}
+              \ge \frac1s\sum_{j=-J}^J\beta^j\Pr(X_w\le-j)+o(1).
+\]
+The negative tail is geometrically small. Choose \(\gamma>1\) so that all \(\gamma w_i\) still lie in a fixed compact subinterval of \((-1,\infty)\). For \(w\) in this range the function \(\log\E\beta^{-w(G_1-s)}\) is smooth and vanishes to second order at zero. Independence therefore gives \(\E\beta^{-\gamma X_w}\ll_s1\). The positive tail is \(O_s(\beta^{-(\gamma-1)J})\). Completing the sum now gives
+\[
+     \frac1s\sum_{j\in\Z}\beta^j\Pr(X_w\le-j)
+         =\beta\,\E\beta^{-\lceil X_w\rceil}\ge\mathcal V_s .
+\]
+Take \(d\to\infty\), then \(J\to\infty\). The bounds for \(s=1\) follow from Theorem~\ref{thm:closed}.
+\end{proof}
+
+For example, the asymptotic sharpness of the perturbation at \(s=1\) is equivalent to the single inequality
+\[
+       \E\, 2^{-\lceil\sum_i w_i(G_i-1)\rceil}\ge 2/3
+          \qquad (r\ge1,\quad w\in(-1,\infty)^r).
+\]
+The equivalence holds for the leading constant. It would not by itself determine \(M_d\) for each finite \(d\).
+
+\begin{cor}\label{cor:diffuse}
+Fix \(s\). If the weights are nonconstant and
+\[
+       \max_i|a_i-\bar a|=o\big(\|a-\bar a{\bf1}\|_2\big)
+             \qquad(d\to\infty),
+\]
+then \(N_{\le}(a,ds)/T_{d,s}\ge 1+1/(2s)-o(1)\). This is sharp under the displayed assumption.
+\end{cor}
+\begin{proof}
+It suffices to work along subsequences with bounded count ratio. Normalize \(\bar a=1\). By~\eqn{compact}, pass to a subsequence with \(\|a-{\bf1}\|_2\to u<\infty\). At each fixed offset,~\eqn{weak} for the normalized deviations gives a centered normal limit of variance \(s(s+1)\). Thus half the central layer is counted up to \(o(1)\) in proportion. For fixed \(j>0\) the limiting proportions counted at \(+j\) and missed at \(-j\) agree by symmetry, also for \(u=0\) when both vanish. The former layer is larger, and the lower layers beyond any fixed cutoff have geometrically small relative size, since the ratios of successive sizes going down from degree \(ds\) are at most \(ds/(ds+d-1)\). This proves the bound. Taking equal numbers of coefficients \(1+d^{-2}\) and \(1-d^{-2}\) with one additional \(1\) if necessary leaves all other layers unchanged and attains the limit.
+\end{proof}
+
+\section{Rounding a centered variable}\label{sec:rounding}
+We now allow the diagonal coordinate \(s\) to increase. The next lemma will control the rounding error even when it has the same scale as the variation of the column lengths.
+
+\begin{lemma}\label{lem:saw}
+If \(X\) has a log-concave probability density on the line and \(\E X=0\), then
+\begin{equation}\eld{saw}
+         \frac1{\mathrm e}\le \E\{X\}\le1-\frac1{\mathrm e}.
+\end{equation}
+Both constants are sharp.
+\end{lemma}
+
+\begin{proof}
+We give the localization argument since the fractional part is discontinuous at the prescribed mean. We use the standard facts about log-concavity in~\cite[Theorem 2.7, Theorem 3.3 and Proposition 3.6]{SW}. Marginalization preserves log-concavity, and a weak limit of log-concave probability laws on the line is either a point mass or has a log-concave density. The distribution function \(F\) and the survival function are log-concave by integration over a half-line. Hence
+\[
+ \log F(0)\ge\E\log F(X)=-1,\qquad
+                 1/\mathrm e\le F(0)\le1-1/\mathrm e,
+\]
+where the second side follows by reflection. Here \(F(X)\) is uniform on \([0,1]\).
+
+It suffices to consider densities supported in a fixed compact interval, by truncation and recentering, since the original law has no mass at integers. Suppose the upper bound fails in such an interval. A maximizing sequence of centered log-concave densities has a weakly convergent subsequence. Its limit cannot be a point mass, which would have to be at zero. Indeed
+\[
+                \left|\E\{X\}-F(0)\right|\le\E|X|,
+\]
+since \(|\{x\}-{\bf1}_{\{x<0\}}|\le|x|\). The right side would tend to zero, a contradiction. The limit is therefore a density, and integration of the fractional part passes to the limit. Among the maximizers take one maximizing also \(\int F(t)^2\,dt\) over the fixed interval, possible by the same compactness argument. This auxiliary objective is strictly convex in the law.
+
+Here is the one-dimensional perturbation in the spirit of Fradelizi and Gu\'edon~\cite{FG}. On the interior of its support write the chosen density as \(f=\exp(-V)\), \(V\) convex. If \(V\) is not affine, choose a compact subinterval of the interior on which its distributional second derivative has finite positive mass. Restrict that measure to the subinterval, obtaining \(\mu\), and put \(W(x)=\int(x-t)_+\,d\mu(t)\). Then \(W\) is bounded on the support, \(W\) and \(V-W\) are convex, and \(1,x,W\) are linearly independent. Choose a nonzero \(h=a+bx+cW(x)\) orthogonal to \(1,x\) in \(L^2(f\,dx)\). For small \(\epsilon>0\), the two densities \(f(1\pm\epsilon h)\) have the same mass and mean and are log-concave. Indeed
+\[
+              (x,y)\longmapsto\log(1\pm\epsilon(a+bx+cy))-y
+\]
+is jointly concave and decreasing in \(y\) on a bounded rectangle containing the graph of \(W\). Substitute \(y=W(x)\) and subtract \(V-W\). Since the two laws average to the maximizer, they must both maximize the linear objective. Strict convexity of the auxiliary objective gives a contradiction.
+
+It remains to check both inequalities for densities exponential on an interval. By reflection assume \(f\) nonincreasing on its support \([-a,b]\), where \(a,b>0\), and put \(D=f(-a+)\). Log-concavity of the survival function gives \(1-F(-a+t)\le e^{-Dt}\) for \(t\ge0\) by the tangent at zero. Integrating gives \(a\le 1/D\). Concavity of \(F\) on the support gives \(F(0)\ge \E F(X)=1/2\).
+
+Put \(P(x)=\{x\}(1-\{x\})/2\), so \(0\le P\le1/8\) and \(P'(x)=1/2-\{x\}\) off the integers. Integrating by parts, with the downward jump of the density at \(b\) included, yields
+\[
+   \tfrac12+D(P(-a)-1/8)\le \E\{X\}
+                             \le\tfrac12+D P(-a).
+\]
+For \(a\ge1\) these bounds lie in \([3/8,5/8]\). For \(a\le1\) use
+\[
+   \E\{X\}=F(0)-\E\lfloor X_+\rfloor\le F(0)\le1-1/\mathrm e .
+\]
+If \(1/4\le a\le1\), the integration bound gives \(\E\{X\}\ge1/2-(a-1/2)^2/(2a)\ge3/8\). If \(0<a<1/4\), then \(\E X_+=\E X_-\le a F(0)\), giving the lower bound \((1-a)F(0)\ge3/8\). This rules out the proposed violation. Reflection proves the other side for general densities since \(\{x\}+\{-x\}=1\) off the integers. Taking \(X=\pm\epsilon(E-1)\) for a mean-one exponential variable \(E\) and letting \(\epsilon\downarrow0\) proves sharpness.
+\end{proof}
+
+\subsection{When both parameters grow}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:limit}]
+Take minimizers with \(\bar a=1\), put \(a_*=\min_i a_i\) and \(b=(a-{\bf1})/a_*\). By~\eqn{compact}, \(\sum_i b_i=0\) and \(\|b\|_2=O(s^{-1/2})\). With \(R\) uniform on \(\mathcal D_{d,ds}\), equation~\eqn{excess} becomes
+\[
+             s\left(\frac{M_{d,s}}{T_{d,s}}-1\right)
+                  \ge \E\psi(b\cdot R).
+\]
+If \(b=0\) the expectation is one. Passing to subsequences, take \(b\ne0\) and consider the following two cases.
+
+\emph{Bounded \(s\|b\|_2\).} Choose \(P\) uniformly from the probability simplex in \(d\) coordinates, then sample \(ds\) independent labels with probabilities \(P\). The vector of counts has the law of \(R\), by the simplex integral
+\[
+           \E\prod_i P_i^{v_i}=\frac{(d-1)!\prod_i v_i!}{(d-1+|v|)!}
+\]
+obtained by successive beta integrals. For \(Y=ds\, b\cdot P\) we obtain
+\[
+ \E Y=0,\quad \sigma^2=\E Y^2=\frac{d s^2}{d+1}\|b\|_2^2,\qquad
+ \E(b\cdot R-Y)^2\le ds\,\E\sum_iP_i b_i^2=s\|b\|_2^2 .
+\]
+The last estimate is the conditional sampling variance. The linear image \(Y\) has a log-concave density bounded by \(1/\sigma\) by~\cite[Propositions 3.1 and 5.2]{SW}. Thus \((b\cdot R-Y)/\sigma\to0\) in probability and \(\sigma\) is bounded. In \([-K\sigma,K\sigma]\) the probability of coming within \(\epsilon\sigma\) of an integer is \(O_K(\epsilon)\) for \(Y\), uniformly even when \(\sigma\to0\). Outside this interval the probability is at most \(K^{-2}\). Away from these exceptional events and \(|b\cdot R-Y|>\epsilon\sigma\), the two rounding errors differ by at most \(\epsilon\sigma\). Letting first the parameters grow, then \(\epsilon\downarrow0\) and \(K\to\infty\), proves
+\[
+              \E\psi(b\cdot R)=\E\{Y\}+o(1)\ge1/\mathrm e-o(1)
+\]
+by Lemma~\ref{lem:saw}.
+
+\emph{Unbounded scale.} Suppose along the subsequence that \(s\|b\|_2\to\infty\). We show that \(b\cdot R\) becomes uniform modulo one. As before, \(R\) has the law of the geometric vector conditioned on \(\sum G_i=ds\), an event of probability
+\[
+     P_0=\binom{(s+1)d-1}{d-1}(s+1)^{-d}\beta_s^{-ds}
+                          \asymp \frac1{s\sqrt d}
+\]
+by Stirling's estimate. For a fixed nonzero integer \(k\), put \(x_i=2\pi k b_i\). Fourier inversion of the conditioning event and the geometric series give
+\[
+  \left|\E e^{2\pi\mathrm i k b\cdot R}\right|
+   \le\frac{1}{2\pi P_0}\int_{-\pi}^{\pi}
+     \prod_{i=1}^d
+        \left(1+4s(s+1)\sin^2((\theta+x_i)/2)\right)^{-1/2}d\theta .
+\]
+Since \(\max_i |x_i|=o(1)\), each factor inside the power is at least \(1+c s^2(\theta+x_i)^2\) for an absolute \(c>0\). Use half the power of the product to extract the bound
+\[
+ \left(1+c s^2\sum_i(\theta+x_i)^2\right)^{-1/4}
+         \le (1+c s^2\|x\|_2^2)^{-1/4}=o(1),
+\]
+using \(\sum_i x_i=0\). H\"older's inequality bounds the integral of the other half by
+\[
+           \int_{\R}(1+c s^2 u^2)^{-d/4}\,du\ll \frac1{s\sqrt d}
+               \qquad(d\ge4).
+\]
+The estimate follows by integrating separately over \(\sqrt c\,s|u|\le1\) and its complement, using a Gaussian bound on the first part and a power bound on the second. Thus every nonconstant Fourier coefficient tends to zero. Trigonometric approximation gives weak convergence on the circle, and the sole discontinuity of \(\psi\) has uniform measure zero. Hence \(\E\psi(b\cdot R)\to1/2\). This proves the desired lower bound in both cases, and~\eqn{lexall} gives the matching upper bound.
+\end{proof}
+
+The main open question left by these counts is the exact value of \(M_d\) in general. The perturbation in Section~\ref{sec:columns} suggests asking whether its value \(1+\sum_{j=1}^d T_j\) is always minimal. The estimates here do not settle that question.
+
+\appendix
+\section{An exact subdivision for small dimensions}\label{app:sub}
+The following computer-assisted result uses integer arithmetic. It is independent of the section criterion and of the proof of Theorem~\ref{thm:Fano}.
+
+\begin{prop}\label{prop:fan}
+For \(5\le d\le 8\) one has \(M_d=1+\sum_{j=1}^d T_j\).
+\end{prop}
+
+\subsection{A finite set of walls}
+Set \(\mathcal P_d=\{v-{\bf1}:v\in\mathcal D_{d,d}\}\). In view of~\eqn{excess} and the perturbation in Section~\ref{sec:columns}, it suffices to verify
+\begin{equation}\eld{torus}
+    \sum_{p\in\mathcal P_d}\psi(p\cdot b)\ \ge\ R_d,
+    \qquad R_d=1+\sum_{j=1}^{d-1}T_j,\quad b\in(\R/\Z)^d .
+\end{equation}
+Indeed we will use \(b=a/a_i\bmod\Z^d\). The sum is upper semicontinuous since \(\psi\) takes its larger one-sided limit at every integer. Thus a lower bound on a dense open set suffices. We may suppose all coordinates are different, all circular gaps are different, and \(p\cdot b\) is nonintegral for every \(p\ne0\) in \(\mathcal P_d\).
+
+Permuting the coordinates and adding a common constant have no effect on the sum, since each \(p\) has coordinate sum zero. In circular order, translate the first point to zero and write \(g_j\) for the gap from point \(j\) to point \(j+1\), ending with the gap back to zero. Thus \(|g|=1\) and
+\[
+   b_i=\sum_{j<i} g_j,\qquad
+   p\cdot b=F_p(g)=\sum_{j=1}^d\left(\sum_{i>j}p_i\right)g_j
+\]
+for these representatives. By choosing the first point, we can make \(g_d\) either the largest or the smallest gap. We use the respective closed polytopes in the slice \(|g|=1\), \(g\ge0\). We store each vertex by a primitive nonnegative integer vector \(w\) representing \(w/|w|\). If the last gap is largest the initial rays are \((x,1)\), \(x\in\{0,1\}^{d-1}\), as seen by scaling \(g_d\) to one. If it is smallest the rays are \({\bf1}, e_1,\ldots,e_{d-1}\), by subtracting \(g_d{\bf1}\).
+
+\subsection{Lower bound on a cell}
+Retain the contribution \((\tau_d+1)/2\) from the ternary vectors. Group the others by their exact set of nonzero coordinates and the multiset of entries. Each group \(G\) sums to zero by symmetry on its support. For a current list \(V\) of vertex rays put
+\[
+ l_p=\min_{w\in V}\left\lfloor\frac{F_p(w)}{|w|}\right\rfloor,\qquad
+ u_p=\max_{w\in V}\left\lfloor\frac{F_p(w)-1}{|w|}\right\rfloor .
+\]
+For each generic point in the cell one has \(l_p\le\lfloor F_p(g)\rfloor\le u_p\). The upper endpoint uses \(\lceil F_p(w)/|w|\rceil-1\), since an integral maximum is excluded. For such points \(\psi(F_p(g))=F_p(g)-\lfloor F_p(g)\rfloor\). Hence the group contributes the positive integer \(-\sum_{p\in G}\lfloor F_p(g)\rfloor\). A valid lower bound for the entire cell on the generic set is therefore
+\begin{equation}\eld{cell}
+     C(V)=\frac{\tau_d+1}{2}+
+             \sum_G\max\left\{1,-\sum_{p\in G}u_p\right\}.
+\end{equation}
+
+If \(C(V)\ge R_d\) the cell is certified. Otherwise choose any \(p\) with \(l_p<u_p\). If none exists the procedure stops with failure. Put \(h=\lceil(l_p+u_p)/2\rceil\) and split along
+\[
+                 y(g)=F_p(g)-h|g|=0.
+\]
+The definitions guarantee vertices on both open sides. On each side retain all its old vertices, including those on the wall. Add to both sides the following ray for each crossing edge \([v,w]\), where \(y(v)>0>y(w)\),
+\[
+                          y(v)w-y(w)v ,
+\]
+divided by the greatest common divisor of its entries. This is the intersection point in homogeneous coordinates. A vertex created by one cut must lie on a crossing edge, since a point in the relative interior of a face of dimension at least two cannot be isolated by that cut inside the face. Recurse on both children. There are finitely many walls, as \(|F_p(g)|<d\) on the slice. No wall can cross a cell a second time along a branch. This proves termination and coverage.
+
+\subsection{Two exact implementations}
+In \texttt{verify\_kollar.py} we start with the largest last gap and mark the inequalities tight at each vertex. A new vertex inherits the common tight inequalities of the endpoints and the cutting wall. Two distinct vertices are adjacent precisely when no third vertex satisfies all their common equalities. Indeed these equalities define their smallest common face. Intersections use arbitrary precision. For the vectorized floor tables the code checks \(d|w|<2^{59}\), bounding every partial sum of the signed 64-bit dot products. Floors fit in signed bytes and group sums use 64-bit integers.
+
+In \texttt{replay\_kollar.cpp} we start with the smallest last gap. The test for adjacency is that the common active homogeneous normals have rank \(d-2\), since the cone over an edge has dimension two. Ranks are tested modulo \(2^{31}-1\). For \(d\le8\), all relevant minors have order at most six and entries of absolute value at most \(14\). Hadamard's bound \(14^6\,6^3<2^{31}-1\) makes the test exact. The code checks \(|w|\le10^6\), so new coordinates before division are at most \(28\cdot10^{12}\). Modular elimination uses differences of two products of residues of absolute value less than \(2^{31}-1\), within signed 64-bit range.
+
+Both programs favor groups with smaller \(\max(0,1+\sum_{p\in G}u_p)\), then smaller groups, then cuts with many vertices on both sides. Tie orders differ. Only the validity of a cut matters. The table records the numbers of certified leaves for each subdivision. In each reported run the minimum of~\eqn{cell} over all leaves is \(R_d\), and no cell fails.
+\begin{center}
+\smallskip
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(d\) & \(R_d\) & \(M_d\) & \(g_d=\max_j g_j\) & \(g_d=\min_j g_j\) \\
+\midrule
+5 & 50 & 176 & 36 & 55 \\
+6 & 176 & 638 & 1\,039 & 1\,598 \\
+7 & 638 & 2\,354 & 27\,325 & 50\,346 \\
+8 & 2\,354 & 8\,789 & 919\,126 & 3\,163\,888 \\
+\bottomrule
+\end{tabular}
+\smallskip
+\end{center}
+Together with upper semicontinuity this proves~\eqn{torus} for all \(b\) in the indicated dimensions, proving Proposition~\ref{prop:fan}. The programs and run records accompany the manuscript. No step extrapolates the table to other dimensions.
+
+\begin{thebibliography}{99}
+\bibitem{dFEM}
+T. de Fernex, L. Ein and M. Musta\c t\u a,
+\href{https://arxiv.org/abs/math/0205171}{Multiplicities and log canonical threshold},
+\emph{J. Algebraic Geom.} \textbf{13} (2004), 603--615.
+\bibitem{FG}
+M. Fradelizi and O. Gu\'edon,
+\href{https://doi.org/10.1007/s00454-003-2868-y}{The extreme points of subsets of \(s\)-concave probabilities and a geometric localization theorem},
+\emph{Discrete Comput. Geom.} \textbf{31} (2004), 327--335.
+\bibitem{Howald}
+J. A. Howald,
+\href{https://arxiv.org/abs/math/0003232}{Multiplier ideals of monomial ideals},
+arXiv:math/0003232.
+\bibitem{Hu}
+Y. Hu,
+\href{https://arxiv.org/abs/2610.03311}{K-stability of a class of smooth Fano complete intersections},
+arXiv:2610.03311.
+\bibitem{Kollar}
+J. Koll\'ar,
+\href{https://arxiv.org/abs/1807.00863v2}{The rigidity theorem of Fano--Segre--Iskovskikh--Manin--Pukhlikov--Corti--Cheltsov--de Fernex--Ein--Musta\c t\u a--Zhuang},
+arXiv:1807.00863v2.
+\bibitem{LLTZ}
+G. Leng, Y. Lu, R. Tong and T. Zhu,
+\href{https://arxiv.org/abs/2612.13339}{Extremal Riesz means and stability for lattice points in simplices},
+arXiv:2612.13339.
+\bibitem{LYZ}
+Z. Liu, S. S.-T. Yau and H. Zuo,
+\href{https://arxiv.org/abs/2610.17704}{Yau's number-theoretic conjecture and sharp spectral bounds for quantum harmonic oscillators},
+arXiv:2610.17704.
+\bibitem{Robbins}
+H. Robbins,
+\href{https://doi.org/10.2307/2308012}{A remark on Stirling's formula},
+\emph{Amer. Math. Monthly} \textbf{62} (1955), 26--29.
+\bibitem{SW}
+A. Saumard and J. A. Wellner,
+\href{https://arxiv.org/abs/1404.5886}{Log-concavity and strong log-concavity: a review},
+\emph{Stat. Surv.} \textbf{8} (2014), 45--114.
+\bibitem{SZ}
+C. Stibitz and Z. Zhuang,
+\href{https://arxiv.org/abs/1802.08381v2}{K-stability of birationally superrigid Fano varieties},
+arXiv:1802.08381v2.
+\bibitem{Suzuki}
+F. Suzuki,
+\href{https://arxiv.org/abs/1810.07333v2}{Birational superrigidity and K-stability of projectively normal Fano manifolds of index one},
+arXiv:1810.07333v2.
+\bibitem{Zhuang}
+Z. Zhuang,
+\href{https://arxiv.org/abs/1802.08389v2}{Birational superrigidity and K-stability of Fano complete intersections of index one},
+with an appendix by C. Stibitz and Z. Zhuang,
+\emph{Duke Math. J.} \textbf{169} (2020), 2205--2229.
+\end{thebibliography}
+\end{document}

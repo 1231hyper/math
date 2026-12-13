@@ -1,0 +1,1972 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[final]{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{0B3D6B}
+\usepackage[
+  bookmarksnumbered=true,
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Sums of dilates and conditional entropy},
+  pdfauthor={Lutian Wang}
+]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\K}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hh}{\mathsf{H}}
+\newcommand{\ii}{\mathsf{I}}
+\newcommand{\eqn}[1]{\eqref{eq:#1}}
+\newcommand{\eld}[1]{\label{eq:#1}}
+\newcommand{\M}{M_\xi}
+\newcommand{\ev}[1]{\mathbf{1}_{\{#1\}}}
+\DeclareMathOperator{\Var}{Var}
+
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {.5\linespacing\@plus.2\linespacing}{-.5em}%
+  {\normalfont\bfseries}}
+\makeatother
+
+\begin{document}
+
+\title[Sums of dilates and conditional entropy]{Sums of dilates and conditional entropy}
+
+\author{Lutian Wang}
+%\address{}
+\email{carolejouault294@gmail.com}
+%\thanks{}
+%\date{}
+
+\subjclass[2020]{Primary 11B30; Secondary 11B13, 94A17, 11J81}
+\keywords{Sums of dilates, transcendental multipliers, conditional entropy, additive combinatorics, doubling constant}
+
+\begin{abstract}
+For a finite set \(A\) of \(n\) elements in a field of characteristic zero, put \(E=\log(|A+A|/n)\), \(F=\log(|A+\xi A|/n)\) and \(R=\sqrt{2\log n}\). If \(\xi\) is transcendental over \(\Q\), we prove \(E(F+O(1))\ge(\log 2)\log n\), as conjectured by Bloom. We determine the minimum of \(EF\) for large \(n\), both with and without the restriction \(|A+\xi A|<n^2\). For \(F\) alone we find the correction \(-(\log R)/(6R)\) to the leading term \(R\), and a fluctuation of order \(1/R\) from rounding the dimension. We also obtain sharp estimates under bounds on ordinary doubling. The proof couples conditional laws of successive coefficients and splits the sequence at coefficients that often vanish. For several algebraically independent multipliers a triangular transport gives sharp leading constants. We conclude with a common number field criterion and a uniform asymptotic for primitive integer tuples up to maximum coefficient \(\exp((1-\epsilon)R)\). Two-term sums show that the leading constant in this threshold is optimal.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+For a finite nonempty set \(A\) in a field \(\K\) and \(\xi\in\K\), put
+\[
+ A+\xi A=\{a+\xi a':a,a'\in A\},\qquad
+ \M(n,K)=\min_{\substack{A\subset\K,\ |A|=n\\|A+A|\le Kn}}|A+\xi A|.
+\]
+Here \(K\ge2\) is a bound on doubling. We write \(\M(n,\infty)\) for the unrestricted minimum. Up to Section~\ref{sec:multi}, the field has characteristic zero and \(\xi\) is transcendental over \(\Q\). All logarithms are natural. Write
+\[
+ n=|A|\ge2,\quad L=\log n,\quad R=\sqrt{2L},\quad
+ E=\log\frac{|A+A|}{n},\quad F=\log\frac{|A+\xi A|}{n}.
+\]
+
+The scale of \(F\) depends strongly on the arithmetic of \(\xi\). For algebraic numbers in \(\mathbb C\), Conlon and Lim~\cite{CLalg} determine the asymptotic linear growth factor, also for several dilates. For transcendental real \(\xi\), Konyagin and \L aba~\cite[Corollary 3.7 and Remark 2]{KL} proved superlinear growth and recorded a construction due to Green. In that construction the coefficients of a polynomial in \(\xi\) vary over equal intervals. Conlon and Lim~\cite[Theorem 1.1]{CL} proved that the minimum of \(F\) is of order \(\sqrt L\). Bloom~\cite[Conjecture 1]{Bloom} asked whether the product of the two logarithmic growth factors is always of order at least \(L\), with upper bounds for the growth factors normalized to be at least two.
+
+Two-set sums \(S+\mu T\) for transcendental \(\mu\) are also discussed by Sharma and Singh~\cite{SS}. The common input set in our problem is essential. For unrelated sets one can take \(T=\mu^{-1}S\) and \(S\) an interval of integers.
+
+\begin{theorem}[Two growth factors]\label{thm:bloom}
+For every such \(\K,\xi,A\),
+\[
+       (\log 2)L\le E\bigl(F+3\log 2\bigr).
+\]
+For all sufficiently large \(n\),
+\[
+        \min_{|A|=n} EF=\log(2-1/n)L .
+\]
+If the map \((a,a')\mapsto a+\xi a'\) is required to have a collision, the minimum is
+\[
+   \min_{\substack{|A|=n\\|A+\xi A|<n^2}} EF
+     =(\log2)L+2(\log2)^2-\frac{L}{2\sqrt n}+O(n^{-1/2}).
+\]
+An exact formula for this last minimum is given in Section~\ref{sub:gap}.
+\end{theorem}
+
+In particular, if \(K_1,K_2\ge 2\), \(|A+A|\le K_1 n\) and \(|A+\xi A|\le K_2 n\), then \(\log K_1\log K_2\gg\log n\). This proves Bloom's conjecture for real sets. In this normalization the minimum of \(\log K_1\log K_2\) for large \(n\) is exactly \((\log 2)L\). Indeed a collision incurs a positive limiting gap, while in its absence \(F=L\). An interval of \(n\) integers attains the minimum, with \(E=\log(2-1/n)\).
+
+Let \(\rho(x)\) be the distance from \(x\) to the nearest integer. Define the constant
+\[
+ \kappa=\lim_{m\to\infty}
+  \left(\sum_{j=1}^{m-1}j\log j
+   -\left(\frac{m^2}2-\frac m2+\frac1{12}\right)\log m+\frac{m^2}4\right).
+\]
+Convergence follows in Section~\ref{sec:box}. In the next two results one may take \(\nu=1/256\).
+
+\begin{theorem}[The unrestricted minimum]\label{thm:main}
+Uniformly in \(\K\) and \(\xi\), as \(n\to\infty\),
+\begin{equation}\eld{main}
+ \log\frac{\M(n,\infty)}{n}
+   =R-\frac{\log R}{6R}+\frac{\rho(R)^2/2-2\kappa}{R}
+                              +O(R^{-1-\nu}).
+\end{equation}
+In particular, \(\M(n,\infty)\sim n\exp(\sqrt{2\log n})\).
+\end{theorem}
+
+The term involving \(\rho(R)\) comes from rounding the dimension. Rounding the individual side lengths has a smaller effect. Let \(\eta(u)=-u\log u\), with \(\eta(0)=0\), and write \(b(u)=\eta(u)+\eta(1-u)\). For an integer \(d\ge1\), set
+\[
+             \beta_d=\sum_{j=1}^{d-1} b(j/d),\qquad
+             f(x)=L/x+x/2\quad(x>0).
+\]
+The binary entropy function arises both from the lower bound and from Pascal's identity.
+
+\begin{theorem}[A bound on doubling]\label{thm:dyadic}
+Uniformly over integers \(1\le d\le R\),
+\begin{equation}\eld{dyadic}
+ \log\frac{\M(n,2^d)}{n}
+    =L/d+\beta_d+O(d^{-1-\nu}).
+\end{equation}
+Here \(\beta_d=d/2-(\log d)/(6d)-2\kappa/d+O(d^{-3})\). If \(L\ge C d^2\), the error in~\eqn{dyadic} can be replaced by \(O(\exp(-cL/d))\) for absolute constants \(c,C>0\).
+\end{theorem}
+
+\begin{theorem}[Fixed doubling]\label{thm:fixed}
+Fix \(K\ge2\) and put \(d=\lfloor\log_2 K\rfloor\). As \(n\to\infty\),
+\[
+             \log(\M(n,K)/n)=L/d+O_K(1).
+\]
+If \(2^d\le K<2^d+1\), or if \(d\ge2\) and \(K=2^d+1\), then
+\begin{equation}\eld{fixed}
+             \log(\M(n,K)/n)=L/d+\beta_d+O_K(n^{-1/d}).
+\end{equation}
+For \(2\le K<4\), put \(m_K=\lfloor2/(4-K)\rfloor\). For all sufficiently large \(n\),
+\begin{equation}\eld{layers}
+        \M(n,K)= m_K n+(n-m_K)\lceil n/m_K\rceil .
+\end{equation}
+For \(4\le K\le5\), write \(J(t)=\lfloor t^2/4\rfloor\), \(s=\lceil2\sqrt n\rceil\) and \(H_n=sn-J(s)\). For all sufficiently large \(n\),
+\begin{equation}\eld{five}
+ \M(n,K)= H_n-
+ \begin{cases}
+ 3 & K=5,\ n=m^2+1,\\
+ 4 & K=5,\ n=m(m+1)+1,\\
+ 0 & \text{otherwise},
+ \end{cases}
+\end{equation}
+where \(m\) ranges over the positive integers. For \(5\le K\le6\), let \(\theta=K-5\). Then
+\begin{equation}\eld{six}
+ \M(n,K)=2\Phi(\theta)n^{3/2}+O_K(n),\qquad
+ \Phi(\theta)=\inf_{0\le y<1}
+       \frac{1-\theta y}{(1-y)\sqrt{1+y}} .
+\end{equation}
+\end{theorem}
+
+The leading coefficient of \(n^2\) in~\eqn{layers} is 1 for \(2\le K<3\), \(1/2\) for \(3\le K<10/3\), and \(1/3\) for \(10/3\le K<7/2\). At the next scale, \(\Phi\) is 1 up to \(\theta=1/2\) and decreases strictly thereafter to \(1/\sqrt2\). Thus the two exceptions at \(K=5\) precede the first change of the coefficient of \(n^{3/2}\), at \(K=11/2\).
+
+\subsection{Other multipliers}
+Three further questions fit the same framework. For \(k\) algebraically independent multipliers, one can minimize either the largest of the \(k\) separate sums or the size of the full sum. Theorem~\ref{thm:many} gives the distinct constants in these two problems, in both zero and prime characteristic. A second question is what the multipliers have in common when the same set \(A\) has small growth for all of them. Theorem~\ref{thm:field} shows that if \(E\sup_{\xi\in T}F_\xi<c\log n\), where \(F_\xi=\log(|A+\xi A|/n)\) and \(c\) is an absolute constant, then all the multipliers in \(T\subseteq\K^\times\) lie in a single number field of degree \(O(E)\) in characteristic zero.
+
+For nonzero integers \(a_1,\ldots,a_k\) of greatest common divisor one, put \(S=\sum_i|a_i|\) and \(H=\max_i|a_i|\). For every fixed \(0<\epsilon<1\), the minimum of \(|\sum_i a_i A|\) over \(n\)-element integer sets is asymptotic to \(Sn\) if \(\log H\le(1-\epsilon)R\), uniformly in \(k\ge2\). For two terms, if \(\log H\ge(1+\epsilon)R\), the minimum is \(o(Sn)\). In fact, Theorem~\ref{thm:transition} locates the logarithmic minimum to within \(O(R^{13/16})\) for all coprime pairs. For many terms Theorem~\ref{thm:rational} gives a larger range with an exponential error. Theorem~\ref{thm:poly} bounds the size of the minimal polynomial of an algebraic multiplier.
+
+\subsection{Proof strategy}
+In a polynomial model, multiplication by \(\xi\) is a shift. The chain rule expresses \(L\) as the sum of conditional entropies \(h_j\) of successive coefficients. Two independent inputs show \(F\ge\max h_j\). At position \(j\), let \(q_j\) be the probability of error when predicting the coefficient by a most likely value given its prefix. Our coupling gives \(E\ge(\log2)Q\), where \(Q=\sum q_j\). An independent-input estimate shows that \(W=\sum q_jh_j\) accounts for all but \(O(E)\) of \(L\). This gives the first inequality of Theorem~\ref{thm:bloom} in Section~\ref{sec:first}.
+
+Varying the coupling weights along the shift gives \(F\ge W/Q+Q/2-O(1)\). This explains the minimizer \(Q\approx R\) and the change under the constraint \(Q\le d\). For the sharper error it is essential to control what happens where \(q_j\) is appreciably below one. After compression this means that the corresponding coefficient is often zero. The zero slice splits the shift into two shorter shifts. Comparing it with the full set, in both orders of summation, confines such a position to an end of the sequence in an entropy sense. At the two remaining boundary steps we split off part of the atom at zero and use the symmetry under reversal. The correction \(-(\log R)/(6R)\) then comes from the endpoint singularities of the second derivative of \(b\).
+
+Section~\ref{sec:box} gives the boxes. Sections~\ref{sec:down}--\ref{sec:finish} prove the sharp lower bounds, and Section~\ref{sec:fixed} treats fixed \(K\). Section~\ref{sec:multi} gives product inequalities for several independent dilates. In Section~\ref{sec:many}, conditional quantiles choose the weights in all directions at once, yielding leading constants in both characteristics. Proposition~\ref{prop:rank} gives the order of growth in terms of transcendence degree even with algebraic relations. Section~\ref{sec:field} uses subspace intersections. Sections~\ref{sec:rational}--\ref{sec:height} use conditional entropy on quotient groups.
+
+\paragraph{Guide to the proofs.}
+The product inequality is proved on page~\pageref{proof:short}, with an alternative using only compression and independent inputs. For the unrestricted minimum the construction starts on page~\pageref{sec:box} and the lower bound ends on page~\pageref{eq:roundlower}. The exact product with a collision is on page~\pageref{eq:collision}, with a separate combinatorial argument in Appendix~\ref{app:corner}. The sharp constants for several dilates are stated on page~\pageref{thm:many}. The uniform integer estimates begin on page~\pageref{thm:rational}, and the transition theorem is on page~\pageref{thm:transition}.
+
+\section{A coupling on the integers}\label{sec:couple}
+For a finitely supported law \(P\) let \(p(P)=\max_i P_i\), \(q(P)=1-p(P)\), and \(\hh(P)=\sum_i\eta(P_i)\). We use the same notation for a random variable and its law. We use standard entropy notation and the chain rule, as in~\cite{Tao,GMT}. A sum of random variables with prescribed marginals lies in the same sumset under every coupling. Maximizing its entropy is equivalent, upon negating one input, to the maximization in the maximal entropic Ruzsa distance of Green, Manners and Tao~\cite[(1.4)]{GMT}. We need the following weighted lower bounds, including the loss from a largest atom.
+
+\begin{lemma}\label{lem:couple}
+Given two finitely supported laws on \(\Z\), one can couple \(U,V\) with these laws so that, for \(0\le v\le1\),
+\begin{equation}\eld{couple}
+ \hh(U+V)\ge (1-v)\hh(U)+v\hh(V)+q(U)\eta(1-v)+q(V)\eta(v).
+\end{equation}
+For later use, the same coupling satisfies the sharper estimate
+\begin{equation}\eld{improved}
+ \begin{split}
+ \hh(U+V)&\ge(1-v)\hh(U)+v\hh(V)+b(v)\\
+ &\hspace{9mm}-\mathcal L\big((1-v)p(U),v p(V)\big),\\
+ \mathcal L(x,y)&=x\log(1+y/x)+y\log(1+x/y).
+ \end{split}
+\end{equation}
+Use continuous extension at zero. The function \(\mathcal L\) is increasing in both variables, concave and homogeneous of degree one, since it equals \((x+y)b(y/(x+y))\).
+\end{lemma}
+\begin{proof}
+Write \(P,D\) for the laws. Choose a coupling \(\pi\) maximizing the entropy of the sum and let \(s\) be the law of the sum. All possible sums have positive \(s\)-mass. Otherwise, mixing in the independent coupling with weight \(\eps\) creates an entropy gain of order \(\eps\log(1/\eps)\) on missing sums, with changes of order \(O(\eps)\) on existing sums. Differentiating toward any other coupling shows that \(\pi\) minimizes the linear cost with entries \(\log s_{i+j}\). Finite linear programming duality gives potentials \(\alpha_i,\beta_j\) on the two supports with
+\[
+   \alpha_i+\beta_j\le\log s_{i+j},\qquad
+   \sum_i P_i\alpha_i+\sum_jD_j\beta_j=-\hh(s).
+\]
+Take \(a=1-v>0\), \(v>0\). Set \(x_i=\exp(\alpha_i/a)\), \(y_j=\exp(\beta_j/v)\). By shifting the potentials by opposite constants, arrange that their exponentials have the same maximum \(M\). For \(0<z<M\),
+\[
+ \{i:x_i>z\}+\{j:y_j>z\}\subseteq\{k:s_k>z\},
+\]
+since \(x_i^ay_j^v\le s_{i+j}\). The two sets on the left are nonempty. Two nonempty finite subsets of \(\Z\) have at least the sum of their sizes minus one distinct sums, by following an increasing path in their product. Integrating in \(z\) gives
+\begin{equation}\eld{layer}
+                \sum_i x_i+\sum_j y_j-M\le1.
+\end{equation}
+Pick maximizing indices \(i_*,j_*\). In the concatenation of \(x,y\) multiply the two designated entries by \(\theta,1-\theta\), respectively, with \(0<\theta<1\). The resulting vector \(w\) has sum at most one. Apply the log-sum inequality \(\sum P'_\ell\log w_\ell\le\sum P'_\ell\log P'_\ell\) to \(P'=(aP,vD)\). Writing \(X=aP_{i_*}\), \(Y=vD_{j_*}\), one obtains
+\[
+ \hh(s)\ge a\hh(P)+v\hh(D)+b(v)+X\log\theta+Y\log(1-\theta).
+\]
+Choosing \(\theta=a\) proves~\eqn{couple}. Choosing \(\theta=X/(X+Y)\) makes the loss from \(b(v)\) exactly \(\mathcal L(X,Y)\), giving~\eqn{improved} by monotonicity. The endpoints follow by continuity. We will use
+\[
+           \mathcal L(x,y)\le y\bigl(1+\log(1+x/y)\bigr).
+\]
+\end{proof}
+
+We shall also need an estimate for independent inputs.
+\begin{lemma}\label{lem:mode}
+If \(U,V\) are independent and finitely supported on \(\Z\), then, with \(c=1+\log 3\),
+\begin{equation}\eld{mode}
+  \hh(U+V)\ge\hh(U)+p(U)\hh(V)-c(q(U)+q(V)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Designate one mode for each law, let \(J\) record which variables differ from their modes, and put \(Z=U+V\). Away from the sum of the modes, at most three flags are possible. At that sum, either both variables differ or neither does. The event that both differ and their sum equals the sum of the modes has probability \(\rho\le q(U)q(V)\). Recording that event first gives
+\[
+ \hh(J\mid Z)\le b(\rho)+(q(U)+q(V))\log3\le c(q(U)+q(V)),
+\]
+using \(b(x)\le 2\sqrt x\). Given \(J,Z\), the inputs are determined unless both differ. In that case specifying \(V\) suffices, at average cost at most
+\(q(U)q(V)\hh(V\mid V\text{ differs})\le q(U)\hh(V)\).
+Subtract these two bounds from \(\hh(U)+\hh(V)\).
+\end{proof}
+
+
+\section{A shift of coefficient sequences}\label{sec:first}
+\subsection{Reduction and notation}
+Choose a basis for the span of \(A\) over \(\Q(\xi)\). Clear all denominators in these coordinates by a common nonzero multiplier, including the rational denominators of the coefficients. As \(\xi\) is transcendental, the resulting coordinates are integer polynomials in a formal variable. Concatenate them in blocks with a spare zero at the end of each block. Neither addition nor a shift by one position can cause interference between blocks. Thus \(A,A+A,A+\xi A\) have the same respective sizes as \(B,B+B,B+SB\), where \(B\subset\Z^m\) and \(S\) shifts a coefficient sequence one place to the right. The output has \(m+1\) positions. This is the polynomial model of~\cite{CL}.
+
+For any nonempty finite \(C\subset\Z^m\) write \(L_C=\log|C|\), \(F_C=\log(|C+SC|/|C|)\). For uniform \(X\) on \(C\) write
+\[
+ \begin{split}
+ h_j&=\hh(X_j\mid X_{<j}),\qquad
+ p_j=\E_{X_{<j}}\max_z\PP(X_j=z\mid X_{<j}),\qquad q_j=1-p_j,\\
+ Q&=\sum_jq_j,\qquad W=\sum_j q_jh_j,\qquad \sum_j h_j=L_C .
+ \end{split}
+\]
+Here and below \(X_{<j}\) is the vector of coordinates strictly before position \(j\), and \(h_j,q_j\) are zero outside \(1,\ldots,m\). We indicate the set by a subscript or parenthesis where needed. For \(B\), omit it. We have \(h_j\ge-\log p_j\ge q_j\), by conditional min-entropy and Jensen's inequality.
+
+\subsection{Reading the two inputs}
+For each \(1\le j\le m+1\) choose \(a_j\in[0,1]\). Generate \(X_j,Y_{j-1}\) in order, with \(Y_0=X_{m+1}=0\). Conditional on both current prefixes \(X_{<j},Y_{<j-1}\), couple the two original conditional laws by Lemma~\ref{lem:couple}. Each conditional marginal depends only on its own prefix. Induction gives both full marginals uniform on \(C\). The input prefixes determine the output prefix, so the entropy chain rule yields
+\begin{align}
+ D_j&=a_jh_j+(1-a_j)h_{j-1}+q_j\eta(a_j)+q_{j-1}\eta(1-a_j),\notag\\
+ F_C&\ge\cB_C(a):=\sum_{j=1}^{m+1}D_j-L_C \notag\\
+ &=\sum_{j=1}^m(a_j-a_{j+1})h_j
+       +\sum_{j=1}^m q_j\bigl(\eta(a_j)+\eta(1-a_{j+1})\bigr).\eld{profile}
+\end{align}
+In detail, if \(Z=X+SY\), then
+\[
+ L_C+F_C\ge\hh(Z)=\sum_j\hh(Z_j\mid Z_{<j})
+     \ge\sum_j\hh(X_j+Y_{j-1}\mid X_{<j},Y_{<j-1})
+     \ge\sum_jD_j.
+\]
+The last inequality uses~\eqn{couple} with \(v=1-a_j\). No independence of the two prefixes is needed here, as each term after applying the lemma involves only one prefix. The same argument with two different sets works with the respective marginal quantities. In~\eqn{improved} one may use the two prefix averages of the modal masses by joint concavity of \(\mathcal L\).
+
+Taking \(a_j=1/2\), or reading the two inputs synchronously for the ordinary sum, gives
+\begin{equation}\eld{Q}
+          F_C\ge Q\log 2,\qquad
+          \log(|C+C|/|C|)\ge Q\log 2.
+\end{equation}
+At each step one may instead use independent conditional laws. When doing so from the first step through step \(k\), the prefixes used there are independent. Put
+\[
+ J_j=\hh(X_j+Y_{j-1}\mid X_{<j},Y_{<j-1}),\qquad I_j=J_j-h_j
+                   \quad (1\le j\le k).
+\]
+The \(D_j\) through \(k\) in~\eqn{profile} may be replaced by \(J_j\), hence
+\begin{equation}\eld{replace}
+       \sum_{j\le k}(J_j-D_j)\le F_C-\cB_C(a).
+\end{equation}
+Independence and Lemma~\ref{lem:mode} give
+\begin{equation}\eld{ind}
+ I_j\ge\max(0,h_{j-1}-h_j),\qquad I_j\ge p_jh_{j-1}-c(q_j+q_{j-1}).
+\end{equation}
+For \(k=m+1\), the first inequality gives
+\begin{equation}\eld{tv}
+           \max h_j\le\tfrac12\sum_j|h_j-h_{j-1}|\le F_C.
+\end{equation}
+The second and \(\sum p_j(h_j-h_{j-1})\le F_C\) give
+\begin{equation}\eld{W}
+             L_C-W=\sum_jp_jh_j\le2F_C+2cQ.
+\end{equation}
+Here the sum with \(p_j\) is over \(1,\ldots,m+1\), with \(p_{m+1}=1\).
+
+\begin{proof}[Proof of the first inequality of Theorem~\ref{thm:bloom}]\phantomsection\label{proof:short}
+Read independent copies \(X,Y\) of the uniform variable on \(B\) synchronously. Conditional on their independent prefixes, apply Lemma~\ref{lem:mode} and average. The mean of the product of the first modal mass and the second entropy is \(p_jh_j\). Consequently
+\[
+ L+E\ge\hh(X+Y)\ge
+ \sum_j\hh(X_j+Y_j\mid X_{<j},Y_{<j})
+              \ge L+\sum_j p_jh_j-2cQ.
+\]
+Thus \(L-W\le E+2cQ\). Since \(W\le QF\) by~\eqn{tv} and \(Q\le E/\log2\) by~\eqn{Q}, we already get the claimed order of magnitude.
+
+The synchronous estimate improves after compressing as in Section~\ref{sec:down}, which can only decrease \(E,F\). Now both conditional laws are nonnegative with a mode at zero. For independent \(U,V\) with these laws, \(Z=U+V\) determines whether \(U>0\) whenever \(Z=0\). Recording that flag costs at most \((q(U)+q(V)-q(U)q(V))\log2\) in conditional entropy. Only when \(U>0\) must we also specify \(V\), at average cost at most \(q(U)\hh(V)\). Thus~\eqn{mode} holds with \(c=\log 2\), saving a further \(q(U)q(V)\log2\) in the error. For the compressed set this gives
+\[
+     L-W\le E+\left(2Q-\sum_j q_j^2\right)\log2\le 3E .
+\]
+Together with \(W\le QF\) this proves the stated bound.
+\end{proof}
+
+\paragraph{A proof without the coupling lemma.}
+In the preceding proof we used Lemma~\ref{lem:couple} only for \(Q\le E/\log2\). After compression \(Q\) is the expected number of positive coordinates. Each \(x\) with \(a\) positive coordinates contributes \(2^a\) distinct points \(2x-\varepsilon\) to \(B+B\), by subtracting zero or one on those coordinates. The points for different \(x\)'s are disjoint by rounding up after division by two. Jensen's inequality gives \(\exp(E)\ge2^Q\). Now~\eqn{tv} and the preceding proof require only independent inputs, and compression does not increase either growth factor.
+
+\subsection{A first bound at the optimal scale}
+Assume \(Q>0\) and set \(u_j=Q^{-1}\sum_{i\le j}q_i\), \(a_j=1-u_{j-1}\). In~\eqn{profile} the first sum is \(W/Q\). Dividing the second by \(Q\) gives two Riemann sums for \(\eta\), each with mesh at most \(1/Q\). Since \(\int_0^1\eta=1/4\) and \(\eta\) has total variation \(2/e\),
+\begin{equation}\eld{first}
+       F_C\ge W/Q+Q/2-4/e\ge\sqrt{2W}-4/e.
+\end{equation}
+An interval of positions separated from the rest by zero coefficients contributes the same expression with its own \(Q,W\). Indeed the adjacent intervals then use disjoint output steps. For \(Q=0\) on an interval we take its contribution to be zero.
+
+For \(B\), equations~\eqn{Q}, \eqn{W} and~\eqn{first} imply \(L\le F^2/2+O(F)\), so \(F\ge R-O(1)\). If \(E\le d\log2\), then \(Q\le d\) and \(L\le QF-Q^2/2+O(d)\) by the synchronous estimate. If \(F\ge d\), the maximum of \(xF-x^2/2\) on \([0,d]\) is at \(d\). Otherwise \(d^2/2\le L\le F^2/2+O(d)\), whence \(F\ge d-O(1)\) and \(L/d+d/2\le d+O(1)\). In either case \(F\ge f(d)-O(1)\). We next exhibit the construction and then sharpen these lower bounds.
+
+\subsection{The conditional entropies of near minimizers}
+The weights in~\eqn{profile} also recover the shape of the entropy sequence. This observation applies before any compression and is independent of the sharper error estimates below.
+
+\begin{prop}\label{prop:shape}
+Let \(F\le(1+\alpha)R\) with \(0\le\alpha\le1/10\). Set \(\varepsilon=\alpha+1/R\) and \(u_j=Q^{-1}\sum_{i\le j}q_i\). As \(R\to\infty\),
+\[
+       |Q-R|\ll R\sqrt\varepsilon,\qquad
+       \max_j|h_j-Rb(u_j)|\ll R\sqrt{\varepsilon\log(2/\varepsilon)} .
+\]
+\end{prop}
+\begin{proof}
+We have \(Q\ll R,\ W=L+O(R)\) and \(Q\gg R\) by~\eqn{Q}, \eqn{W} and \(W\le QF\). For \(a_j=1-u_{j-1}\), put \(G=F-\cB_B(a)\). Since \(W/Q+Q/2=R+(Q-R)^2/(2Q)+O(1)\), the estimate in~\eqn{first} gives
+\[
+                  G+(Q-R)^2/(2Q)\ll \varepsilon R .
+\]
+This proves the first assertion. We may take \(\varepsilon\) small, since otherwise \(h_j\le F\) suffices. Let \(\lambda=\sqrt{\varepsilon/\log(2/\varepsilon)}\), so \(1/Q\le\lambda\) for large \(R\).
+
+Regard \(D_j\) in~\eqn{profile} as a function of \(t=1-a_j\). At \(t=u_{j-1}\) its derivative in the interior is
+\[
+ g_j=h_{j-1}-h_j+q_j(1+\log(1-t))-q_{j-1}(1+\log t).
+\]
+When \(2\lambda\le t\le1-2\lambda\), perturb \(t\) by \(\lambda\) in the direction of the derivative. The total increase is at most \(G\), since these changes can be made simultaneously. Taylor's theorem gives, over these indices,
+\[
+ \sum|g_j|\le G/\lambda+
+ \lambda\sum\left(\frac{q_j}{1-u_{j-1}}+\frac{q_{j-1}}{u_{j-1}}\right)
+ \ll G/\lambda+\lambda Q\log(1/\lambda).
+\]
+The rational sums are bounded by integrals on the mesh, since the first samples an increasing function at left endpoints and the second a decreasing function at right endpoints.
+
+Write \(B_0=R\sqrt{\varepsilon\log(2/\varepsilon)}\). If \(u_a,u_\ell\in[2\lambda,1-2\lambda]\), \(a<\ell\), summing the derivative formula over \(a<j\le\ell\) gives
+\[
+             h_\ell-h_a=Q(b(u_\ell)-b(u_a))+O(B_0).
+\]
+Indeed the two sums with logarithms approximate the integral of \(b'(u)=\log((1-u)/u)\) times \(Q\). For each monotone integrand the error is \(O(\log(1/\lambda))\), including the shift of the second mesh by one interval. The mean of \(h_j-Qb(u_j)\) with weights \(q_j/Q\) is \(W/Q-Q/2+O(1)=O(R\sqrt\varepsilon)\). The omitted ends have total weight \(O(\lambda)\) and values \(O(R)\). This proves the second bound at all interior positions.
+
+At the first interior position \(a\) we have \(h_a=O(B_0)\), since \(u_a\le3\lambda\). Each \(D_j\) can be raised to at least \(\max(h_j,h_{j-1})\) by optimizing its own weight. Hence
+\[
+ \sum_{j\le a}(h_{j-1}-h_j)_+
+            \le G+\sum_{j\le a}(D_j-h_j)\le G+O(\lambda R).
+\]
+The last bound uses~\eqn{tv}, \(u_{j-1}\le2\lambda\) and \(\sum_{j\le a}q_j\le3\lambda Q\). This controls all earlier heights. After the last interior position use \(D_j-h_{j-1}\) to bound the positive increases in the same way. As \(b(u)=O(\lambda\log(1/\lambda))\) at both ends, the result follows.
+\end{proof}
+
+Thus if \(F/R\to1\), the graph of \(h_j/R\) against cumulative prediction error \(u_j\) approaches the binary entropy curve uniformly. This statement concerns a numerical profile. It gives no classification of the original sets up to small symmetric difference.
+
+
+\section{Boxes with binomial side lengths}\label{sec:box}
+For \(1\le d\le R+1\) put
+\[
+ b_i=\binom{d-1}{i-1}\ (1\le i\le d),\qquad b_0=b_{d+1}=0,\qquad
+ P_d=\prod_{i=1}^d b_i,\qquad \sigma=(n/P_d)^{1/d}.
+\]
+For clarity \(b_i\) denotes a binomial coefficient, while \(b(u)\) denotes binary entropy. Pascal's identity gives \(b_i+b_{i-1}=\binom d{i-1}\), and \(P_{d+1}/P_d=d^d/d!\) by multiplying the successive ratios. Applying Stirling's formula yields
+\begin{align}
+ g_d&=\log(P_{d+1}/P_d)=\log(d^d/d!)
+         =d-\tfrac12\log(2\pi d)-\tfrac1{12d}+O(d^{-3}),\notag\\
+ \log P_d&=\sum_{j<d}g_j
+         =d^2/2-(d/2)\log(2\pi d)+\tfrac16\log d+O(1).\eld{stirling}
+\end{align}
+The logarithmic correction is the sum of \(\tfrac14\log d\) from \(-\tfrac12\log((d-1)!)\) and \(-\tfrac1{12}\log d\) from the harmonic sum. In particular \(\sigma\gg\sqrt d\), and \(\sigma\to\infty\) uniformly in the indicated range as \(n\to\infty\).
+
+The constant from this construction has an exact entropy interpretation. At the \(i\)-th output, the fraction \(b_i/(b_{i-1}+b_i)\) is \(a_i=(d+1-i)/d\) for \(1\le i\le d+1\). Expanding
+\(\log(b_{i-1}+b_i)=a_i\log b_i+(1-a_i)\log b_{i-1}+b(a_i)\)
+with zero-weight terms omitted, then summing, gives
+\begin{equation}\eld{binom}
+ \log P_{d+1}=(1+1/d)\log P_d+\beta_d .
+\end{equation}
+For the expansion of \(\beta_d\), let \(\kappa_m\) denote the expression inside the limit defining \(\kappa\). Expanding \(\log(1+1/m)\) through degree four gives \(\kappa_{m+1}-\kappa_m=O(m^{-3})\). Thus \(\kappa_m=\kappa+O(m^{-2})\), and direct summation yields
+\[
+ \beta_d=(d-1)\log d-\frac2d\sum_{j<d}j\log j
+       =\frac d2-\frac{\log d}{6d}-\frac{2\kappa}{d}+O(d^{-3}).
+\]
+More generally, weighted AM--GM with these same \(a_i\) gives
+\[
+   \sum_{i=1}^{d+1}\log(x_{i-1}+x_i)
+            \ge (1+1/d)\sum_{i=1}^d\log x_i+\beta_d
+\]
+for \(x_1,\ldots,x_d>0\), \(x_0=x_{d+1}=0\). Thus the binomial proportions minimize the product of adjacent sums at fixed product of side lengths in the continuous relaxation.
+
+For \(d=1\) use an interval. For \(d\ge2\) we can assume \(\sigma\ge2\), absorbing bounded \(n\) by using intervals. Choose \(j=3\) for \(d\ge4\), and \(j=2\) for \(d=2,3\). Set
+\[
+ m_i=\sigma b_i,\quad
+ M_i=\lfloor m_i\rfloor\ (i\ne j),\qquad
+ M_j=\left\lceil n\big/\prod_{i\ne j}M_i\right\rceil,\qquad
+ N=\prod_{i=1}^d M_i.
+\]
+Evaluate the box of polynomials with coefficient intervals \(\{0,\ldots,M_i-1\}\) at \(\xi\), and take any \(n\) of its \(N\) points. Its ordinary sumset has size at most \(\prod_i(2M_i-1)\). For \(M_j\ge M_1+1\),
+\[
+ (2M_1-1)(2M_j-1)\le4M_1(M_j-1),\qquad
+ (M_j-1)\prod_{i\ne j}M_i<n .
+\]
+This gives \(|A+A|\le2^dn\). Equality \(M_j=M_1\) requires \(d=2\) and integral \(\sigma\), with \(N=n\), and \(M_j<M_1\) is impossible.
+
+We record why rounding preserves the precision in~\eqn{main}. For \(\eps_i=\log(M_i/m_i)\),
+\[
+ \sum_i|\eps_i|=O(1/\sigma),\qquad
+ 0\le\sum_i\eps_i=\log(N/n)\le1/(\sigma b_j).
+\]
+Indeed \(\sum_i1/b_i\le3\), the negative logarithmic errors sum in absolute value to at most \(6/\sigma\), and the final ceiling is applied to a number at least \(\sigma b_j\).
+Put \(m_0=m_{d+1}=0\), \(\eps_0=\eps_{d+1}=0\). The log size of the shifted sum is at most
+\[
+   G(\eps)=\sum_{i=1}^{d+1}\log(m_{i-1}e^{\eps_{i-1}}+m_i e^{\eps_i}).
+\]
+The two extreme factors are exact, and each interior factor can in fact be decreased by one. The key cancellation is
+\[
+    \partial_i G(0)=\frac{b_i}{b_{i-1}+b_i}
+                   +\frac{b_i}{b_i+b_{i+1}}=\frac{d+1-i}{d}+\frac{i}{d}.
+\]
+Along \(t\eps\) the second derivative of an interior term is \(w(1-w)(\eps_i-\eps_{i-1})^2\), with \(w\) the first summand's share inside the logarithm. Here \(w(1-w)\ll(i-1)(d+1-i)/d^2\) by the boundedness of the errors and the binomial ratios. Each term touching positions \(1,j,d\) thus has weight \(O(1/d)\), since \(j\le3\). This is the reason for using a compensating side close to the boundary. The extreme terms of \(G\) are linear, and away from \(1,j,d\) every \(|\eps_i|\ll1/(\sigma d)\). Hence
+\[
+ G(\eps)=G(0)+(1+1/d)\sum_i\eps_i+O(1/(\sigma^2d)).
+\]
+Since \(G(0)=(d+1)\log\sigma+\log P_{d+1}\), equation~\eqn{binom} gives
+\begin{equation}\eld{upper}
+ F\le L/d+\beta_d+O\big(1/(\sigma b_j)+1/(\sigma^2 d)\big).
+\end{equation}
+As \(b_j\gg d^2\), the error is \(O(1/d^2)\). For fixed \(d\) it is \(O_d(n^{-1/d})\). When \(L\ge C d^2\) for large absolute \(C\), the bound \(b_i\le2^{d-1}\) gives \(\sigma\ge\exp(L/(2d))\). Finally, take an integer \(d\) nearest to \(R\) and use \(f(d)=R+(R-d)^2/(2d)\) to obtain the upper bound in Theorem~\ref{thm:main}.
+
+\section{Compression and small doubling}\label{sec:down}
+\subsection{Compression and reversal}
+We may assume \(B\) is a downset in \(\Z_{\ge0}^m\), as in~\cite[Lemma 2.5]{CL}. For clarity, compress both summands in a common coordinate by replacing the nonempty fibers parallel to that coordinate by initial integer intervals starting at zero. Fix the other output coordinates. If a pair of contributing fibers has sizes \(u,v\), the original sum fiber has at least \(u+v-1\) points. Take the maximum over all contributing pairs. The compressed intervals are nested in the output and attain that maximum. Thus the sumset size does not increase. Apply this to \(B,SB\) in descending order of coordinates \(m+1,\ldots,1\). Apart from the fixed zero positions, the operations on the two copies agree up to a shift. Applying the same coordinate operations to both copies of \(B\) in \(B+B\) also shows that ordinary doubling does not increase. From here on \(E,F\) refer to the compressed set. A downset contains every nonnegative integer vector coordinatewise dominated by one of its points. Compression preserves downward closure in previously treated coordinates by nesting of fibers.
+
+Reversing the \(m+1\) output coordinates reverses the \(m\) input coordinates and exchanges the summands. Hence \(F\) is unchanged. Given any prefix, the conditional probabilities of the next coordinate are nonincreasing on the nonnegative integers, again by nesting of completions. Thus
+\[
+              p_j=\PP(X_j=0),\qquad q_j=\PP(X_j>0)
+\]
+in either order. The zero probabilities also remain the same in any other order of conditioning. The conditional entropies can change. Write \(h_j^\leftarrow\) for the reverse entropy at the original coordinate \(j\).
+
+
+Two consequences will be useful. With \(H_j=\hh(X_j)\) the unconditional entropy, we have
+\begin{equation}\eld{proj}
+        p_j\le\exp(E-H_j),\qquad
+        p_j H_j\le E-Q\log2+(2c+\log 2)q_j.
+\end{equation}
+Indeed the zero slice at \(j\) has \(np_j\) elements. Translating it by one point for each distinct value of the \(j\)-th coordinate gives disjoint subsets of \(B+B\). This proves the first bound. For the second, read \(B+B\) starting at coordinate \(j\) with independent inputs there and coupling~\eqn{couple} at \(v=1/2\) afterwards. The first step gains at least \(p_jH_j-2c q_j\) by~\eqn{mode}, while the remaining coordinates gain at least \((Q-q_j)\log2\), since \(q\) is unchanged under reordering.
+
+We will also use a special case of~\eqn{profile}. If \(I=\{i_1<\cdots<i_k\}\) and \(k>0\), decrease \(a\) by \(1/k\) across each position in \(I\), starting at one and ending at zero. Keeping the nonnegative entropy terms on \(I\) gives
+\begin{equation}\eld{select}
+          F\ge k^{-1}\sum_{j\in I}h_j+\beta_k-2\sum_{j\in I}p_j .
+\end{equation}
+This holds across arbitrary gaps. With \(q_j=1\) on \(I\) the retained entropy terms sum to \(\beta_k\), and the correction at \(j\) is at most \(2p_j\).
+
+\subsection{A small number of active coefficients}
+Assume \(E\le d\log2\), \(L\ge C d^2\), with \(C\) a sufficiently large absolute constant. Write \(\mu=L/d\). We may assume \(F\le f(d)\), since \(\beta_d\le d/2\) by the trapezoid inequality for the concave function \(b\). Set \(I=\{j:h_j\ge\mu/4\}\) and \(k=|I|\). Equation~\eqn{proj} shows \(p_j\le\exp(-\mu/8)=:\rho\) on \(I\). Hence \(k(1-\rho)\le Q\le d\), and \(k\le d\) by integrality.
+
+Off \(I\), the total \(q\)-mass is at most \(d-k+k\rho\). From the synchronous estimate \(L-W\le E+2cQ\) we get
+\[
+       \sum_{j\notin I}h_j\le(\mu/4)(d-k+k\rho)+O(d).
+\]
+On \(I\), equations~\eqn{select} and~\eqn{binom} give
+\(\sum_{j\in I} h_j\le kF-k^2/2+O(d)\), also valid for \(k=0\). Adding, and using \(F\le f(d)\), yields
+\[
+       (d-k)(\mu-d/2)+(d-k)^2/2
+                           \le (\mu/4)(d-k)+O(d).
+\]
+This forces \(k=d\) by our choice of \(C\).
+
+The probability that any coordinate outside \(I\) is nonzero is at most \(d\rho\). Restrict \(B\) to the subset \(B'\) where they are all zero. Then \(L_{B'}\ge L-O(d\rho)\), and the zero probabilities on \(I\) in \(B'\) are at most \(\rho/(1-d\rho)\). This is still a downset. Apply~\eqn{select} to \(B'\) and use \(B'+SB'\subseteq B+SB\) to obtain
+\[
+           F\ge L/d+\beta_d-O(d\rho).
+\]
+This proves the exponentially small error in Theorem~\ref{thm:dyadic} and covers~\eqn{dyadic} in this range.
+
+\section{Cutting at a zero coefficient}\label{sec:cut}
+It remains to treat two cases together. In Theorem~\ref{thm:main} take \(D=R\). In Theorem~\ref{thm:dyadic} take \(D=d\), \(E\le d\log2\), \(L\le C d^2\) with the previously fixed \(C\). Put
+\[
+      T=\log D,\qquad \delta=L/D^2-1/2,\qquad f(D)=L/D+D/2 .
+\]
+Thus \(D\asymp R\), \(0\le\delta=O(1)\) and \(\delta=0\) in the unrestricted case. We may assume \(D\) sufficiently large and \(F\le f(D)\) by~\eqn{upper} when proving the minimum. All constants below are independent of the number of coordinates.
+
+For \(C'\subseteq B\) with \(\log(n/|C'|)\le t\le3T\), inclusion of sumsets implies \(F_{C'}\le f(D)+t\) and \(E_{C'}=\log(|C'+C'|/|C'|)\le E+t\). By~\eqn{Q}, \eqn{W} and~\eqn{first},
+\begin{equation}\eld{rough}
+         W_{C'}=L+O(D),\qquad Q_{C'}\asymp D .
+\end{equation}
+In the restricted case \(Q_{C'}\le D+t/\log2\). For \(0\le W'\le L\) and \(x>0\),
+\begin{equation}\eld{tangent}
+ \frac{W'}{x}+\frac{x}{2}
+ \ge \frac{2\sqrt{W'L}}D-\delta x
+ \ge f(D)-\frac{2(L-W')}{D}-\delta(x-D).
+\end{equation}
+For \(x=W'=0\) interpret the left side as zero. In particular, whenever \(x\) is a partial \(q\)-mass of \(C'\), or the average of two such masses, the last term is bounded below by \(-O(t)\) in both cases.
+
+\begin{lemma}\label{lem:cut}
+For \(X\) uniform on \(B\), if \(0\le t\le3T\) and \(p_i\ge e^{-t}\), then
+\begin{equation}\eld{cut}
+               \min\{\hh(X_{<i}),\hh(X_{>i})\}\ll(1+t)^2.
+\end{equation}
+Both terms are unconditional block entropies.
+\end{lemma}
+\begin{proof}
+In this proof write \(C\) for the slice given by \(C=\{x\in B:x_i=0\}\), so \(L_C\ge L-t\) and \(F_C\le f(D)+t\). In \(C\) the zero coefficient separates two blocks, denoted by subscripts \(-,+\). Here \(h_i=q_i=0\). Applying~\eqn{first} on both blocks gives
+\[
+ f(D)+t\ge F_C\ge
+   \frac{W_-+W_+}{Q_{\max}}+\frac{Q_{\max}}2+\frac{Q_{\min}}2-8/e
+   \ge f(D)-O(1+t)+Q_{\min}/2 ,
+\]
+where \(Q_{\min},Q_{\max}\) are the smaller and larger block masses. We used~\eqn{rough} and~\eqn{tangent}. Since \(C\) is a downset, reversal preserves each block's \(Q\). Choose the direction with \(Q_-=Q_{\min}=O(1+t)\). Then \(Q_+\asymp D\). Reapplying the block bounds in this direction gives \(W_-=O((1+t)^2)\). Indeed for \(Q_->0\),
+\[
+ F_C\ge\frac{W_-+W_+}{Q_+}+\frac{Q_+}2
+            +W_-\left(\frac1{Q_-}-\frac1{Q_+}\right)-8/e ,
+\]
+and the first two terms sum to at least \(f(D)-O(1+t)\). For \(Q_-=0\) we have \(W_-=0\).
+
+The right block alone now contributes at least \(f(D)-O(1+t)\) by~\eqn{tangent}, as \(W_+=L+O(D)\). Using independent inputs through step \(i\) gives \(\sum_{j\le i}I_j\ll1+t\). By~\eqn{ind} and \(h_0=h_i=0\),
+\[
+ \sum_{j<i}p_jh_j\le \sum_{j\le i}p_jh_{j-1}
+                   +\sum_{j\le i}(h_j-h_{j-1})_+
+           \le 2\sum_{j\le i}I_j+2cQ_-.
+\]
+This proves \(M_C:=\sum_{j<i}h_j(C)=O((1+t)^2)\).
+
+The restriction to \(C\) may have changed the prefix entropies. To transfer the estimate to \(B\) we use the two mixed sums. Read \(B+SC\subseteq B+SB\) with independent inputs. The argument of~\eqn{tv}, using \(\max(x,y)=(x+y+|x-y|)/2\), gives
+\[
+       \sum_j|h_j(B)-h_{j-1}(C)|\le 2F+L-L_C .
+\]
+By~\eqn{tv} on \(C\) we have \(\sum_j|h_j(B)-h_j(C)|=O(D)\). Put bars on the arithmetic averages of quantities for \(B,C\), in particular \(\bar h_j=(h_j(B)+h_j(C))/2\) and \(\bar q_j=(q_j(B)+q_j(C))/2\). The estimates just proved imply
+\[
+ \sum_j(1-\bar q_j)\bar h_j
+ \le \tfrac12\sum_{U\in\{B,C\}}(L_U-W_U)
+      +\tfrac14\sum_j|h_j(B)-h_j(C)|=O(D),
+\]
+where in the first sum \(B,C\) are counted with multiplicity. This uses~\eqn{W} and \(0\le q_j\le1\).
+
+Average the logarithmic lower bounds for \(B+SC\) and \(C+SB\), both contained in \(B+SB\). Through step \(i\) use only the entropy of the \(B\) input, taking \(a_j=1\) in the first sum and \(a_j=0\) in the second. From step \(i+1\) use identical weights in the two estimates, starting at one and decreasing in proportion to \(\bar q_j\) on the right block. Put \(M_B=\sum_{j<i}h_j(B)\). After subtracting \(\bar L\), the first \(i\) steps contribute
+\[
+ \tfrac12\Big(\sum_{j\le i}h_j(B)+\sum_{j<i}h_j(B)\Big)
+           -\sum_{j\le i}\bar h_j=\tfrac12(M_B-M_C).
+\]
+Write \(x=\sum_{j>i}\bar q_j\) and \(W'=\sum_{j>i}\bar q_j\bar h_j\). For \(x>0\) the remaining steps contribute at least
+\[
+ \sum_{j>i}\left((a_j-a_{j+1})\bar h_j+
+    \bar q_j\{\eta(a_j)+\eta(1-a_{j+1})\}\right)
+                    \ge W'/x+x/2-4/e,
+\]
+by the same summation by parts as in~\eqn{first}. Here the sum on the left ends at \(m\). When \(x=0\) we use the trivial lower bound zero. At the boundary \(a_{i+1}=1\) makes the shifted term vanish. We have \(L-W'\le (M_B+M_C)/2+O(D)\), since \(h_i(B)\le F=O(D)\). By~\eqn{tangent},
+\[
+ f(D)+t/2\ge\tfrac12(M_B-M_C)+f(D)
+                  -(M_B+M_C)/D-O(1+t).
+\]
+Rearranging yields \(M_B\ll(1+t)^2\). The chosen direction gives one of the two entropies in~\eqn{cut}.
+\end{proof}
+\section{The entropy sum on a nearly uniform mesh}\label{sec:mesh}
+Give a consecutive block of coordinates positive weights \(v_1,\ldots,v_d\) in reading order, renumbering locally. Assume
+\[
+ v_1,v_d\in\{1/2,1\},\qquad v_j=1\ (1<j<d),\qquad s=\sum v_j\asymp D.
+\]
+Put \(x_j=\sum_{k\le j}v_k,\ u_j=x_j/s,\ x_0=u_0=0\).
+Take \(a_j=1-u_{j-1}\) in the block, one before it and zero afterwards. The first sum of~\eqn{profile} is \(\sum v_j h_j/s\). In the second sum we first calculate the expression obtained by replacing each \(q_j\) in the block by 1.
+
+\begin{lemma}\label{lem:mesh}
+Under these assumptions,
+\begin{equation}\eld{mesh}
+ \sum_{j=1}^d \{\eta(1-u_{j-1})+\eta(u_j)\}
+  =s/2-\frac{T}{6s}
+           +\sum_{j\in\{1,d\}}\frac{v_j(1-v_j)T}{2s}+O(1/s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Compare \(D_b=\frac12\sum_j v_j(b(u_j)+b(u_{j-1}))\) with \(s\int_0^1 b=s/2\). Each extreme interval has error \(O(1/s)\), since \(b(x/s)=(x/s)\log s+O(1/s)\) uniformly on \(0\le x\le2\) and the linear part integrates exactly. For an interior interval, using \(b''(u)=-1/u-1/(1-u)\), the trapezoid minus the integral, scaled by \(s\), is
+\[
+ -\frac{v_j^3}{12s}\left(\frac1{x_{j-1}}+\frac1{s-x_{j-1}}\right)
+ +O\left(\frac1s\left(\frac1{(j-1)^2}+\frac1{(d-j)^2}\right)\right).
+\]
+This follows by integrating the quadratic Taylor polynomial at the left endpoint and bounding the third derivative on the interval. We have \(x_{j-1}=j-1+O(1)\) and \(s-x_{j-1}=d-j+1+O(1)\), so the two harmonic sums give
+\(D_b=s/2-(\log s)/(6s)+O(1/s)\).
+
+Let \(\psi(u)=\eta(u)-\eta(1-u)\). With weights \(v_j\) including the endpoints, the difference of the left side of~\eqn{mesh} from \(D_b\) is
+\[
+              \tfrac12\sum_j(v_j-1)(\psi(u_j)-\psi(u_{j-1})),
+\]
+since \(\psi(0)=\psi(1)=0\). All interior terms vanish. The two extreme increments are \(v_j T/s+O(1/s)\). Restoring endpoint weights 1 adds \((1-v_j)\eta(v_j/s)\) at each end. Using \(\log s=T+O(1)\) gives~\eqn{mesh}.
+\end{proof}
+
+
+\section{Localizing the endpoint errors}\label{sec:local}
+For \(0\le q\le1\) put \(\gamma(q)=q\log(e/q)\), extended continuously at zero. We strengthen the independent-input bound when the laws are supported on the nonnegative integers.
+\begin{lemma}\label{lem:zero}
+For a downset and the independent prefixes of Section~\ref{sec:first}, there is an absolute \(c_*>0\) such that
+\begin{equation}\eld{zero}
+ I_j\ge p_j\max\{c_*q_{j-1},\,h_{j-1}-\gamma(q_{j-1})\}.
+\end{equation}
+In particular \(I_j\gg p_j\min(h_{j-1},h_{j-1}^2)\).
+\end{lemma}
+\begin{proof}
+Fix the two prefixes, write \(U=X_j,V=Y_{j-1}\), let \(\pi_t=\PP(V=t)\), \(R_t=\PP(V\ge t)\), \(s_t=\PP(U+V=t)\), and put \(p=\PP(U=0)\). We claim
+\[
+       \ii(V;U+V)\ge p\sum_{t:\pi_t>0}\pi_t\log(R_t/\pi_t).
+\]
+Indeed write the mutual information as the sum over \(v,t\) of \(\pi_v(a\log(a/s_t)-a+s_t)\) with \(a=\PP(U=t-v)\), omitting zero output masses. Every term is nonnegative. For each \(t\) of positive \(\pi_t\), retaining \(v\ge t\) gives
+\[
+ p\pi_t\log(p/s_t)-p\pi_t+R_t s_t\ \ge\ p\pi_t\log(R_t/\pi_t),
+\]
+by minimization in \(s_t\). Here we used that \(a=0\) for \(v>t\).
+
+Let \(q=1-\pi_0\). Since \(R_t\) is the right endpoint of an interval of length \(\pi_t\) in a partition of \([0,1]\), we have \(\sum_{t:\pi_t>0}\pi_t\log R_t\ge\int_0^q\log u\,du=-\gamma(q)\), the term at zero contributing nothing. If \(q\le1/2\), the \(t=0\) term of the claimed sum is at least \(q/2\). Otherwise every \(\pi_t<1/2\) by downward closure. Indices with \(R_t\ge3/4\) have total mass at least \(1/4\), and on them \(\log(R_t/\pi_t)\ge\log(3/2)\) when \(\pi_t>0\). Averaging over independent prefixes and using concavity of \(\gamma\) proves~\eqn{zero}. The last assertion follows from \(\gamma(q)\le\min(1,2\sqrt q)\), by splitting at \(q=h_{j-1}^2/16\) for \(h_{j-1}\le2\).
+\end{proof}
+
+\subsection{A first pair of endpoints}
+Apply Lemma~\ref{lem:cut} with \(t=3T\). Every \(i\) with \(p_i\ge D^{-3}\) has either \(\hh(X_{<i})\) or \(\hh(X_{>i})\) at most \(C_1(1+3T)^2\) for a fixed constant \(C_1\). Call the respective cases left and right. They are disjoint for large \(D\), and all left positions precede all right positions. In fact, if a right position were at or before a left position \(i\), then \(L\le\hh(X_{<i})+h_i+\hh(X_{>i})\le O(T^2)+O(D)\).
+
+Let \(l_0\) be the last left position and \(r_0\) the first right position. Use \(0,m+1\) when the respective side is empty. A missing endpoint is never assigned positive weight. The entropy outside \([l_0,r_0]\) totals \(O(T^2)\) in either direction, since the conditional entropy of an entire block is bounded by its unconditional entropy. The same holds for its \(q\)-mass. At positions strictly between \(l_0,r_0\) we have \(p_j<D^{-3}\), hence their number is \(O(D)\) and \(\sum_{l_0<j<r_0}p_j=O(D^{-2})\) by~\eqn{rough}.
+
+We record an integrality observation for this and later meshes.
+\begin{lemma}\label{lem:integer}
+In the restricted case, give a collection of ordinary positions weight one, with the sum of their \(p_j\)'s equal to \(o(1)\). Give at most two additional positions weights in \(\{1/2,1\}\), each satisfying \(H_j=\hh(X_j)\ge100\). The sum \(s\) of the weights satisfies \(s\le D\) for large \(D\).
+\end{lemma}
+\begin{proof}
+If \(s>D=d\), then \(s\ge d+1/2\) by integrality. We have \(Q\ge s-2-o(1)\), and so \(d-Q\le2\). The second bound of~\eqn{proj} gives \(p_jH_j\le 3\log2+2c<7\) at each additional position. Thus \(Q\ge s-14/100-o(1)>d\), a contradiction.
+\end{proof}
+
+Give every position strictly between \(l_0,r_0\) weight one. Give each present endpoint weight one if \(H_j\ge100\) and zero otherwise. Assign zero elsewhere. The positive weights form a block of length \(s\asymp D\), since \(Q\asymp D\) and only \(O(T^2)\) of its mass is outside the block. Take \(a\) as in Section~\ref{sec:mesh}. By Lemma~\ref{lem:integer} we have \(s\le D\) in the restricted case. Therefore \(f(s)\ge f(D)\) in both cases, since \(R\) minimizes \(f\) on the positive reals and \(f\) decreases up to \(R\).
+
+The omitted entropy totals \(O(T^2)\). In~\eqn{mesh} the cost of restoring the true \(q\)'s is \(O(T/s)\) at the endpoints and \(O(D^{-2})\) in total at ordinary positions. Hence
+\begin{equation}\eld{prelim}
+ \cB_B(a)\ge (L-O(T^2))/s+s/2-O(T/s),\qquad
+        0\le F-\cB_B(a)=O(T^2/D).
+\end{equation}
+If the left endpoint is present, \(a_j=1\) through \(l_0\), including the case of zero weight there. By~\eqn{replace},
+\begin{equation}\eld{indbudget}
+       \sum_{j\le l_0}I_j=O(T^2/D),\qquad
+       I_{l_0+1}=O\big((T^2+h_{l_0})/D\big).
+\end{equation}
+For the second estimate extend the independent prefix by one step and use
+\(D_{l_0+1}-h_{l_0+1}\le h_{l_0}/s+b(1/s)\). The analogous estimates hold in reverse at \(r_0\).
+
+\subsection{Propagating the zero probabilities}
+Let \(l\) be the last left position and \(r\) the first right position with \(p_j\ge D^{-1/2}\), using the same conventions as before for absent endpoints. Then \(l\le l_0\) and \(r\ge r_0\). For a present left endpoint,~\eqn{zero} and~\eqn{indbudget} imply
+\[
+                 \sum_{j\le l}p_j q_{j-1}\ll T^2/D .
+\]
+Starting at \(l\) and going backwards, \(p_j\ge D^{-1/2}\) forces \(q_{j-1}\ll T^2/\sqrt D\), so \(p_{j-1}\ge D^{-1/2}\) as well. Summing now gives \(\sum_{j<l}q_j\ll T^2/\sqrt D\). Summing~\eqn{ind} over \(2\le j<l\) gives \(\sum_{j<l-1}h_j\ll T^2/\sqrt D\), as \(p_j\ge1/2\) there. For \(l>1\),~\eqn{zero} yields
+\[
+         h_{l-1}\le\gamma(q_{l-1})+I_l/p_l\ll T^3/\sqrt D .
+\]
+Repeat in reverse at \(r\). We obtain
+\begin{equation}\eld{local}
+  \hh(X_{<l})+\hh(X_{>r})\ll T^3/\sqrt D,\qquad
+                    \sum_{l<j<r}p_j\ll T^2/\sqrt D .
+\end{equation}
+For the second claim the positions \(l<j\le l_0\) and \(r_0\le j<r\) have \(p_j<D^{-1/2}\) and number \(O(T^2)\). Indeed, except for \(l_0,r_0\) themselves, their total entropy is \(O(T^2)\), and \(h_j\ge q_j\). The remaining interior positions have total \(p\)-mass \(O(D^{-2})\).
+
+\section{Completing the lower bounds}\label{sec:finish}
+For each present endpoint of \([l,r]\), let \(h^*\) denote its conditional entropy when read from its own end, i.e. \(h_l\) on the left and \(h_r^\leftarrow\) on the right. The entropy in the other order is at most \(h^*+o(1)\), by bounding it by the unconditional entropy and using~\eqn{local}. Let \(k\) denote its inner neighbor (\(l+1\) or \(r-1\)), and put \(P=Dp_k\) separately at each end. The two boundary output steps are distinct.
+
+Call an endpoint large if \(h^*\ge T/8\). Recall that \(\nu=1/256\). Reading from the end in question, we have \(I_k\ll(T^2+h^*)/D\) by~\eqn{indbudget}, since on the left either \(l<l_0\) or \(l=l_0\), and similarly on the right. Lemma~\ref{lem:zero} gives
+\begin{equation}\eld{gain}
+   P\ll
+   \begin{cases}
+       T & h^*\ge T/8,\\
+       T^2 D^{2\nu} & D^{-\nu}\le h^*<T/8 .
+   \end{cases}
+\end{equation}
+
+\subsection{Assigning endpoint weights}
+Give each interior position and each large endpoint weight one. Let \(s_0\) be their number. In the restricted case \(s_0\le D\) by~\eqn{local} and Lemma~\ref{lem:integer}. At a remaining endpoint with \(h^*\ge D^{-\nu}\) use weight \(1/2\), except when the doubling bound is imposed and \(s_0=D\). Use zero elsewhere. Thus the total weight \(s\asymp D\) satisfies \(s\le D\) in the restricted case. The positive weights form a block, and their assignment is unchanged under reversal.
+
+Let \(P_0\) be the sum of the zero probabilities at large endpoints. The total entropy omitted in either direction is \(O(D^{-\nu}+P_0)\). Only the exceptional rule at \(s_0=D\) requires explanation. There we have
+\[
+  0\le D-Q\le P_0+O(T^2/\sqrt D),\qquad
+   \sum_{\text{omitted }j}q_j\le P_0+O(T^2/\sqrt D).
+\]
+First \(D-Q\le2+o(1)\), so~\eqn{proj} gives \(P_0=O(1/T)\) at the large endpoints. At either omitted endpoint \(p_j\ge1/2\), and the same bound~\eqn{proj} yields \(H_j\ll P_0+T^2/\sqrt D\). Use~\eqn{local} outside \([l,r]\).
+
+Take the weights \(a_j\) of Section~\ref{sec:mesh} for this block. In the entropy-function terms of~\eqn{profile}, provisionally replace the \(q\) of each positive-weight endpoint by 1. Denote the result by \(B^*\). Restoring the true interior \(q_j\)'s from 1 costs \(O(D^{-\nu})\) after multiplying by \(s\). Indeed, for \(l_0<j<r_0\), we have \(\sum p_j=O(D^{-2})\). The remaining interior positions lie within \(O(T^2)\) steps of the ends of the mesh, so \(\eta(a_j)+\eta(1-a_{j+1})=O(T^3/s)\) there. Use~\eqn{local} to sum their errors.
+
+If \(m_{1/2}\) is the number of half-weight ends, the mesh estimate gives in either order
+\begin{equation}\eld{provisional}
+      sB^*\ge L+s^2/2-T/6+m_{1/2}T/16-O(1).
+\end{equation}
+Indeed a half-weight end adds \(T/8\) from~\eqn{mesh} and loses at most \(h^*/2+o(1)\le T/16+o(1)\) in the entropy sum. If \(m_{1/2}=0\), the unit mesh has entropy sum exactly \(\beta_s\), giving the sharper estimate
+\begin{equation}\eld{unitprofile}
+                  sB^*\ge L+s\beta_s-O(D^{-\nu}+P_0).
+\end{equation}
+
+\subsection{Splitting off part of the endpoint atom}
+Only one output step at each included endpoint was changed in \(B^*\), since one of its two \(\eta\)-terms vanishes. In forward order these steps are \(l+1\) on the left and \(r\) on the right. For endpoint weight \(w>0\) put \(z=w/s\). At its step let \(U\) be the inner coefficient and \(V\) the endpoint coefficient. Their respective entropies given their own prefixes are \(h_{\rm in},h_{\rm end}\) in the current order. The provisional contribution before subtracting \(L\) is at most
+\[
+             D^*=(1-z)h_{\rm in}+z h_{\rm end}+b(z).
+\]
+Measure the gain over \(D^*\) in units of \(1/s\). Write \(p\) for the endpoint zero probability. With arbitrary preceding couplings,~\eqn{improved} at \(v=z\) gives scaled gain at least
+\begin{equation}\eld{penalty}
+    -\mathcal L(sp_k,w p)\ \ge\
+     -w p\{1+\log(1+C P/(w p))\},
+\end{equation}
+using concavity and \(s\asymp D\). Here \(C\) is an absolute constant. If \(w=1/2\), monotonicity in \(p\) and~\eqn{gain} bound this loss by \(\nu T+O(\log T)\).
+
+Suppose \(w=1\), so \(h^*\ge T/8\) and \(P\ll T\). If \(p<D^{-2\nu}\),~\eqn{penalty} costs only \(O(D^{-\nu})\) in either order. Otherwise use the order starting at this endpoint. All previous weights \(a_j\) are one. We can therefore use independent prefixes without loss, and \(h_{\rm end}=h^*\). In the conditional law of \(V\), mark half of the probability at zero. Let \(\lambda=p/2\) be the unconditional probability of the mark.
+
+On the marked branch take \(V=0\). On the unmarked branch use~\eqn{improved} at \(v=z/(1-\lambda)\) with the remaining normalized law of \(V\). On both branches use the original conditional marginal of \(U\). This gives the required two marginals upon averaging. Conditioning the sum also on the mark can only decrease entropy. Independence of the prefixes makes the average contribution from \(U\) exactly \((1-z)h_{\rm in}\). The unmarked entropy of \(V\), multiplied by \(1-\lambda\), is at least \(h^*-b(\lambda)\), by the chain rule.
+
+The loss function \(\mathcal L\), averaged on the unmarked branch with its probability included and multiplied by \(s\), is bounded by \(\mathcal L(sp_k,2p)\). Indeed removing mass cannot increase the unnormalized maximum atom, \(sv\le2\), and \(\mathcal L\) is concave, homogeneous and increasing. Thus the scaled gain is at least
+\[
+ \frac{\lambda h^*-b(\lambda)}{1-\lambda}
+  +s\left((1-\lambda)b\left(\frac z{1-\lambda}\right)-b(z)\right)
+                -\mathcal L(sp_k,2p).
+\]
+The middle term is \(\log(1-\lambda)+O(1/s)\ge-p-O(1/s)\), by \(b(u)=u\log(e/u)+O(u^2)\). Use~\eqn{penalty} at this endpoint in the opposite order, where the prefixes need not be independent. The two scaled gains together are at least
+\[
+ p\bigl(h^*/2-4\log(1/p)-O(1+\log T)\bigr)-O(1/s)
+                      \ge pT/64
+\]
+for large \(D\). Here \(b(\lambda)/(1-\lambda)\le p\log(2e/p)\), the two loss terms together are at most \(3p(1+\log(1+C P/p))\), and \(\log(1/p)\le 2\nu T\). This argument uses independence only at the first included endpoint encountered in a reading order.
+
+\subsection{Recovering the integer dimension}
+Complete the couplings in both directions and average the two lower bounds on \(sF\). In each direction the second boundary step requires no independence. By~\eqn{provisional},~\eqn{penalty} and the gains just proved,
+\[
+       sF\ge L+s^2/2-T/6+m_{1/2}T/32-O(1).
+\]
+For a minimizing set, the upper construction gives \(F\le f(D)-T/(6D)+O(1/D)\). Since
+\[
+ L+s^2/2-s f(D)=\tfrac12(s-D)^2+\delta D(D-s)
+                                    \ge\tfrac12(s-D)^2,
+\]
+we first have \(s=D+O(\sqrt T)\). Hence \(sT/D=T+o(1)\), so comparison again forces \(m_{1/2}=0\) and \(s=D+O(1)\).
+
+We now have an integer \(s\) and can use~\eqn{unitprofile}. The total contribution of large endpoints in the two orders after averaging is at least \(TP_0/128-O(D^{-\nu})\), as the omitted gain for \(p<D^{-2\nu}\) is negligible. Absorbing the \(O(P_0)\) loss gives
+\begin{equation}\eld{roundlower}
+      sF\ge L+s\beta_s+TP_0/256-O(D^{-\nu}).
+\end{equation}
+By the expansion of \(\beta_s\) and \(s=D+O(1)\),
+\[
+ F\ge f(D)+\frac{(s-D)^2}{2D}
+       -\frac{\log D}{6D}-\frac{2\kappa}{D}-O(D^{-1-\nu}).
+\]
+For \(D=R\) we have \(|s-D|\ge\rho(R)\). For \(D=d\le R\), discarding the square suffices. Compression could only have decreased \(F\). Together with~\eqn{upper} and Section~\ref{sec:down}, this proves Theorems~\ref{thm:main} and~\ref{thm:dyadic}.\hfill\(\square\)
+
+\paragraph{What compression recovers.}
+If the logarithmic growth is within \(O(D^{-1-\nu})\) of the minimum in this range, the same argument gives \(P_0\ll D^{-\nu}/T\) and \((s-D)^2\le\rho(D)^2+O(D^{-\nu})\), by comparison with~\eqn{upper}. In the compressed set a proportion \(1-O(D^{-\nu})\) of the points have support exactly the same interval of \(s\) positions. Indeed~\eqn{local} bounds the exterior entropies and the interior zero probabilities. The omitted endpoints have total entropy \(O(D^{-\nu}+P_0)\), and \(q_j\le h_j\). Apply a union bound. In the restricted case \(s=d\). Proposition~\ref{prop:shape} describes conditional entropies before compression.
+
+\section{What changes at fixed doubling}\label{sec:fixed}
+We prove Theorem~\ref{thm:fixed}. Throughout this section \(K\) is fixed, \(d=\lfloor\log_2 K\rfloor\), and constants may depend on \(K\). By the upper bound~\eqn{upper} and compression, it suffices to consider downsets \(B\) with
+\[
+              |B+B|\le Kn,\qquad F\le L/d+O_K(1).
+\]
+
+\subsection{A bounded number of fibers}
+For a point \(x\), let \(N(x)\) count its positive coordinates. Downward closure gives
+\begin{equation}\eld{support}
+             \sum_{x\in B}2^{N(x)}\le |B+B|.
+\end{equation}
+Indeed the vectors \(2x-\varepsilon\), with \(\varepsilon_j\in\{0,1\}\) supported on the positive coordinates of \(x\), lie in \(B+B\) and determine \(x\) by rounding up after division by two.
+
+The number of coordinates that vary on \(B\) is \(O_K(1)\). To see this, let \(a\) be their number. The corresponding unit vectors \(e_j\) all lie in \(B\). At least half the points have \(N(x)\le\log_2(2K)\) by~\eqn{support}. Form \(x+e_j\) from these points. Each result has at most \(1+\log_2(2K)\) representations, since \(j\) must belong to its support. Hence \(an/2\le Kn(1+\log_2(2K))\).
+
+By~\eqn{support} at least a fraction \(1-K/2^{d+1}>0\) of the points satisfy \(N(x)\le d\). One common support \(I\) of size at most \(d\) therefore has \(\gg_K n\) points. Let \(C\) consist of these points. Each \(h_j(C)\le F_C\le L/d+O_K(1)\), by~\eqn{tv} and inclusion. Their sum is \(L+O_K(1)\), so for large \(n\) we have \(|I|=d\) and \(h_j(C)\ge L/d-O_K(1)\) for all \(j\in I\). There are \(\gg_K n^{1/d}\) values at each such coordinate. The disjoint-translate argument in~\eqn{proj} yields
+\begin{equation}\eld{smallp}
+              \#\{x\in B:x_j=0\}=O_K(n^{1-1/d})\quad(j\in I).
+\end{equation}
+
+Project \(B\) onto the coordinates outside \(I\), and let the number of different projections be \(m\). Translating \(C\) by one representative of each projection gives \(m\) disjoint subsets of \(B+B\), so \(m=O_K(1)\). Write \(B_z\subset\Z_{\ge0}^d\) for the fiber at projection \(z\), with size \(n_z\). In fact \(I\) consists of consecutive coordinates for all large \(n\). Reading \(C+SC\), each coordinate in \(I\cup(I+1)\) contributes at least \(L/d-O_K(1)\) by independence. Thus \(|I\cup(I+1)|\le d+1\), which proves the assertion.
+
+Apply~\eqn{select} directly to \(B\) on \(I\). The conditional entropies off \(I\) sum to at most the entropy of the projection, at most \(\log m\). We obtain
+\begin{equation}\eld{fiberbound}
+              F\ge (L-\log m)/d+\beta_d-O_K(n^{-1/d}).
+\end{equation}
+This proves the first assertion.
+
+\subsection{The first interval above a power of two}
+Order the \(m\) projections \(z_1,\ldots,z_m\) by a positive linear functional separating them. Then \(z_1=0\). If \(m\ge2\), arrange that \(n_{z_2}\) is largest among the nonzero fibers. Indeed a largest such fiber occurs at a unit vector by downward closure. Assign that vector the smallest coordinate weight and perturb the remaining weights generically. Write \(n_i=n_{z_i}\) and \(C_i=B_{z_i}\) locally. The sequence
+\[
+        2z_1,\ z_1+z_2,\ 2z_2,\ \ldots,\ z_{m-1}+z_m,\ 2z_m
+\]
+is strictly increasing under the functional. Put \(U=n^{1-1/d}\). From~\eqn{support} in each fiber and~\eqn{smallp} we have
+\[
+           \sum_i |C_i+C_i|\ge2^d n-O_K(U).
+\]
+All points with \(d\) positive coordinates in their fibers contribute \(2^d\) each. On the intervening levels we have
+\[
+       \sum_{i<m}|C_i+C_{i+1}|
+            \ge \sum_{i<m}(n_i+n_{i+1}-1)
+            =2n-n_1-n_m-(m-1)\ge n-O_K(1),
+\]
+where the same increasing-path sumset bound holds in the lexicographically ordered group \(\Z^d\). For \(K<2^d+1\) this excludes \(m\ge2\) for large \(n\). Equation~\eqn{fiberbound} then proves the lower bound in~\eqn{fixed}.
+
+Suppose \(K=2^d+1\) and \(d\ge2\). If \(m\ge2\), the same count yields
+\(|C_1+C_2|\le n_1+n_2+O_K(U)\). Let \(v=n_2/(n_1+n_2)\le1/2\). Read \(C_1+C_2\) synchronously with the coupling~\eqn{couple} at weight \(v\). Each \(C_i\) is a downset, and by~\eqn{smallp} each of its \(d\) zero probabilities is \(O_K(U/n_i)\). We obtain
+\begin{align*}
+ \log |C_1+C_2|
+ &\ge (1-v)\log n_1+v\log n_2+d b(v)
+            -O_K\left(U\left(\frac{\eta(1-v)}{n_1}+\frac{\eta(v)}{n_2}\right)\right)\\
+ &\ge \log(n_1+n_2)+(d-1)b(v)-O_K(n^{-1/d}\log(1/v)),
+\end{align*}
+where \(n_1\ge n/m\). Since \(b(v)\ge v\log(1/v)\), comparison gives \(v=O_K(n^{-1/d})\). All nonzero fibers together have size \(O_K(U)\). Restricting to \(C_1\), embedded at the original positions with zeros elsewhere, costs \(O_K(n^{-1/d})\) in the logarithm. Apply~\eqn{select} and~\eqn{smallp} there to conclude~\eqn{fixed}. The upper bound follows from~\eqn{upper}.
+
+\subsection{Fixed doubling below four}
+Now \(d=1\). Order the projections as before and consider an increasing lattice path from \((1,1)\) to \((m,m)\) with positive unit steps along the axes. The \(2m-1\) projection sums \(z_i+z_j\) on the path are distinct. Each gives at least \(n_i+n_j-1\) sums. Average uniformly over paths. The numbers of horizontal steps in successive rows form a uniform weak composition of \(m-1\) into \(m\) parts. Thus each row, and by symmetry each column, contains an expected \(1+(m-1)/m\) visited vertices. It follows that
+\[
+             |B+B|\ge (4-2/m)n-(2m-1).
+\]
+Since \(m=O_K(1)\), for sufficiently large \(n\) this forces \(m\le m_K\), including when \(K=4-2/m_K\). In the one-coordinate case \(F\ge h_j\ge L-\log m\) for \(I=\{j\}\). This gives \(|B+SB|\ge n^2/m_K\).
+
+For the upper bound put \(m=m_K\), \(n=am+r,\ 0\le r<m\), and take points \(x+y\xi\), \(0\le y<m\), \(0\le x<a+\ev{y<r}\), with \(x,y\) integers. The ordinary sum has \(2m-1\) levels. When \(r=0\) its size is \((2m-1)(2a-1)\). For \(r>0\) its size is
+\[
+        (2m-1)(2a-1)+(2r-1)+(m+r-1)\le (4-2/m)n.
+\]
+The two extra terms count levels allowing two longer inputs, and levels allowing at least one. We shall repeatedly use the following identity for planar downsets. Write \(a(C),b(C)\) for the numbers of different first and second coordinates of \(C\), respectively. At two consecutive positions,
+\begin{equation}\eld{plane}
+ |C+SD|=b(D)|C|+a(C)|D|-a(C)b(D).
+\end{equation}
+Indeed, fix the first and last coordinates of the output. In the middle one adds a column of \(C\) to a row of \(D\), both initial intervals. Summing their lengths minus one proves~\eqn{plane}. Applied to the construction, it gives the right side of~\eqn{layers}.
+
+For the reverse bound, take a minimizing downset. Then \(m=m_K\), since the construction gives \(F\le L-\log m_K+O_K(1/n)\). Moreover the entropy of the projection is at least \(L-h_j\ge\log m-O_K(1/n)\). By compactness and uniqueness of the entropy maximum, all the fibers have sizes \(n/m+o_K(n)\).
+
+Let \(Z\) be the set of projections outside position \(j\), padded with a zero there, and let \(Z_-,Z_+\) be its projections strictly to the left and right. Write \(\pi\) for deletion of positions \(j,j+1\) in the output. Each value of \(\pi(Z+SZ)\) has at least \((1/m^2+o_K(1))n^2\) sums above it, by fixing the two input fibers and varying their two free entries independently. Hence there are at most \(m\) values. Downward closure gives all combinations of \(Z_-\) and \(SZ_+\) by using inputs supported on opposite sides. Thus
+\[
+           m\le |Z_-||Z_+|\le|\pi(Z+SZ)|\le m .
+\]
+Equality gives \(Z=Z_-\times Z_+\). Only positions \(j-1,j+1\) can occur. Indeed any farther position on the left would translate the entire finite set \(Z_-\) by a nonzero vector on the left, contradicting equality. Use the unshifted input on the right for the same conclusion there. If both sizes \(u=|Z_-|,v=|Z_+|\) are at least two, then \(Z\) is a rectangle and
+\[
+ |B+B|\ge(2u-1)(2v-1)(2n/m-o_K(n))\ge(9/2-o_K(1))n,
+\]
+which is impossible. After reversal if needed, \(B\) has \(m\) rows and at least \(\lceil n/m\rceil\) columns in two consecutive positions. Now~\eqn{plane} proves~\eqn{layers}, including the case \(m=1\).
+
+\subsection{The two exceptions at five}
+Suppose \(4\le K\le5\). In a single planar fiber with side lengths \(a,b\), write \(t=a+b\). We have \(s\le t\le n+1\) and, by~\eqn{plane},
+\[
+              |B+SB|=tn-ab\ge tn-J(t)\ge H_n ,
+\]
+since \(J(t+1)-J(t)=\lfloor(t+1)/2\rfloor\). To attain \(H_n\), use \(a=\lfloor s/2\rfloor,\ b=\lceil s/2\rceil\) and remove \(r=J(s)-n<a\) points from the right end of the last row. The ordinary sum has size \((2a-1)(2b-1)-3r=4n-2s+1+r\le4n\), by counting the last two rows. This proves~\eqn{five} for \(K<5\), when only one fiber is possible.
+
+Now let \(K=5\), take a minimizing downset with \(m\ge2\), and put \(C=C_1\), \(n_0=|C|=n-c\), \(a=a(C), b=b(C)\), \(t=a+b\). We use \(c\) locally for the number of exceptional points. We know \(c=O(\sqrt n)\). In fact \(a,b\asymp\sqrt n\), by~\eqn{smallp} and \(ab\ge n_0\). If \(C_2\) has an axis of length \(w\), adding that interval to \(C\) gives at least \(n_0+(w-1)\min(a,b)\) sums. Since \(|C+C_2|\le n_0+n_2+O(\sqrt n)\), both axes of \(C_2\) have bounded length. Thus \(c=O(1)\).
+
+Project the output off \(I\cup(I+1)\). Each exceptional input has a nonzero output projection either before or after shifting. Each such nonzero projection supplies at least \(n_0\) sums by pairing with \(C\), disjoint from \(C+SC\). If \(t\ge s\), then \(t n_0-ab\ge H_n-O(\sqrt n)\), leaving no room for this. If \(t\le s-2\), then \(ab\le J(s-2)<n-c\) for large \(n\). Thus
+\[
+               t=s-1,\qquad 1\le g:=n-J(t)\le c .
+\]
+The room left beyond \(C+SC\) is at most \(n+O(\sqrt n)\). Only one nonzero projection is possible. A unit vector farther from \(I\) than a neighbor would give two different projections, one before and one after shifting. Downward closure also excludes both neighbors together, and any value exceeding one there. After reversal and reindexing, \(I=\{1,2\}\), and all exceptional points are of the form \((x,y,1)\). If two different \(y\)'s occur, adding the shifted exceptional points to \(C\) gives two disjoint translates of \(C\) at fourth coordinate one. Thus the exceptional set is exactly
+\[
+              D=\{(x,0,1):0\le x<c\}.
+\]
+
+Put \(\delta=b-a\), \(z=ab-n_0=c-g-J(\delta)\), so \(\delta,z=O(1)\). By~\eqn{support}, \(|C+C|\ge4n_0-2t+1\). Hence
+\[
+ 5n\ge |B+B|= |C+C|+n_0+b(c-1)+2c-1
+                       \ge 5n-3c-2t+b(c-1),
+\]
+which forces \(c\le5\) for large \(n\), since \(b=t/2+O(1)\). At fourth coordinate one, \(C+SD\) and \(D+SD\) give \(n_0+a(c-1)\) and \(c^2\) sums with distinct third coordinates. At fourth coordinate zero and third coordinate \(b\), \(D+SC\) gives at least \(c(a-z)\) more, by the length of the last row of \(C\). Therefore
+\begin{align*}
+ |B+SB|-H_n
+ &\ge t n_0-ab+n_0+a(c-1)+c^2+c(a-z)-H_n\\
+ &= J(\delta+1)+c\bigl(g-1+J(\delta)-\delta\bigr).
+\end{align*}
+This is nonnegative unless \(g=1\) and \(\delta\in\{1,2,3\}\). The minimum is bounded below by \(-3\) for even \(t\), and by \(-4\) for odd \(t\), since \(t\equiv\delta\bmod 2\).
+
+For attainment when \(g=1\), take \(c=5\), \(\delta=2\) for even \(t\) and \(\delta=1\) for odd \(t\). Remove the rightmost \(z=4-J(\delta)\) points of the last row of the \(a\) by \(b\) rectangle to form \(C\), and adjoin \(D\). Then \(|B+B|=5n-15+2\delta+z\le5n\). The shifted count is exact. Indeed, at first coordinate \(x<c\) and third coordinate \(1\le j<b\), the sums in \(C+SC\) fill an initial interval of length at least \(b+a-z-1\ge a\) in the second coordinate, already covering \(D+SC\) there. This proves~\eqn{five}.
+
+\subsection{The change of leading coefficient}
+Let \(5\le K\le6\). We first show that all but \(O_K(\sqrt n)\) points are in the two largest fibers. The two side lengths of every fiber are \(O_K(\sqrt n)\), by downward closure and~\eqn{smallp}. For two fibers \(C_i,C_j\) write \(b_i=b(C_i)\), \(b_j=b(C_j)\). Averaging over increasing unit-step paths in a \(b_i\) by \(b_j\) array of row pairs as before gives
+\begin{align}
+ |C_i+C_j|
+ &\ge (b_i+b_j-1)(n_i/b_i+n_j/b_j-1)\notag\\
+ &\ge (\sqrt{n_i}+\sqrt{n_j})^2-O_K(\sqrt n).\eld{pair}
+\end{align}
+Indeed each row from the first fiber is visited \((b_i+b_j-1)/b_i\) times on average, and similarly for the second.
+
+List the sizes again, this time with \(n_1\ge\cdots\ge n_m\). For every \(i,j\) there are at least \(i+j-1\) distinct sums of projections of the first \(i\) and first \(j\) fibers. Thus the \((i+j-1)\)-st largest output fiber in \(B+B\) has size at least \((\sqrt{n_i}+\sqrt{n_j})^2-O_K(\sqrt n)\) by~\eqn{pair}. For \(m\ge3\) write \(x=\sqrt{n_1},y=\sqrt{n_2},z=\sqrt{n_3}\). Apart from an error \(O_K(\sqrt n)\), the first five output fibers together have size at least
+\begin{align*}
+  4x^2+(x+y)^2+\max(4y^2,(x+z)^2)&+(y+z)^2+4z^2\\
+                         &\ge 6(x^2+y^2+z^2)+2z^2 .
+\end{align*}
+If \(x+z\le2y\), the excess over \(6(x^2+y^2+z^2)\) is \(2y(x+z)-x^2-z^2\ge2xz\). Otherwise it is \(2(xy+xz+yz-2y^2)\ge2z^2\). For \(i\ge4\) use \((i-1,i)\) and \((i,i)\) to add at least \(8n_i-O_K(\sqrt n)\). Since \(m=O_K(1)\), we have \(6n+2\sum_{i\ge3}n_i\le Kn+O_K(\sqrt n)\) when \(m\ge3\). This proves the assertion and even excludes \(m\ge3\) if \(K<6\).
+
+If \(m=1\), the planar bound suffices. Otherwise keep \(C=C_1\) and \(D=C_2\), where the latter lies over a unit vector, choosing ties accordingly. Put
+\[
+ N=n_1+n_2=n-O_K(\sqrt n),\qquad q=n_2/N,\qquad
+ a=a(C),\quad b=b(C),\quad y=b(D)/b .
+\]
+Reverse the coordinates before defining the side lengths if needed, so that the shifted unit vector is outside \(I\cup(I+1)\). The sets \(C+SC\) and \(C+SD\), with their distinct output projections restored, are disjoint. By~\eqn{plane} and \(ab\ge n_1\),
+\begin{align*}
+ |B+SB| &\ge aN+n_1 b(1+y)-O_K(n)\\
+        &\ge 2(1-q)\sqrt{1+y}\,n^{3/2}-O_K(n).
+\end{align*}
+The two self-sums and the first line of~\eqn{pair} for the mixed sum imply
+\begin{equation}\eld{theta}
+          (1-q)y+q/y\le \theta+O_K(n^{-1/2}).
+\end{equation}
+For \(\theta<1\), \(y\) is bounded away from one since \(0<y\le1\). Solving for \(q\) gives
+\[
+       (1-q)\sqrt{1+y}\ge
+        \frac{1-\theta y}{(1-y)\sqrt{1+y}}-O_K(n^{-1/2}).
+\]
+
+At \(\theta=1\) the error in~\eqn{theta} needs care. The inequality with an \(O(n^{-1/2})\) error alone can allow \(1-y\) of order \(n^{-1/4}\) at \(q=1/2\). Instead, use that \(D\subseteq C\), whence \(b(D)a\ge n_2\). Thus \(a b(1+y)\ge n_1+n_2=N\). Directly in the first line of the shifted bound, the arithmetic--geometric mean inequality gives \(2\sqrt{n_1}N-O_K(n)\ge\sqrt{2}\,n^{3/2}-O_K(n)\), as required.
+
+The derivative of the function in~\eqn{six} has the sign of \(1-2\theta+(3-\theta)y-\theta y^2\). For \(\theta\le1/2\) use one planar fiber. For \(1/2<\theta<1\) there is a unique minimizing \(y\) in \((0,\theta)\). Set \(\theta'=\theta-D_0/\sqrt n\), with a sufficiently large fixed \(D_0\) depending on \(K\), and put
+\[
+       q=\frac{y(\theta'-y)}{1-y^2},\qquad
+       a=(1-q)\sqrt{n(1+y)},\quad b=(1-q)n/a,\quad
+       v=yb,\quad u=qn/v .
+\]
+Take rectangles of side lengths \(a,b\) and \(u,v\) at third coordinate zero and one, rounding lengths up. We have \(u/a=(\theta'-y)/(1-\theta'y)<1\). The ordinary sum has size
+\[
+      4n+(a+u)(b+v)+O_K(\sqrt n)=(5+\theta')n+O_K(\sqrt n)\le Kn .
+\]
+The error is uniform for \(\theta'\) near \(\theta\). In the shifted sum the last coordinate specifies the second input's layer. For each layer the smaller rectangle in the first input can add at most one extra slice in the third coordinate, costing \(O_K(n)\). Thus~\eqn{plane} gives \(2\Phi(\theta)n^{3/2}+O_K(n)\). Delete surplus points.
+
+For \(K=6\) take two equal rectangles with \(b=\lfloor\sqrt{n/2}\rfloor\), \(a=\lceil n/(2b)\rceil\). Since \(0\le2ab-n<2b\le a+b\), the ordinary sum has size \(3(2a-1)(2b-1)\le6n\). The shifted sum has size \(2a(a+b-1)(b+1)=\sqrt2\,n^{3/2}+O(n)\) before deletion. This completes Theorem~\ref{thm:fixed}.\hfill\(\square\)
+
+\subsection{The least product in the presence of a collision}\label{sub:gap}
+We finish Theorem~\ref{thm:bloom}. For integers \(z\ge0\) let
+\[
+ T(h)=h(h+1)/2,\qquad
+ V(z)=\min\left\{\sum_i h_i:\ \sum_i T(h_i)=z,\ h_i\in\Z_{>0}\right\},
+\]
+with \(V(0)=0\). The largest triangular number at most \(z\), followed by ones, shows \(V(z)=O(\sqrt z)\). Use \(s=\lceil2\sqrt n\rceil\) as before, and let
+\[
+ \mathcal Z_n=\{ab-n:a,b\in\Z_{>0},\ a+b=s,\ ab\ge n\}.
+\]
+Choose \(z_*\) to be the largest minimizer of \(V\) on \(\mathcal Z_n\). We claim that for all sufficiently large \(n\),
+\begin{equation}\eld{collision}
+ \min_{\substack{|A|=n\\|A+\xi A|<n^2}} EF
+ =\log\left(4-\frac{2s-1-V(z_*)}{n}\right)
+     \log\left(s-1-\frac{z_*}{n}\right).
+\end{equation}
+
+\paragraph{Reduction to two coordinates.}
+The balanced rectangle with a shortened last row used to prove~\eqn{five} has collisions for large \(n\) and gives \(EF\le(\log2)L+2(\log2)^2+o(1)\). A minimizing set with a collision remains a minimizer after compression. We show that every such compressed minimizer is eventually planar. Write \(\ell=\log2\). The synchronous bound \(L-W\le E+2cQ\) with \(c=1+\log3\) and~\eqn{first} give
+\[
+ \frac{EF}{\ell}-L\ge
+ (E/\ell-Q)(F-\ell)+Q^2/2-(2c+4/e+\ell)Q .
+\]
+Since \(Q\le E/\ell\) and \(F\ge R-O(1)\), first \(Q\) and then \(E\) are bounded. On a subsequence let \(E\to E_*\ge\ell\), using \(|B+B|\ge2n-1\). Take \(d=\lfloor E_*/\ell\rfloor\) and a fixed \(e^{E_*}<K<2^{d+1}\). Theorem~\ref{thm:fixed} gives \(F\ge L/d-O_K(1)\). Hence \(E_*=d\ell\) and \(F=L/d+o(L)\). For \(d=1\), eventually \(K\) can be taken below 3 and~\eqn{layers} excludes any collision.
+
+For \(d\ge2\), apply the common support argument of this section with \(K=2^d+1/2\). On \(\gg_K n\) points supported on the same at most \(d\) positions, each conditional entropy is at most \(L/d+o(L)\), and their sum is \(L+O_K(1)\). Thus there are \(d\) positions, each taking at least \(n^{1/d-o(1)}\) values. In the full set the disjoint translates used for~\eqn{proj} give \(p_j\le n^{-1/d+o(1)}\) at each of these positions. Therefore~\eqn{support} yields \(E\ge d\ell-O(n^{-1/d+o(1)})\). By~\eqn{fixed},
+\[
+ EF-\ell L\ge d\ell\beta_d-o(1)
+               \ge 2\ell^2\lfloor d^2/4\rfloor-o(1),
+\]
+using \(b(u)\ge2\ell\min(u,1-u)\) by concavity. This forces \(d=2\), and the estimate for \(E\) now gives \(F\le L/2+O(1)\). The one-fiber conclusion for \(K=9/2\) gives a downset on two consecutive coordinates. This argument applies to a subsequence of any proposed infinite sequence of exceptions.
+
+\paragraph{Choosing the rectangle and its missing corner.}
+With side lengths \(a,b\) and \(t=a+b\), we have \(s\le t\le n+1\) and \(tn-ab=O(n^{3/2})\), so \(t=O(\sqrt n)\). By~\eqn{support} and~\eqn{plane},
+\[
+      EF\ge P(t):=\log(4-(2t-1)/n)\log(t-J(t)/n).
+\]
+On this range the forward differences of \(P\) are \(\gg n^{-1/2}\), since the second factor increases by \(\gg n^{-1/2}\), and the first loses only \(O(1/n)\).
+
+At \(t=s\) put \(z=ab-n\). We have \(z<\min(a,b)\), since removing the shorter side would leave at most \(J(s-1)<n\) cells. Among the downsets with these parameters the smallest ordinary sum has size
+\begin{equation}\eld{missing}
+        (2a-1)(2b-1)-4z+V(z)=4n-2s+1+V(z).
+\end{equation}
+To see this, reflect the rectangle in its center. The reflected set is upward closed within the rectangle. Extend it to an upper set \(U\) in the nonnegative quadrant by adjoining everything outside. Its complement has size \(z\). Both axis intercepts are at most \(z\). The missing points of the doubled rectangle are exactly the complement of \(U+U\). Indeed, at height \(j\le 2b-2\) the first occupied horizontal position is the minimum of \(d_i+d_{j-i}\), where \(d_i\) counts missing points in row \(i\). One can require both indices to be at most \(b-1\), since \(d_i=0\) from \(b-1\) on and the sequence decreases. All positions from that minimum to \(2a-2\) occur, and outside the rectangle no point of the quadrant is missing from \(U+U\). Conversely every upper set of colength \(z\) works. Proposition~\ref{prop:corner} in Appendix~\ref{app:corner} gives the maximum missing count \(4z-V(z)\).
+
+Taking \(ab=J(s)\) gives \(EF=P(s)+O(Ln^{-3/4})\) by~\eqn{missing}. Hence \(t=s\) for every minimizer. Across \(\mathcal Z_n\), the second logarithm in~\eqn{collision} varies by \(O(1/n)\), whereas increasing \(V\) by one increases the first logarithm by \(\gg1/n\), multiplied by \(F\asymp L\). Thus we must minimize \(V\), then maximize \(z\), proving~\eqn{collision}. Since \(s=2\sqrt n+O(1)\), \(z_*=O(\sqrt n)\) and \(V(z_*)=O(n^{1/4})\), expansion gives the stated asymptotic.
+
+In the absence of a collision, \(EF=EL\ge\log(2-1/n)L\), with equality on an interval. This proves the remaining assertions of Theorem~\ref{thm:bloom}.\hfill\(\square\)
+
+\section{Several simultaneous dilates}\label{sec:multi}
+Here the field may also have prime characteristic \(p\). For \(k\ge2\), suppose \(\xi_1,\ldots,\xi_k\) are algebraically independent over the prime field. Put \(F_j=\log(|A+\xi_j A|/n)\) and retain \(E,L\) as before. We bound the \(k\) separate growth factors. Bloom~\cite[Theorem 4]{Bloom} proves a product bound for two algebraically independent multipliers in a Laurent series field over \(\mathbb F_p\).
+
+\begin{theorem}\label{thm:multi}
+In characteristic zero, for \(C_0=3\),
+\begin{equation}\eld{mulchar0}
+       E\prod_{j=1}^k F_j\ge(\log2)\,(L-C_0 E)_+^k.
+\end{equation}
+The coefficient \(\log2\) in the product bound is optimal. In characteristic \(p>0\), for some \(C_p>0\),
+\begin{equation}\eld{mulcharp}
+           \prod_{j=1}^k F_j\ge(\log p)\,(L-C_p\min_j F_j)_+^{k-1}.
+\end{equation}
+For fixed \(p,k\), as \(n\to\infty\),
+\begin{equation}\eld{maxp}
+        \min_{|A|=n}\max_j F_j
+       =(\log p)^{1/k} L^{1-1/k}+O_{p,k}(L^{1-2/k}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the polynomial model with \(k\) indeterminates over \(\Z\) or \(\mathbb F_p\), separating the finitely many blocks in the first direction with a spare layer between them. Read the coefficients in lexicographic order on their indices \(\alpha\in\Z^k\), padding by zeros. All entropy profiles have finite support. This order is preserved by every shift. In particular, applying~\eqn{tv} along direction \(j\) gives
+\[
+ F_j\ge \tfrac12\sum_\alpha|h_\alpha-h_{\alpha-e_j}|
+         \ge\sum_{\pi_j\alpha} m_j(\pi_j\alpha),
+ \qquad m_j(y)=\max_{\pi_j\alpha=y}h_\alpha,
+\]
+where \(\pi_j\) deletes coordinate \(j\) and the last sum is over distinct projections. The last inequality follows separately on each line.
+
+With \(r=k/(k-1)\), the discrete Loomis--Whitney inequality gives
+\begin{equation}\eld{LW}
+               \left(\sum_\alpha h_\alpha^r\right)^{k-1}
+                                \le\prod_j F_j.
+\end{equation}
+For a short proof set \(Z=\sum_\alpha h_\alpha^r\), and give \(U\) law \(h_\alpha^r/Z\). By the chain rule \(\sum_j\hh(\pi_j U)\ge(k-1)\hh(U)\), since each coordinate appears \(k-1\) times with at most its original conditioning. The log-sum inequality yields
+\[
+       \log F_j\ge \hh(\pi_j U)+\E\log m_j(\pi_j U)
+                      \ge\hh(\pi_j U)+\E\log h_U .
+\]
+Summing and using \(\hh(U)=\log Z-r\E\log h_U\) proves~\eqn{LW}.
+
+In characteristic zero we may first compress in decreasing lexicographic order as in Section~\ref{sec:down}. Every shift preserves the order, so the same compression decreases or preserves all the sumset sizes. Apply the preceding argument to these compressed profiles. The synchronous estimates give \(Q\le E/\log 2\) and \(W\ge L-3E\). By H\"older's inequality,
+\[
+       W^k\le Q\left(\sum_\alpha h_\alpha^r\right)^{k-1}.
+\]
+This proves the product bound. Intervals \(\{0,\ldots,n-1\}\) have \(E\to\log 2\) and every \(F_j=L\), proving optimality.
+
+In either characteristic we have \(E\le4\min_jF_j\). Indeed \(|A-A|\le |A+\xi_jA|^2/n\) by Ruzsa's triangle inequality, and \(|A+A|\le|A-A|^2/n\) by the Pl\"unnecke--Ruzsa inequality. For the latter one can take a nonempty \(X\subseteq A\) minimizing \(|X-A|/|X|\) and use \(|A+A|\le|X-A-A|\le |X-A|^2/|X|\) by~\cite[Proposition 2.1]{Petridis}.
+
+For characteristic \(p\), let \(\lambda=\log p\). We use the conditional entropy sumset inequality of Guruswami and Velingker~\cite[Theorem 1]{GV}. For two independent copies \((X,Y),(X',Y')\) with \(X\in\mathbb F_p\) and \(h=\hh(X\mid Y)\), in natural units it states
+\[
+           \hh(X+X'\mid Y,Y')-h\ge\alpha_p h(1-h/\lambda)
+\]
+for some \(\alpha_p>0\). Apply this at each coefficient with the prefix as \(Y\), reading the ordinary sum synchronously with independent inputs. The chain rule gives
+\[
+      \sum_\alpha h_\alpha(1-h_\alpha/\lambda)
+                  \le E/\alpha_p\le (4/\alpha_p)\min_j F_j.
+\]
+Since \(0\le h_\alpha\le\lambda\) and \(r-1\le1\), one has
+\(\sum h_\alpha^r\ge \lambda^{r-1}\sum h_\alpha(h_\alpha/\lambda)\).
+Now~\eqn{LW} gives~\eqn{mulcharp}, with \(C_p=4/\alpha_p\).
+
+For the upper bound in~\eqn{maxp} take \(m=\lceil L/\lambda\rceil\) coefficient positions forming a downset in a cube of side \(a=\lceil m^{1/k}\rceil\), for instance a lexicographic initial segment. Allow all \(p\) values at each position and select any \(n\) resulting polynomials. A shift adds one position on each nonempty line, at most \(a^{k-1}\) in total. Thus
+\[
+    \max_j F_j\le\lambda (m+a^{k-1})-L
+                 \le\lambda^{1/k}L^{1-1/k}+O_{p,k}(L^{1-2/k}).
+\]
+Apply~\eqn{mulcharp} to a minimizing set with this upper bound to obtain the matching lower bound by expanding \((L-O_{p,k}(L^{1-1/k}))^{1-1/k}\).
+\end{proof}
+
+\paragraph{An elementary verification of the prime-field input.}
+For completeness we give a short proof of the estimate from~\cite{GV} with a nonoptimal constant. For two probability measures \(\mu,\nu\) on \(\mathbb F_p\), strong concavity of \(\eta\), since \(\eta''(x)\le-1\), gives
+\[
+ \hh(\mu*\nu)-\hh(\mu)
+  \ge\tfrac14\sum_{a,b}\nu(a)\nu(b)\|\tau_a\mu-\tau_b\mu\|_2^2
+  \ge\frac{q(\nu)}{4p^3}(\lambda-\hh(\mu)),
+\]
+where \(\tau_a\) denotes translation and the norm uses counting measure. Indeed for \(a\ne b\), each translation is a product of at most \(p\) translations by \(a-b\). Averaging and telescoping gives \(\|\mu-\mathbf u\|_2\le p\|\tau_a\mu-\tau_b\mu\|_2\) for the uniform law \(\mathbf u\), while \(\lambda-\hh(\mu)\le p\|\mu-\mathbf u\|_2^2\) by \(\log x\le x-1\). Also \(1-\sum\nu(a)^2\ge q(\nu)\).
+
+Average over two independent conditional laws, writing \(q\) for the mean of \(q(\nu)\) and \(e\) for the mean entropy gain. Thus \(e\ge q(\lambda-h)/(4p^3)\). The flag argument of Lemma~\ref{lem:mode} holds in every abelian group, giving \(h\le e+(\lambda+2c)q\). Combining yields \(h(1-h/\lambda)\le(1+4p^3(1+2c/\lambda))e\).
+
+\section{Sharp constants for several dilates}\label{sec:many}
+Keep the algebraic independence assumption of Section~\ref{sec:multi}. There are two distinct ways of combining the dilates. Fix weights \(w_0\ge0,\ w_1,\ldots,w_k>0\), and set
+\[
+ \Phi_{\rm box}=w_0E+\sum_{j=1}^k w_jF_j,\qquad
+ \Phi_{\rm sim}=\log\frac{|A+\xi_1A+\cdots+\xi_kA|}{n}.
+\]
+The subscripts refer to a box and a simplex in the space of monomial exponents. The first expression combines the logarithmic growth factors of separate sums. The second measures the growth of a single sum with \(k+1\) inputs.
+
+\begin{theorem}\label{thm:many}
+For fixed \(k\ge2\) let \(V,C\) carry the same subscript as \(\Phi\), with
+\[
+ \begin{aligned}
+ V_{\rm box}&=\prod_{j=1}^k w_j,&
+ C_{\rm box}&=V_{\rm box}\left(w_0\log2+\tfrac12\sum_{j=1}^k w_j\right),\\
+ V_{\rm sim}&=1/k!,&
+ C_{\rm sim}&=\frac1{k!}\sum_{i=2}^{k+1}\frac1i.
+ \end{aligned}
+\]
+In characteristic zero,
+\begin{equation}\eld{sharpzero}
+ \min_{|A|=n}\Phi=(k+1)C^{1/(k+1)}L^{k/(k+1)}
+                               +O_{k,w}(L^{(k-1)/(k+1)}).
+\end{equation}
+In particular,
+\begin{equation}\eld{maximum}
+ \min_{|A|=n}\max_j F_j
+     =\frac{k+1}{k}\left(\frac k2\right)^{1/(k+1)}
+         L^{k/(k+1)}+O_k(L^{(k-1)/(k+1)}).
+\end{equation}
+In characteristic \(p>0\),
+\begin{equation}\eld{sharpp}
+ \min_{|A|=n}\Phi=k(V\log p)^{1/k}L^{1-1/k}+O_{p,k,w}(L^{1-2/k}).
+\end{equation}
+\end{theorem}
+For example, in characteristic zero with \(k=2\), the leading constants on the scale \(L^{2/3}\) are \(3/2\) for \(\max(F_1,F_2)\) and \(3(5/12)^{1/3}\) for the logarithmic growth of \(A+\xi_1A+\xi_2A\).
+
+\subsection{Admissible weights on the lattice}
+The two domains and their entropy functions are
+\begin{align*}
+ \Omega_{\rm box}&=\prod_{j=1}^k[0,w_j],&
+ B_{\rm box}(u)&=w_0\log2+\sum_{j=1}^k w_j b(u_j/w_j),\\
+ \Omega_{\rm sim}&=\{u\ge0:\textstyle\sum_{j=1}^k u_j\le1\},&
+ B_{\rm sim}(u)&=\eta(1-\textstyle\sum_{j=1}^k u_j)+\sum_{j=1}^k\eta(u_j).
+\end{align*}
+Write \(\Omega,B\) for the chosen pair in this section. Thus \(V=|\Omega|\) is its volume and \(C=\int_\Omega B(u)\,du\). For the simplex, each of the \(k+1\) barycentric coordinates under normalized volume has density \(k(1-t)^{k-1}\) on \([0,1]\). Integrating \(\eta(t)\) against this density gives \(\big(\sum_{i=2}^{k+1}i^{-1}\big)/(k+1)\), by differentiating the beta integral.
+
+For every lattice point \(\beta\) choose \(a(\beta)\in\Omega\). Define
+\[
+ \Delta a(\alpha)=\sum_{j=1}^k\big(a_j(\alpha+e_j)-a_j(\alpha)\big).
+\]
+In characteristic zero we claim that
+\begin{equation}\eld{lattice}
+ \Phi\ge\sum_\alpha\{h_\alpha\Delta a(\alpha)+q_\alpha J_\alpha(a)\},
+\end{equation}
+where the two choices for \(J_\alpha\) are
+\begin{align*}
+ J_{\alpha,{\rm box}}&=w_0\log2+\sum_{j=1}^k w_j\left\{
+  \eta\left(1-\frac{a_j(\alpha)}{w_j}\right)+
+  \eta\left(\frac{a_j(\alpha+e_j)}{w_j}\right)\right\},\\
+ J_{\alpha,{\rm sim}}&=\eta\left(1-\sum_{j=1}^k a_j(\alpha)\right)
+                         +\sum_{j=1}^k\eta(a_j(\alpha+e_j)).
+\end{align*}
+In characteristic \(p\) the inequality holds with the \(J_\alpha\) term omitted.
+
+For the box, apply~\eqn{profile} with weight \(a_j(\beta)/w_j\) on the shifted input at output \(\beta\), and use~\eqn{Q} for \(E\). For the simplex put \(e_0=0\), \(a_0=1-\sum_{j=1}^k a_j\). At output \(\beta\) give the input from \(\beta-e_i\) weight \(a_i(\beta)\) for \(0\le i\le k\). For independent inputs in either characteristic the entropy of the sum is at least the maximum input entropy, hence at least the weighted average. Summing these averages and subtracting \(L\) gives the \(\Delta a\) term.
+
+To obtain the additional term for the simplex in characteristic zero, the many-input form of~\eqn{couple} is
+\[
+ \hh\left(\sum_i U_i\right)\ge
+        \sum_i\{a_i\hh(U_i)+q(U_i)\eta(a_i)\},\qquad
+                 a_i\ge0,\quad \sum_i a_i=1,
+\]
+for a suitable coupling of the prescribed integer laws. Indeed, use the same maximizing coupling and finite linear programming duality as in Lemma~\ref{lem:couple}, with one potential for each of the \(k+1\) inputs. For positive weights normalize the exponentials \(\exp(\alpha^{(i)}/a_i)\) to a common maximum \(M\) by adding constants of sum zero to the potentials. A sum of \(k+1\) nonempty sets of integers has size at least the sum of their sizes minus \(k\). Thus the concatenated exponentials have sum at most \(1+kM\). Multiplying one maximum in each list by \(a_i\) reduces the sum by \(kM\). Apply the log-sum inequality to the concatenated laws with masses \(a_i\), and pass to zero weights by continuity. Using this coupling successively on the conditional laws proves~\eqn{lattice}. All inputs are read in the same translation-invariant order.
+
+\subsection{A triangular choice of weights}
+We give the details of the transport step. The underlying construction is the successive conditional quantile map of Knothe and Rosenblatt~\cite{Knothe,Rosenblatt}. The feature needed here is that the two faces perpendicular to each axis give compatible weights at consecutive lattice points.
+
+\begin{lemma}\label{lem:transport}
+Let \(\Omega\) be either domain above and let \(\rho\) be a continuous probability density on it, positive in its interior. Let \(g_\alpha\ge0\) have finite support on \(\Z^k\) with \(G=\sum_\alpha g_\alpha>0\). There are admissible \(a(\alpha)\) and, at every \(\alpha\) with \(g_\alpha>0\), random \(u\in\Omega\) and \(d_1,\ldots,d_k>0\) such that
+\begin{equation}\eld{transport}
+ \prod_j d_j=\frac{g_\alpha}{G\rho(u)},\qquad
+ \Delta a(\alpha)=\E\sum_j d_j,\qquad
+ J_\alpha(a)\ge\E B(u)-\Delta a(\alpha).
+\end{equation}
+The first identity holds almost surely. The expectations are local to the given lattice point.
+\end{lemma}
+\begin{proof}
+Take a finite integer rectangle containing the support and all its shifts by \(e_j\). First give every site of this rectangle positive mass \(g_\alpha\). Use the probabilities \(g_\alpha/G\) to define a random index \(\Gamma\). At a fixed site \(\alpha\), choose independent uniform \(t_1,\ldots,t_k\) on \((0,1)\). Write \(P_j(s)=\PP(\Gamma_j=s\mid\Gamma_{<j}=\alpha_{<j})\). Recursively choose \(u_j\) by the equation
+\[
+   \int_0^{u_j}\rho_j(y\mid u_{<j})\,dy
+           =\sum_{s<\alpha_j}P_j(s)+t_jP_j(\alpha_j),
+\]
+where \(\rho_j\) is the \(j\)-th conditional density under \(\rho\). Its support is an interval starting at zero. The derivative \(d_j=\partial u_j/\partial t_j\) equals \(P_j(\alpha_j)/\rho_j(u_j\mid u_{<j})\). Multiplying proves the first identity.
+
+Let \(u_j^-,u_j^+\) be the endpoints obtained at \(t_j=0,1\), with earlier \(t_i\)'s fixed. Then \(\int_0^1 d_j\,dt_j=u_j^+-u_j^-\) by one-dimensional substitution, also when a density vanishes at an endpoint. Set \(a_j(\alpha)=\E u_j^-\). This vector lies in \(\Omega\), since \(0\le u_j^-\le u_j\) simultaneously for all \(j\) and both domains are convex and downward closed. The next site's lower endpoint in direction \(j\) is exactly the present upper endpoint, since all earlier coordinates and their conditional quantiles agree. Thus \(a_j(\alpha+e_j)=\E u_j^+\), giving the second identity. We only require these identities at sites whose neighbors in every positive coordinate direction lie in the rectangle.
+
+For \(0\le x\le y\le1\), one has \(\eta(y)\ge\eta(x)-(y-x)\). By concavity we can bound \(J_\alpha\) from below by putting the random endpoints inside each entropy function and taking expectations. Relative to the arguments of \(B(u)\), all the arguments then increase. For the box, the two increases in direction \(j\) sum to \((u_j^+-u_j^-)/w_j\) before multiplication by \(w_j\). For the simplex the total increase is \(\sum_j(u_j^+-u_j^-)\). This proves the last inequality.
+
+For zero masses, add \(\eps>0\) at every site of the rectangle and pass to a convergent subsequence of the finitely many weights as \(\eps\to0\). At each original positive site all its prefix masses are positive. The conditional probabilities converge, and the quantiles and their endpoints converge almost surely by the explicit construction. The limiting \(d_j\)'s are defined by the derivative formula for the original masses. Integration in \(t_j\) again gives the difference of endpoints, so no convergence of derivatives under an integral is required. Extend the weights by zero elsewhere.
+\end{proof}
+
+\subsection{Lower bounds}
+In characteristic zero put
+\[
+       g_\alpha=(h_\alpha-q_\alpha)q_\alpha^{1/k},\qquad
+                  G=\sum_\alpha g_\alpha,\qquad \rho(u)=B(u)/C .
+\]
+Here \(h_\alpha>0\) is equivalent to \(q_\alpha>0\), in which case \(h_\alpha\ge-\log(1-q_\alpha)>q_\alpha\). Thus the supports of \(h\) and \(g\) agree. By the synchronous estimate in Section~\ref{sec:first},
+\[
+             L\ge G\ge W-Q\ge L-O(E).
+\]
+By~\eqn{lattice} and~\eqn{transport} the contribution at a positive site is at least the expectation of
+\[
+ (h_\alpha-q_\alpha)\sum_j d_j+q_\alpha B(u)
+ \ \ge\ (k+1)\big((h_\alpha-q_\alpha)^k q_\alpha B(u)
+                  \textstyle\prod_j d_j\big)^{1/(k+1)}
+ \ =\ (k+1)(C/G)^{1/(k+1)}g_\alpha.
+\]
+Summing yields \(\Phi\ge(k+1)C^{1/(k+1)}G^{k/(k+1)}\).
+
+In characteristic \(p\) take \(g_\alpha=h_\alpha^{k/(k-1)}\), \(G=\sum g_\alpha\) and \(\rho=1/V\). Now \(h_\alpha\sum d_j\ge k(V/G)^{1/k}g_\alpha\), so that
+\[
+      \Phi\ge kV^{1/k}G^{1-1/k},\qquad
+      G\ge(\log p)^{1/(k-1)}(L-O_p(E)),
+\]
+using the conditional entropy bound in the proof of Theorem~\ref{thm:multi}.
+
+In both cases \(E\le4\min_j F_j\ll_w \Phi\), since the single sum contains translates of each separate sum. At a minimizer use the upper bounds below and expand the powers of \(L-O(\Phi)\). This proves the lower bounds in~\eqn{sharpzero} and~\eqn{sharpp}. Averaging the \(F_j\)'s, that is, using \(w_0=0,\ w_j=1\) and dividing by \(k\), gives the lower bound in~\eqn{maximum}.
+
+\subsection{Integer coefficient boxes}
+We give the upper bounds in characteristic zero. Let \(t=(L/C)^{1/(k+1)}\). For a finite set of exponents \(\mathcal S\) of size \(N\) choose positive integers \(b_\alpha\) and put
+\[
+            \log\sigma=\frac{L-\sum_{\alpha\in\mathcal S}\log b_\alpha}{N}.
+\]
+At position \(\alpha\) allow an interval of \(\lceil\sigma b_\alpha\rceil\) consecutive integers starting at zero. Take any \(n\) polynomials in this box, evaluated at \((\xi_1,\ldots,\xi_k)\). In the estimates below we use the unrounded lengths \(\sigma b_\alpha\). Replacing them by the ceilings costs at most \(O_k(N/\sigma)\) in each logarithmic upper bound, since each output factor is a sum of lengths and there are at most \((k+1)N\) factors. We choose the dimensions a little below \(t\) to make \(\sigma\ge t^2\).
+
+For the separate sums let \(s=t-M\log t\) with \(M\) a sufficiently large fixed constant. Take \(m_j=\lfloor w_j s\rfloor\) and set
+\[
+ \mathcal S=\prod_j\{0,\ldots,m_j-1\},\quad N=\prod_jm_j,\qquad
+ b_\alpha=\prod_j\binom{m_j-1}{\alpha_j}.
+\]
+By~\eqn{stirling}, \(\sum\log b_\alpha=N\sum_j(\log P_{m_j})/m_j \le C s^{k+1}+O_{k,w}(s^k)\). This gives the required bound on \(\sigma\). Applying~\eqn{binom} on each line in direction \(j\) yields
+\[
+ E\le N\log2+O_k(N/\sigma),\qquad
+ F_j\le L/m_j+(N/m_j)\beta_{m_j}+O_k(N/\sigma).
+\]
+Since \(\beta_{m_j}\le m_j/2\), the weighted sum is at most
+\[
+       kL/s+C s^k+O_{k,w}(t^{k-1}).
+\]
+Indeed, replacing \(m_j\) by \(w_j s\) in the reciprocals costs \(O_{k,w}(L/t^2)\), and replacing \(N\) by \(V s^k\) costs \(O_{k,w}(t^{k-1})\). The function \(kL/s+C s^k\) has derivative zero at \(t\), so replacing \(s\) by \(t\) costs only \(O_{k,w}(t^{k-2}\log^2 t)\). This proves~\eqn{sharpzero} for the box. With \(w_0=0,\ w_j=1\) the separate upper bounds are identical, proving~\eqn{maximum}.
+
+For the single sum take \(m=\lfloor t-M\log t\rfloor\) and use
+\[
+  \mathcal S_m=\{\alpha\in\Z_{\ge0}^k:|\alpha|_1\le m\},\qquad
+  b_\alpha^{(m)}=\frac{m!}{(m-|\alpha|_1)!\prod_j\alpha_j!}.
+\]
+Here \(N=\binom{m+k}{k}\). Put \(B=B_{\rm sim}\), \(C=C_{\rm sim}\). For integers \(a\ge1\),
+\begin{equation}\eld{simplexsum}
+           \sum_{\alpha\in\mathcal S_a} B(\alpha/a)=Ca^k+O_k(a^{k-1}).
+\end{equation}
+Indeed by symmetry the left side equals \((k+1)\sum_{i=0}^a \binom{a-i+k-1}{k-1}\eta(i/a)\). Expand the binomial coefficient as a polynomial in \(a-i\) and use the bounded variation of \((1-x)^{k-1}\eta(x)\) on \([0,1]\). Since \(\log b_\alpha^{(m)}\le m B(\alpha/m)\) by the multinomial theorem, again \(\sigma\ge t^2\) for \(M\) sufficiently large.
+
+At output \(\beta\in\mathcal S_{m+1}\), the sum of the incoming lengths is \(\sigma b_\beta^{(m+1)}\) by Pascal's identity. The proportions are the \(k+1\) barycentric coordinates of \(\beta/(m+1)\). In the logarithmic expansion the total weight on each input \(\alpha\) over its \(k+1\) outputs is \(1+k/(m+1)\). Indeed the numerators are \(\alpha_j+1\) for \(1\le j\le k\) and \(m-|\alpha|_1+1\). Thus~\eqn{simplexsum} gives
+\[
+     \Phi_{\rm sim}\le kL/(m+1)+C(m+1)^k+O_k(t^{k-1}).
+\]
+The same stationary point calculation proves the remaining case of~\eqn{sharpzero}.
+
+\subsection{Upper bounds in prime characteristic}
+Put \(\lambda=\log p\), \(b=\lceil L/\lambda\rceil\). We choose \(b\) coefficient positions, allow all \(p\) values at each position and take any \(n\) points. Thus \(E\le b\lambda-L=O_p(1)\). For the box take a downset of size \(b\) in a rectangle of side lengths \(\lceil w_j t\rceil\), with \(t=(b/V_{\rm box})^{1/k}\). A shift in direction \(j\) adds at most \(\prod_{i\ne j}\lceil w_i t\rceil\) positions. Multiplying by \(\lambda w_j\), summing and allowing \(O_{p,k,w}(1)\) for the excess \(b\lambda-L\) proves the required bound.
+
+For the simplex choose \(m\) with \(|\mathcal S_{m-1}|<b\le|\mathcal S_m|\). Take all of \(\mathcal S_{m-1}\) and enough of the layer \(|\alpha|_1=m\) to reach size \(b\). Choose this last part to project onto a downset upon deletion of the last coordinate, for instance a lexicographic initial segment. The union of this support with its \(k\) shifts contains exactly \(\mathcal S_m\) up to degree \(m\). The new top layer projects onto the chosen downset and its \(k-1\) shifts, increasing its size by \(O_k(m^{k-2})\) since each shift adds at most one site per line. The total increase in support size is therefore
+\[
+  \binom{m+k-1}{k-1}+O_k(m^{k-2})
+        = k V_{\rm sim}^{1/k} b^{1-1/k}+O_k(b^{1-2/k}).
+\]
+Multiplication by \(\lambda\) and addition of \(b\lambda-L\) give~\eqn{sharpp}, completing the proof of Theorem~\ref{thm:many}.\hfill\(\square\)
+
+\subsection{Dilates with algebraic relations}
+At the cost of losing the leading constant we can drop algebraic independence. The controlling parameter is the transcendence degree of the field generated by the multipliers.
+
+\begin{prop}\label{prop:rank}
+Let \(\xi_1,\ldots,\xi_k\) be any fixed elements of a field and let \(r\ge1\) be their transcendence degree over the prime field. Each of \(\min_{|A|=n}\max_j F_j\) and \(\min_{|A|=n}\Phi_{\rm sim}\) has order
+\[
+ \begin{cases}
+ L^{r/(r+1)} & \text{in characteristic zero},\\
+ L^{1-1/r} & \text{in positive characteristic}.
+ \end{cases}
+\]
+The implied constants may depend on the tuple.
+\end{prop}
+\begin{proof}
+Select a maximal algebraically independent subtuple \(t_1,\ldots,t_r\). Its separate sums are contained up to translation in the single sum. Theorems~\ref{thm:multi} and~\ref{thm:many} give the lower bounds when \(r\ge2\). For \(r=1\) in characteristic zero use Theorem~\ref{thm:main}. In characteristic \(p\) the one-dimensional profile gives \(F\ge\max h_j\) for the transcendental multiplier. If \(F<(\log p)/2\), the conditional entropy estimate in the proof of Theorem~\ref{thm:multi} gives \(L/2\le E/\alpha_p\le4F/\alpha_p\), impossible for large \(n\).
+
+Write \(P\) for the prime field. The generated field is a finite extension of \(P(t_1,\ldots,t_r)\), say of degree \(a\). In a basis of this extension the identity and multiplication by the \(\xi_i\) are fixed matrices of rational functions. After multiplying all outputs by the same nonzero denominator, the entries are fixed polynomials, with integer coefficients in characteristic zero. Take input coordinates supported on the exponent cube \(\{0,\ldots,m-1\}^r\). The output then has at most \(a(m+O(1))^r\) coefficient positions. Each output coefficient is a fixed bounded linear combination of input coefficients.
+
+In characteristic zero take \(m=\lceil L^{1/(r+1)}\rceil\) and use \(\lceil\exp(L/(a m^r))\rceil\) consecutive integers starting at zero per coefficient. The log size of the single sum is at most \(L+O(L/m+m^r)\). In characteristic \(p\), take \(m=\lceil (L/(a\log p))^{1/r}\rceil\) and use the whole prime field per coefficient. The corresponding bound is \(L+O(m^{r-1})\). Both constructions allow a choice of exactly \(n\) inputs.
+\end{proof}
+
+\section{Many small sums force a common number field}\label{sec:field}
+We return to characteristic zero. There is also a short structural argument for the order of magnitude in Bloom's conjecture. It uses weak polynomial Freiman--Ruzsa over the integers and works with arbitrarily many multipliers at once. They need not be algebraically independent.
+
+\begin{theorem}\label{thm:field}
+Let \(A\) consist of \(n\ge2\) points of a vector space over a field \(\K\) of characteristic zero. Let \(\varnothing\ne T\subseteq\K^\times\) and put
+\[
+     E=\log(|A+A|/n),\qquad F_T=\sup_{t\in T}\log(|A+tA|/n).
+\]
+There is a rational vector subspace \(U\) of dimension \(O(E)\) with \(tU=U\) for all \(t\in T\), such that \(A\) is covered by \(\exp(O(E F_T))\) translates of \(U\). In particular, for an absolute \(C>0\),
+\begin{equation}\eld{field}
+      L>C E F_T\quad\Longrightarrow\quad
+             [\Q(T):\Q]\le C E .
+\end{equation}
+The constants are uniform in \(T\), its size and the ambient dimension.
+\end{theorem}
+
+\begin{proof}
+Write \(N(W)\) for the number of cosets of a rational subspace \(W\) meeting \(A\). We use the weak polynomial Freiman--Ruzsa theorem of Gowers, Green, Manners and Tao~\cite[Theorem 1.3]{GGMT}, via~\cite[Corollary 1.12]{GMT}. Represent the group generated by \(A\) as \(\Z^D\), possible since it is finitely generated and torsion-free. The theorem supplies \(A'\subseteq A\) of size at least \(n\exp(-O(E))\) and affine dimension \(O(E)\). The real and rational ranks of integer vectors agree. If a doubling bound at least two is used, this costs only an absolute factor since \(|A+A|\ge2n-1\). Let \(V\) be the rational span of \(A'-A'\), of dimension \(r=O(E)\). Translating \(A'\) by one point of \(A\) from each coset of \(V\) gives disjoint subsets of \(A+A\). Thus \(\tau:=\log N(V)=O(E)\).
+
+Two elementary inequalities hold for rational subspaces \(W,W'\) and \(s\in T\cup T^{-1}\),
+\begin{equation}\eld{cosets}
+      N(W\cap W')\le N(W)N(W'),\qquad
+      N(sW)\le e^{F_T}N(W).
+\end{equation}
+The first follows by recording both cosets. For the second, take \(B\) to be the largest intersection of \(A\) with a coset of \(W\). Translate \(sB\) by representatives from \(A\) modulo \(sW\). This gives \(N(sW)|B|\le |A+sA|\), with \(|B|\ge n/N(W)\) and \(|A+s^{-1}A|=|A+sA|\).
+
+Build a rooted tree whose vertices are nonzero scalars, starting at 1. For its current vertex set \(D\) write \(U_D=\bigcap_{b\in D}bV\). If \(tU_D\ne U_D\) for some \(t\in T\), then \(U_D\not\subseteq tU_D\) by finite dimensionality. Since \(tU_D=\bigcap_{b\in D}tbV\), there exists \(b\in D\) such that adjoining \(tb\) as a child of \(b\) strictly decreases the dimension of \(U_D\). After at most \(r\) additions the intersection \(U\) is stable under every \(t\).
+
+Traverse every edge once in each direction, obtaining a walk \(b_0=1,b_1,\ldots,b_m\) with \(m\le2r\) and ratios \(s_i=b_i/b_{i-1}\in T\cup T^{-1}\). Then \(U=\bigcap_{i=0}^m b_iV\). To use~\eqn{cosets} only once per edge traversal, set \(W_m=V\) and \(W_{i-1}=V\cap s_iW_i\) for \(i=m,\ldots,1\). Expanding gives \(W_0=U\) and
+\[
+          \log N(U)\le(m+1)\tau+mF_T\ll E F_T ,
+\]
+where \(E\le4F_T\) as in Section~\ref{sec:multi}, and \(E\ge\log(3/2)\). Under the hypothesis of~\eqn{field} this is less than \(L\), hence \(U\ne0\). The scalars mapping \(U\) into itself form a field, as any nonzero such scalar acts bijectively on the finite-dimensional rational space \(U\). For \(0\ne u\in U\), the map \(x\mapsto xu\) embeds \(\Q(T)\) linearly into \(U\) over \(\Q\). This proves~\eqn{field}.
+\end{proof}
+
+A single transcendental multiplier contradicts the conclusion of~\eqn{field}, which recovers Bloom's conjecture up to the absolute constant. More generally, if the generated field has degree \(d\), allowing \(d=\infty\), we obtain
+\[
+             F_T\gg\min\{d,\sqrt L\}.
+\]
+The degree dependence is sharp in order. For \(\xi=2^{1/d}\), use the box of all \(\sum_{j=0}^{d-1}a_j\xi^j\) with \(0\le a_j<M\) integral. Eisenstein's criterion gives degree \(d\), and the ordinary and shifted sums have sizes \((2M-1)^d\) and \((3M-2)(2M-1)^{d-1}\). Thus \(E,F=O(d)\) while \(L=d\log M\) may be arbitrarily large.
+
+\section{Integer coefficients that grow with the set}\label{sec:rational}
+For fixed coprime integers \(a_1,\ldots,a_k\), Bukh~\cite{Bukh} proved a lower bound of \((\sum_i|a_i|)n-o(n)\) for the size of their sum of dilates. Shakan~\cite[Theorem 1.1]{Shakan} improved the error to a constant depending on the tuple. Yan~\cite[Theorem 1.1]{Yan} gives a corresponding determinant bound with a power error for fixed families of integer matrices. We seek estimates uniform in both the sizes and the number of integer coefficients.
+
+\begin{theorem}\label{thm:rational}
+Let \(A\subseteq\Z\) have size \(n\ge2\). Let \(a_1,\ldots,a_k\) be nonzero integers with \(k\ge2\) and \(\gcd(a_1,\ldots,a_k)=1\). Put
+\[
+ S=\sum_i|a_i|,\qquad H=\max_i |a_i|,\qquad B=\log(2H),\qquad
+ G=\log\frac{|a_1A+\cdots+a_k A|}{n}.
+\]
+There are absolute \(c,c'>0\) such that
+\begin{equation}\eld{integer}
+ E(1+\min(\log H,G))\le cL
+       \quad\Longrightarrow\quad
+ G\ge \log S-O(\exp(-c'L/B)).
+\end{equation}
+In particular, if \(B\log(2S/k)\le c L\), decreasing \(c\) if necessary, then
+\begin{equation}\eld{growing}
+ \min_{\substack{A\subseteq\Z\\|A|=n}}|a_1A+\cdots+a_k A|
+       =Sn\big(1+O(\exp(-c'L/B))\big).
+\end{equation}
+All constants are independent of \(k\). In particular~\eqn{growing} holds whenever \(B\le\sqrt{cL}\).
+The estimate for the minimum also holds under the alternative condition
+\begin{equation}\eld{largek}
+           B\left(\log(2+B)+\frac{\log(2S/k)}{\log(2k)}\right)\le c L .
+\end{equation}
+In particular one can allow \(B\) up to \(c\min\{L/\log(2+L),\sqrt{L\log(2k)}\}\), with a change of \(c\).
+\end{theorem}
+These bounds also hold for subsets of any nonzero torsion-free abelian group. Indeed, the group generated by the input is free of finite rank, and a linear map to \(\Z\) can be chosen injective on the input and both sumsets, by avoiding finitely many hyperplanes. Conversely, the group contains a copy of \(\Z\).
+
+\subsection{Small conditional growth on every quotient}
+Given a finite-valued random label \(I\) and a group-valued variable \(U\) of finite support, write
+\[
+ h(U)=\hh(U\mid I),\qquad
+ e(U)=\hh(U+U'\mid I,I')-h(U),
+\]
+where \((U',I')\) is an independent copy. We use the same labels on passing to a quotient. The following consequence of the small-distance theorem of Green, Manners and Tao will be useful twice.
+
+\begin{lemma}\label{lem:quotient}
+Suppose the differences of support points within the conditional laws of \(U\) together generate its ambient abelian group \(B\). Assume \(e(V)\le\theta h(V)\) for every quotient image \(V\) of \(U\), including \(U\) itself. If \(\theta\) and \(\theta h(U)\) are sufficiently small absolute constants or less, then \(B\) is finite and
+\[
+                        \log |B|\le (1+26\theta)h(U).
+\]
+\end{lemma}
+\begin{proof}
+For independent laws write \(d(P,Q)=\hh(P-Q)-(\hh(P)+\hh(Q))/2\), with entropy notation for their independent realizations. This distance satisfies the triangle inequality~\cite[(1.3)]{GMT} and dominates half the absolute entropy difference. If \(P_i\) is the law given \(I=i\), then \(e=e(U)=\E_{i,j}d(P_i,-P_j)\), with independent labels. Choose \(j\) with \(\E_i d(P_i,-P_j)\le e\), then \(i_0\) with \(d(P_{i_0},-P_j)\le e\). By~\cite[Proposition 1.3]{GMT}, there is a finite subgroup \(H\) with \(d(-P_j,U_H)\le12e\), where \(U_H\) is uniform on \(H\). Thus \(\E_i d(P_i,U_H)\le13e\). Writing \(v=h(U\bmod H)\), the identity \(\hh(P_i-U_H)=\log|H|+\hh(P_i\bmod H)\) implies
+\[
+        |h(U)-\log |H||\le26e,\qquad v\le26e.
+\]
+For the latter use \(h(U)\le v+\log|H|\). Repeat the argument on \(U\bmod H\), which has growth at most \(\theta v\). The resulting subgroup has log size at most \((1+26\theta)v<\log2\), so it is trivial. Hence \(v\le26\theta v\), giving \(v=0\). The generation hypothesis now gives \(B=H\).
+\end{proof}
+
+The use of entropy minimizers is related to the distance functionals of Gowers, Green, Manners and Tao~\cite{GGMT} and Raghavan~\cite[Definition 2.10 and Proposition 2.11]{Raghavan}. Here we keep the input distribution fixed and vary the coset partition. The penalty is just the entropy of the partition.
+
+Let \(X\) be uniform on \(A\), and let \(\Gamma\) range over subgroups of the group generated by \(A\), or over subgroups of a prescribed initial subgroup. Use \(I=X\bmod\Gamma\), and write \(e_\Gamma=e(X)\). For a parameter \(\theta>0\), choose a subgroup minimizing
+\begin{equation}\eld{minimize}
+           e_\Gamma+\theta\hh(I).
+\end{equation}
+There are only finitely many induced partitions of \(A\). We can replace the minimizing subgroup by the one generated by the within-class differences without changing the partition. For each label choose a representative \(x_I\) in \(A\) and put \(Y=X-x_I\in\Gamma\).
+
+For every quotient \(U\) of \(Y\), refining by \(U\) increases label entropy by \(h(U)\) and decreases \(e_\Gamma\) by at least \(e(U)\). Indeed \(U+U'\) is determined by \(X+X',I,I'\), and conditioning further on both \(U,U'\) can only decrease the remaining entropy. The refined partition is given by cosets of the kernel. Thus
+\begin{equation}\eld{quotientcost}
+                        e(U)\le\theta h(U).
+\end{equation}
+
+\subsection{An entropy surplus on nested subgroups}
+Work in \(\Z\). For any nonzero \(\Gamma\), use \(I,Y\) as above. Given \(k\) independent copies of a labeled variable \(V\) on a finite cyclic group, coprimality gives
+\begin{equation}\eld{primitive}
+        \hh\left(\sum_i a_i V_i\mid I_1,\ldots,I_k\right)\ge h(V).
+\end{equation}
+Decompose into prime power components. At each step, give all input labels and all earlier input components. At least one coefficient is a unit on the current component. Giving the other inputs there leaves the corresponding conditional entropy of that component. Sum by the chain rule. This also holds with constant labels.
+
+Take independent copies \(X_i\) of \(X\), put \(Z=\sum_i a_i X_i\), and define
+\[
+ \Delta(\Gamma)=\hh(Z\bmod\Gamma)-\hh(I),\qquad
+ d_m(\Gamma)=\log m-h(Y\bmod m\Gamma)\qquad(m\ge1).
+\]
+Both are nonnegative. The chain rule, giving the individual labels after the coarse output residue, shows
+\begin{align}
+ \Delta(m\Gamma)-\Delta(\Gamma)
+ &\ge \hh\Big(\sum_i a_iY_i\bmod m\Gamma\ \Big|\ I_1,\ldots,I_k\Big)
+                   -h(Y\bmod m\Gamma)\ge0 .\eld{surplus}
+\end{align}
+Also \(0\le\Delta(\Gamma)\le G\), since even with all labels given the sum has entropy at least \(h(X)\).
+
+We first reduce the hypothesis of~\eqn{integer} to \(EB\le c_0 L\) with a sufficiently small absolute \(c_0\). Choose~\eqn{minimize} with \(\theta=2E/L\) starting from the full group. Then \(\hh(I)\le L/2\), so \(\Gamma\ne0\). Given the labels, \(Z\) has entropy at most \(h(X)+G\) on average by~\eqn{primitive}. Fix \(i\). After centering, the output modulo \(a_i\Gamma\) has conditional entropy at least \(h(Y\bmod a_i\Gamma)\) by~\eqn{primitive}. It is determined by the other inputs and the labels. Giving all those inputs still leaves \(h(X)\) entropy in the full sum. Consequently
+\[
+                  h(Y\bmod a_i\Gamma)\le\min(\log H,G).
+\]
+Apply Lemma~\ref{lem:quotient} and~\eqn{quotientcost} at \(|a_i|=H\), where \(\theta\) and \(\theta h(Y\bmod H\Gamma)\) are sufficiently small by hypothesis. This gives \(\log H\le(1+26\theta)\min(\log H,G)\) and proves the reduction.
+
+\subsection{Counting by successive greatest common divisors}
+We claim that whenever \(\hh(I)\le L/2\), for \(E,B\le L/16\) and large \(n\),
+\begin{equation}\eld{fiberuniform}
+ G\ge\log S+\Delta(\Gamma)-2\max_{m\le H}d_m(\Gamma)-O(n^{-1/8}).
+\end{equation}
+In particular, the modulus in the loss never exceeds the largest coefficient. Fix labels \(I_i\) and put \(C_i=(A-x_{I_i})\cap\Gamma\), \(N_i=|C_i|\). Let \(g_i=\gcd(a_1,\ldots,a_i)>0\). For \(i\ge2\) define
+\[
+ u_i=g_{i-1}/g_i,\quad v_i=|a_i|/g_i,\quad
+ D_i=\sum_{j\le i}(a_j/g_i)C_j
+       =u_iD_{i-1}+\operatorname{sgn}(a_i)v_i C_i ,
+\]
+with \(D_1=\operatorname{sgn}(a_1)C_1\), \(v_1=1\). Write \(R_i\) for the number of residues of \(C_i\) modulo \(u_i\Gamma\), and \(T_i\) for that of \(D_{i-1}\) modulo \(v_i\Gamma\). Set \(R_1=0,T_1=1\). Since \(\gcd(u_i,v_i)=1\), distinct pairs of these residues give disjoint output classes modulo \(u_i v_i\Gamma\). Applying the ordered sumset bound inside each class,
+\[
+            |D_i|\ge R_i |D_{i-1}|+T_i (N_i-R_i)\qquad(i\ge2).
+\]
+Since \(v_i\prod_{j>i}u_j=|a_i|\), iteration gives
+\begin{equation}\eld{prefixgcd}
+ \frac{|D_k|}S\ge\sum_i w_i e^{-b_i}(N_i-R_i),\qquad
+ w_i=\frac{|a_i|}S,\qquad
+ b_i=\log\frac{v_i}{T_i}+\sum_{j>i}\log\frac{u_j}{R_j}.
+\end{equation}
+Here \(0\le b_i\le\log H\). With independent labels,
+\[
+ \E \log (u_j/R_j)\le d_{u_j}(\Gamma)\ (j\ge2),\qquad
+ \E \log (v_i/T_i)\le d_{v_i}(\Gamma).
+\]
+The first follows from the entropy bound by support size. The second follows in the same way using~\eqn{primitive} for the primitive tuple defining \(D_{i-1}\), and is trivial at \(i=1\).
+
+A prime may divide several \(u_j\). To control repetitions, order the coefficients by a uniform random permutation independent of the labels. Fix a distinguished coefficient \(a\), at random position \(i\). Every \(u_j\) with \(j>i\), as well as \(v_i\), divides \(|a|\). There are nonnegative costs \(c_p\) on the primes dividing \(a\) such that
+\[
+   \sum_{p\mid a} c_p=d_{|a|}(\Gamma),\qquad
+       d_m(\Gamma)\le\sum_{p\mid m} c_p\quad(m\mid |a|).
+\]
+Indeed, read the prime power components modulo \(|a|\Gamma\) in a fixed order, taking as \(c_p\) the log size minus the entropy of that component given the label and the preceding components. Taking a smaller power cannot increase its deficit at fixed conditioning, and less conditioning can only decrease the deficit.
+
+For fixed \(p\mid a\), a later \(u_j\) is divisible by \(p\) only when the \(p\)-adic valuation drops to a new strict minimum. Rank the \(k\) coefficients by increasing valuation, breaking ties in advance. A coefficient of rank \(r\) counted after \(a\) must precede all \(r-1\) smaller ranks in the permutation, with \(a\) before it. If \(a\) is among those ranks or is the coefficient itself, this is impossible. Otherwise the probability is \(1/(r(r+1))\). The expected number of drops after \(a\) is therefore less than one. Averaging first over labels and then over order, the expected loss for \(a\) is at most \(2d_{|a|}(\Gamma)\). Thus some order satisfies
+\[
+              \sum_i w_i\E b_i\le 2\max_{m\le H}d_m(\Gamma).
+\]
+
+We explain how to take logarithms in~\eqn{prefixgcd} uniformly in \(k\). A largest \(\Gamma\)-class has size at least \(n\exp(-\hh(I))\), so disjoint translates inside \(A+A\) bound the number of classes by \(\exp(E+\hh(I))\le n^{9/16}\). Call a class small if its size is below \(n^{1/4}\). Each \(C_i\) is small with probability at most \(p_*=n^{-3/16}\). On the other classes \(N_i-R_i\ge(1-p_*)N_i\) since \(H\le n^{1/16}\).
+
+Write \(b\) for the total weight of small classes. If \(b\le1/2\), use Jensen's inequality on the remaining terms with weights \(w_i/(1-b)\) to get
+\[
+      \log(|D_k|/S)\ge\sum_i w_i(\log N_i-b_i)-O(p_*+bL).
+\]
+Indeed \(|\log N_i-b_i|\le L\). If \(b>1/2\) but at least half the classes are not small, the same estimate follows from \(|D_k|\ge 1+\sum_i(N_i-1)\ge k/2\) and \(S\le kH\). Otherwise the possible additional loss is \(O(L+\log k)\) and the probability is at most \(2^k p_*^{k/2}\) by independence. Since \(\E b\le p_*\), the expected error is \(O(n^{-1/8})\), uniformly for \(k\ge2\).
+
+Given the labels, choose an output uniformly on the translate of \(D_k\) obtained by restoring the representatives. Its residue modulo \(\Gamma\) is still that of \(Z\). Thus \(L+G\ge\hh(Z\bmod\Gamma)+\E\log |D_k|\). Since \(\E\log N_i=L-\hh(I)\), we obtain~\eqn{fiberuniform}.
+
+\subsection{Detecting the deficit on a finer quotient}
+Put \(Q=|a_1a_2|\), fixing any two coefficients independently of the order used above. We claim that for \(M=mQ\), if \(d_M(\Gamma)\le1/8\) then
+\begin{equation}\eld{detect}
+       \Delta(M\Gamma)-\Delta(\Gamma)\ge\tfrac12 d_m(Q\Gamma).
+\end{equation}
+
+First recall a form of the Dobrushin contraction bound, see~\cite[Theorem 1]{PW}. Write \(D(P)=\log |C|-\hh(P)\) for the relative entropy of a law on a finite group \(C\) from the uniform law \(U\). For convolution on a finite abelian group,
+\[
+             D(P*R)\le 2\|R-U\|_{\rm TV}\,D(P)
+                          \le\sqrt{2D(R)}\,D(P).
+\]
+For completeness, for \(t\ge1\) write \(P-tU=aP_1-bP_2\) using its positive and negative parts, so \(b\ge a\). After convolution with \(R\), the positive mass is at most \(a\|P_1*R-P_2*R\|_{\rm TV}\le 2a\|R-U\|_{\rm TV}\), by averaging translates. For \(t\le1\) use the negative mass. Integrate these bounds against \(dt/t\), using
+\[
+ x\log x-x+1=\int_0^1(t-x)_+\frac{dt}t+\int_1^\infty(x-t)_+\frac{dt}t .
+\]
+This proves the first inequality, and the second is Pinsker's inequality.
+
+Identify \(\Gamma/M\Gamma\) with \(\Z/M\Z\) and write \(V=Y\bmod M\Gamma\). For \(p^e\Vert M\) let \(r_p\) be the smaller of \(e\) and the second smallest \(p\)-adic valuation among the coefficients, counting multiplicities. Set \(D_0=\prod_{p\mid M}p^{r_p}\), so \(D_0\mid Q\). Read the output \(\sum a_i V_i\) first modulo \(D_0\). By~\eqn{primitive}, this gives at least \(h(V\bmod D_0)\). Then for each prime in turn read its remaining component, of size \(p^{e-r_p}\).
+
+At a prime with \(r=r_p<e\), choose distinct indices \(j,l\) for which \(p\nmid a_j\) and \(v_p(a_l)=r\). Give all labels and all the input components corresponding to the previously read output, except for the low \(r\) digits of the current prime in input \(l\). These digits are unnecessary for the earlier output because \(p^r\mid a_l\). Give also all inputs other than \(j,l\). With this conditioning the remaining output at \(p\) is a translate of the sum, modulo \(p^{e-r}\), of two independent variables
+\[
+     a_j\left\lfloor\frac{V_j\bmod p^e}{p^r}\right\rfloor,\qquad
+      (a_l/p^r)(V_l\bmod p^{e-r}),
+\]
+using nonnegative representatives. The first law has mean deficit equal to the deficit of the current high digits of \(V\) given its own label, all low digits modulo \(D_0\), and all earlier high digits. The mean deficit of the second law is at most \(d_M(\Gamma)\). Indeed the digits retained for that law and those conditioned upon are disjoint, and their total deficit cannot exceed the full deficit. The two conditional laws depend on independent data from different inputs. Thus by contraction and Jensen, the average output deficit at this step is at most \(\sqrt{2d_M(\Gamma)}\le1/2\) times the mean deficit of the first law.
+
+The deficits of the first laws sum to \(d_M(\Gamma)-d_{D_0}(\Gamma)\). This is at least \(d_M(\Gamma)-d_Q(\Gamma)=d_m(Q\Gamma)\) by the chain rule, because \(D_0\mid Q\mid M\). Comparing output and input entropies in~\eqn{surplus} proves~\eqn{detect}.
+
+\subsection{Iteration and uniformity in the number of terms}
+Assume \(EB\le c_0 L\), choosing \(c_0\) so small that \(E,B\le L/16\). Take \(\theta=\varepsilon_0/B\) with a sufficiently small absolute \(\varepsilon_0>0\), and \(c_0\) much smaller than \(\varepsilon_0\). Start with the full group generated by \(A\). At each stage minimize~\eqn{minimize} over subgroups of the current group, calling the resulting subgroup \(\Gamma\). Choose \(m\le H\) maximizing \(d_m(Q\Gamma)\) and pass to \(mQ\Gamma\).
+
+We can run \(N+1\) stages with \(N=\lfloor L/(24B)\rfloor\). Indeed each minimization increases label entropy by at most the decrease in \(e_\Gamma\) divided by \(\theta\). The quantity \(e_\Gamma\) never increases on passing to a subgroup, by the refinement argument preceding~\eqn{quotientcost}. Thus all minimizations together cost at most \(E/\theta\le L/8\) in label entropy. Each additional refinement costs at most \(\log(mQ)\le3B\). Consequently label entropy stays below \(L/2\), and all groups are nonzero. At every minimizer~\eqn{quotientcost} and Lemma~\ref{lem:quotient} applied to \(Y\bmod mQ\Gamma\) give \(d_{mQ}(\Gamma)\le26\theta\log(mQ)\le1/8\).
+
+Write \(\Delta_j\) for the surplus at the \(j\)-th minimizer, and put \(b=\log S-G-Cn^{-1/8}\) with \(C\) from~\eqn{fiberuniform}. Apply~\eqn{fiberuniform} at \(Q\Gamma\) and~\eqn{detect} at \(\Gamma\). By monotonicity,
+\[
+     b+\Delta_j\le2d_m(Q\Gamma)\le1/4,\qquad
+     \Delta_{j+1}-\Delta_j\ge\tfrac14(b+\Delta_j)
+                       \quad(1\le j\le N).
+\]
+The first bound holds also for \(j=N+1\). Thus \(b\le (4/5)^N/4\) if \(b>0\), proving~\eqn{integer}.
+
+For~\eqn{growing}, intervals give \(G\le\log S\) at a minimizer. Pair the terms arbitrarily, leaving at most one unpaired. By the two-sum inequality \(E\le4F\) of Section~\ref{sec:multi}, each pair has at least \(n\exp(E/4)\) sums. Adding the pairs by the ordered sumset bound yields
+\[
+       Sn\ge 1+\lfloor k/2\rfloor(n\exp(E/4)-1)
+                         \ge kn\exp(E/4)/6 .
+\]
+Hence \(E\ll\log(2S/k)\) independently of \(k\), and~\eqn{integer} gives~\eqn{growing}.
+
+\subsection{An auxiliary sum when there are many inputs}
+We prove~\eqn{growing} under~\eqn{largek}. There is a useful flexibility in the iteration. Let \(U\) be any nonempty partial sum of the \(a_i X_i\), using independent copies. Put \(e(U)=\hh(U+U')-\hh(U)\) here with no labels. We claim that it suffices to have
+\[
+          E,\ B\le L/32,\qquad B e(U)\le c_1 L
+\]
+for a sufficiently small absolute \(c_1>0\).
+
+Use~\eqn{minimize} for \(U\) in place of \(X\), starting from \(\Z\). Write \(d^U_m\) for the corresponding deficit. For any nonzero subgroup \(\Gamma\),
+\begin{align}
+  \hh(X\bmod\Gamma)&\le \hh(U\bmod\Gamma)+\log H,\notag\\
+  \Delta(m\Gamma)-\Delta(\Gamma)&\ge d_m(\Gamma)-d^U_m(\Gamma).
+  \eld{aux}
+\end{align}
+For the first line, retain one summand. Multiplication by its coefficient on the cyclic quotient has kernel of size at most \(H\). This bound also holds at the zero subgroup, by injectivity there. For the second line, having read \(Z\bmod\Gamma\), give \(U\bmod\Gamma\) and the entire complementary sum. The remaining entropy in \(Z\bmod m\Gamma\) is exactly that of the refinement for \(U\), by independence.
+
+Use the same \(\theta,N\) as before. Label entropy for \(U\) costs at most \(e(U)/\theta+3B(N+1)\), so~\eqn{aux} keeps the labels of \(X\) below \(L/2\), and every group is nonzero. At a minimizer, Lemma~\ref{lem:quotient} gives \(d^U_{mQ}(\Gamma)\le1/16\) for all \(m\le H\), by decreasing \(\varepsilon_0\) if needed. As before choose \(m\) maximizing \(x=d_m(Q\Gamma)\) for \(X\). If \(d_{mQ}(\Gamma)\le1/8\), use~\eqn{detect}. Otherwise use~\eqn{aux} with \(mQ\), which gives a gain of at least \(d_{mQ}(\Gamma)/2\ge x/2\). In either case the recurrence for \(b+\Delta_j\) is unchanged. For the final bound use \(b+\Delta_{N+1}\le2x\le2B\).
+Consequently the error in the logarithm is \(O(n^{-1/8}+B\exp(-c_2L/B))\), with absolute \(c_2>0\). The factor \(B\) is absorbed by decreasing the exponential constant under~\eqn{largek}.
+
+To choose \(U\), let \(2^d\le k<2^{d+1}\). Use a complete binary tree on \(2^d\) inputs, labeling each vertex by the sum of its descendant inputs \(a_iX_i\). For siblings \(V,W\) the excess of the parent's entropy over the mean of the children's entropies is \(d(V,-W)\), with \(d(\cdot,\cdot)\) denoting entropic distance. The sum of the averages of these excesses over the \(d\) levels is at most \(G\), since each leaf has entropy \(L\) and the root has entropy at most \(L+G\). Some siblings have \(d(V,-W)\le G/d\). For \(U=V\),
+\[
+            e(U)\le2d(V,V)\le4d(V,-W)\le4G/d .
+\]
+Indeed adding an independent \(-V''\) to \(V+V'\) and applying entropy submodularity bounds \(\hh(V+V')\) by \(2\hh(V-V')-\hh(V)\), and the next inequality is the triangle inequality. At a minimizer \(G\le\log S\), and \(E\ll\log(2S/k)\) by the pairing argument. Thus~\eqn{largek} suffices, after fixing its constant small enough. In particular, for each fixed \(C\), this argument covers \(B\le C\sqrt L\) once \(k\) exceeds a constant depending only on \(C\), for large \(n\).\hfill\qedsymbol
+
+There is also an obstruction depending on \(k\). If \(\log k=o(L)\), take one large coefficient \(b=\lceil\exp((2+\epsilon)\sqrt{L\log k})\rceil\) with fixed \(\epsilon>0\), and \(k-1\) coefficients equal to one. Take \(d\) nearest to \(\sqrt{L/\log k}\) and choose \(n\) points from the base-\(b\) box with \(d\) digits of length \(q=\lceil\exp(L/d)\rceil<b\). In the formal sum the two outer lengths are at most \((k-1)q,q\), the other \(d-1\) at most \(kq\). Therefore
+\[
+        G\le (d+1)\log q+d\log k-L\le(2+o(1))\sqrt{L\log k}.
+\]
+The ratio of the sumset size to \(Sn\) tends to zero. This matches the order of the uniform range in~\eqn{largek} when \(\log k=O(L/\log^2 L)\). We next find the optimal constant in the range that is uniform over all \(k\ge2\).
+
+\section{The uniform transition for integer dilates}\label{sec:transition}
+Keep the notation of Theorem~\ref{thm:rational}, and put \(R=\sqrt{2L}\). The estimates in this section concern coefficients that may depend on \(n\).
+
+\begin{theorem}\label{thm:transition}
+There is an absolute \(c>0\) such that for each fixed \(0<\epsilon<1\), uniformly in the number of terms and the primitive tuple,
+\begin{equation}\eld{threshold}
+     \log H\le(1-\epsilon)R\quad\Longrightarrow\quad
+     \min_{|A|=n}\left|\sum_i a_i A\right|
+              =Sn\big(1+O_\epsilon(R^{-c\epsilon})\big).
+\end{equation}
+For two terms, uniformly in coprime nonzero \(a,b\) of arbitrary size, with \(S=|a|+|b|\),
+\begin{equation}\eld{pairtransition}
+   \min_{|A|=n}\log\frac{|aA+bA|}{n}
+              =\min(\log S,R)+O(R^{13/16}).
+\end{equation}
+If \(\log S\ge(1+\epsilon)R\), the ratio of the minimum size to \(Sn\) tends to zero.
+\end{theorem}
+
+We outline the proof. In a base \(b\), the sum of a term divisible by \(b\) and other terms involves two successive digits. Cyclic addition can lose the growth given by Lemma~\ref{lem:couple} when digits fill a subgroup. We use Kneser's theorem to isolate this obstruction. If a divisor costs little entropy and is far from uniform, we read a divisor instead of the next full digit. The other steps either give the same leading lower bound as for a transcendental shift or lead quickly to an almost uniform digit. In the latter case, we use the surplus~\eqn{surplus} to obtain almost uniform residues for all the coefficients at the same subgroup.
+
+\subsection{A cyclic coupling}
+A random law means a probability law selected by a finite label. All distances \(d\) between laws use independent inputs. For a random law \(P\), put \(h(P)=\E\hh(P)\) and use the same convention for quotient laws. We shall need the following estimate for two families of laws. The entropy gain is measured with the two labels already given.
+
+\begin{lemma}\label{lem:cyclic}
+Let \(P,Q\) be random laws on \(\Z/m\Z\), \(T\ge10\), and let \(D\) be the mean of \(d(P,-Q)\) for independent labels. Assume
+\[
+  h(P)\le\log m-3T,\qquad
+  h(P\bmod s)\ge T\quad(s\mid m,\ \log s\ge 3T/2).
+\]
+For any joint law of the labels with the same marginals, and \(0\le w\le1\), one can couple the two inputs conditionally on their labels so that the mean entropy of their sum given the labels is at least
+\begin{equation}\eld{cyclic}
+            (1-w)h(P)+w h(Q)+b(w)-O((1+D)/\sqrt T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed realization \(W=P\) or \(-Q\), write \(\chi(W)=\E_{P'}d(W,P')\) with \(P'\) a fresh random law from the first family. Thus \(\E\chi(P)\le2D\) by the triangle inequality and \(\E\chi(-Q)=D\). Two bounds on \(W\) will be useful.
+
+First, the mass outside the set of atoms of probability at least \(e^{2T}/m\) is at most \(C(1+\chi(W))/T\). Indeed, for independent \(X,Y\) of fixed laws \(W,P'\), let \(S_X,S_Y,S_{X-Y}\) be the negative logarithms of the probabilities of the observed values. We have \(\E \exp(S_X-S_{X-Y})\le1\), by summing over \(X\) at each \(Y\), and likewise for \(S_Y\). Thus each of \(\E(S_X-S_{X-Y})_+\), \(\E(S_Y-S_{X-Y})_+\) is at most one, giving
+\[
+             \E |S_X-S_Y|\le2d(W,P')+4 .
+\]
+Average also over \(P'\) and use Jensen's inequality to replace \(S_Y\) by \(h(P)\). The asserted bound follows from the gap of \(T\).
+
+Second, each coset of each subgroup of index \(s\) with \(\log s\ge3T/2\) has \(W\)-mass at most \(C(1+\chi(W))/T\). Entropic distance cannot increase on a quotient, by the chain rule, since given the two input residues the remaining entropy of their difference is at least the mean of the two remaining input entropies. On the quotient, if \(W\) projects to a law with an atom of mass \(p\), condition on whether that atom occurs. The entropy of the difference is at least \(\hh(W\bmod s)-\log2+p\hh(P'\bmod s)\). Subtract \(\hh(W\bmod s)\), bound the result above by \(2d(W,P')\), and average over \(P'\). This proves the second bound simultaneously for all such indices.
+
+Fix a pair of labels and put \(a=C(1+\chi(P)+\chi(-Q))/T\), taking \(C\) large enough for both bounds. It suffices to give an error \(O(\sqrt a)\) for this pair. For \(a\ge1/16\) use independent inputs. Otherwise condition each law on the large atoms in the first bound. The two restricted laws have supports of size at most \(me^{-2T}\), and each relevant coset has mass at most \(2a\).
+
+Use the entropy-maximizing coupling of the restricted laws. For \(0<w<1\) form the lists \(x,y\) of Lemma~\ref{lem:couple} with weights \(1-w,w\), normalized to the same maximum. For a common level \(z\) below this maximum, write \(A_z,B_z\) for their strict superlevel sets. Call a level exceptional if
+\[
+        |A_z+B_z|<(1-\sqrt a)(|A_z|+|B_z|),
+\]
+and let \(K\) be the stabilizer of the sum at such a level. Kneser's addition theorem~\cite{DeVos} gives
+\[
+   |A_z+B_z|\ge |A_z+K|+|B_z+K|-|K|,
+       \qquad |K|>\sqrt a(|A_z|+|B_z|).
+\]
+The index of \(K\) is at least \(e^{2T}/2\), since \(|K|\le |A_z+B_z|\). Each of \(A_z,B_z\) meets at most \(1/\sqrt a\) cosets of \(K\), as its sum with \(K\) translates into \(A_z+B_z\). Thus each has mass at most \(2\sqrt a\) in its restricted law. In each list the union over exceptional levels is nested in the sense that it equals the largest such set, if any. It has the same mass bound.
+
+Multiply entries of these two unions by \(1/2\) and all others by \(1-\sqrt a\). The modified concatenation has sum at most one. Indeed, integrate over the original levels. At an exceptional level the weighted count is at most \((|A_z|+|B_z|)/2\), and at any other level it is at most \((1-\sqrt a)(|A_z|+|B_z|)\). Both are at most \(|A_z+B_z|\) in their respective cases. This last count integrates to at most one by the dual potentials. The log-sum argument of Lemma~\ref{lem:couple} now loses at most \(O(\sqrt a)\) from \(b(w)\).
+
+Choose the two restriction flags independently, coupling as above if both inputs are restricted and using independent inputs otherwise. Conditioning the sum on the flags loses at most \(O(b(a)+a)\) in the lower bound, by the chain rule and the probability of the unused branches. This proves the fixed-label estimate, including the trivial endpoint weights. Averaging proves~\eqn{cyclic}, since the mean of \(a\) uses only the marginals.
+\end{proof}
+
+\subsection{Reading divisors of a base}
+Use \(\ell(\Gamma)=\hh(X\bmod\Gamma)\), and \(h_\Gamma(m)=\ell(m\Gamma)-\ell(\Gamma)\), so \(d_m(\Gamma)=\log m-h_\Gamma(m)\). We use the following consequence of the distance argument in Lemma~\ref{lem:quotient}. If \(P\) is a random law on a finite cyclic group and \(e=\E d(P,P')\) is sufficiently small, then for some subgroup \(K\)
+\begin{equation}\eld{subgroup}
+          |h(P)-\log |K||+h(P\bmod K)\ll e.
+\end{equation}
+This follows from the first application of~\cite[Proposition 1.3]{GMT} there, without any generation condition. The same holds with \(e=\E d(P,-P')\). In particular, if \(h(P)\) is below a sufficiently small absolute constant, then \(h(P)\ll e\) in either version.
+
+The next lemma uses the same numbers \(X,Z,G\) as Section~\ref{sec:rational}. Distinguish one coefficient of absolute value \(H\), and let \(c_0\) be the positive greatest common divisor of all the other coefficients. Thus \(\gcd(H,c_0)=1\). Let
+\[
+                  T=R^{1/2},\qquad R^{-1/16}\le \tau\le\tau_0
+\]
+with \(\tau_0>0\) sufficiently small. For a base \(m\) and initial \(\Gamma\), the search will pass to \(t\Gamma\) where \(t\) divides a power of \(m\).
+
+\begin{lemma}\label{lem:search}
+Assume \(G\le\min(R,\log H)+C\) for a fixed \(C\ge1\), and \(\ell(\Gamma)\le L/2\). The following estimates hold for large \(n\), with constants allowed to depend on \(C\).
+\begin{enumerate}[label=(\roman*)]
+\item With base \(H\), either
+\begin{equation}\eld{noh}
+             L-\ell(\Gamma)\le G^2/2+O(R^{29/16}),
+\end{equation}
+or some \(t\) has \(d_H(t\Gamma)<\tau\). In the latter alternative one can take \(h_\Gamma(t)\ll L/\log R\).
+\item If \(d_H(\Gamma)<\tau\), then with base \(c_0\) there exists \(t\) with \(h_\Gamma(t)\ll L/\log R\) such that
+\begin{equation}\eld{secondbase}
+           d_{c_0}(t\Gamma)<\tau\qquad\text{or}\qquad
+              h_\Gamma(H)-h_{t\Gamma}(H)>\tau .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Base one is immediate with \(t=1\). For base \(m\ge2\), write \(h(t)=h_\Gamma(t)\). Construct successive moduli \(t_0=1,\ t_1=m,\ t_i=t_{i-1}s_i\), \(s_i\mid m,\ s_i\ge2\). At \(t=t_{i-1}\) stop if the desired residue condition in the relevant part holds, testing also at \(1\). Otherwise, after the first step, use this rule.
+
+If some \(s\mid m\) satisfies
+\begin{equation}\eld{cheap}
+             h_{t\Gamma}(s)\le T,\qquad d_s(t\Gamma)\ge\tau,
+\end{equation}
+choose a divisor \(s_i\) of \(s\) with
+\[
+      u_i=h(t_i)-h(t_{i-1})\ll (T/\tau)e_i^{+},
+\]
+where \(e_i^{+}\) is the ordinary conditional entropy growth for addition of two independent copies of this digit with their earlier input residues given. To see this, take \(s_i=s\) if this growth for \(s\) is at least \(c\tau\) with \(c\) sufficiently small. Otherwise~\eqn{subgroup} gives a proper subgroup, by the deficit assumption. Use its index for \(s_i\). The new digit has sufficiently small entropy, so~\eqn{subgroup} gives \(u_i\ll e_i^+\). These steps together cost \(O(TE/\tau)\) in \(h\), since \(\sum e_i^+\le E\) by the refinement argument of~\eqn{quotientcost}.
+
+When no \(s\) satisfies~\eqn{cheap}, take \(s_i=m\) and call this a full step. We count the initial step separately. End the search in any case when the residues modulo \((t_i/m)\Gamma\) distinguish all points of \(A\). This eventually happens since the moduli grow. A stop at a desired residue condition will be called a hit.
+
+\paragraph{Two readings of the sum.}
+If there is a hit in (i) after at least one step, append one more step with factor \(m\), counted separately. Write \(j\) for the final step, including this extra one when present. In either part we are done if the initial test at \(1\) succeeds. At every step put
+\[
+ \begin{split}
+  u_i&=h(t_i)-h(t_{i-1}),\quad
+  v_i=h(t_i/m)-h(t_{i-1}/m),\\
+  D_i&=h(t_i)-h(t_i/m),\quad
+  D_i-D_{i-1}=u_i-v_i,\quad 0\le D_i\le\log m ,
+ \end{split}
+\]
+where \(h(t_0/m)=0\), \(D_0=0\). At every full step \(D_i=u_i\). Start with independent inputs, give all labels modulo \(\Gamma\) after reading \(Z\bmod\Gamma\), and subtract their representatives. Use the two groups of inputs described below. One group's coefficients are relatively prime as a family to \(m\). The other group's coefficients are all divisible by \(m\), and after division they too are relatively prime as a family to \(m\). Call these groups first and second.
+
+At step \(i\) read first-group inputs modulo \(t_i\Gamma\) and second-group inputs modulo \((t_i/m)\Gamma\). This determines the corresponding digit of \(Z\). Given earlier input residues, that digit is a translate of a sum with laws \(P_i,Q_i\) on \(\Z/s_i\Z\), using \(s_1=m\). These are the conditional laws of the two groups' contributions. Carries are known from the earlier residues. In the first step the second contribution is constant. All statements about mean entropies of the laws use their own group histories.
+
+In (i), the second group consists of the distinguished input alone. In (ii), it consists of all the other inputs. In (ii) we also read \(Z\bmod H\Gamma\) at the outset, before giving the individual second-group residues modulo \(H\Gamma\). This contributes at least \(h_\Gamma(H)\) after the initial labels, by~\eqn{primitive}. The distinguished coefficient vanishes modulo \(H\) in this calculation. The additional residues are kept throughout, and \(\gcd(H,m)=1\) in (ii).
+
+By~\eqn{primitive}, applied separately to each digit and its quotients,
+\begin{equation}\eld{firstlaw}
+  h(P_i\bmod s)\ge h_{t_{i-1}\Gamma}(s)\quad(s\mid s_i),
+       \qquad h(Q_i)\ge v_i-\lambda_i .
+\end{equation}
+Here \(\lambda_i=0\) in (i). In (ii), \(\lambda_i\) is the loss in \(v_i\) upon additionally giving the residue modulo \(H\Gamma\), so
+\[
+     \sum_{i\le j}\lambda_i
+         =h_\Gamma(H)-h_{(t_j/m)\Gamma}(H)\le\tau .
+\]
+Indeed \(t_j/m\mid t_{j-1}\), and the second stopping condition of~\eqn{secondbase} did not hold at \(t_{j-1}\). For fixed \(H\), \(h_{\Lambda}(H)\) need not decrease under arbitrary refinements of \(\Lambda\). Here the refinements are by factors coprime to \(H\), so the difference is precisely a conditional mutual information.
+
+Write \(J_i\) for the mean entropy of the \(i\)-th output digit given the two group histories, and initially use independent inputs. Put \(g_i=J_i-u_i\ge0\) and
+\[
+       A_i=J_i-\tfrac12(u_i+v_i)+\lambda_i
+              =g_i+\tfrac12(D_i-D_{i-1})+\lambda_i .
+\]
+Thus \(A_i\ge |D_i-D_{i-1}|/2\), \(A_i\ge\E d(P_i,-Q_i)\), and \(h(P_i)-u_i\le2A_i\). By the chain rule, in (i) and (ii), respectively,
+\begin{equation}\eld{twobudgets}
+ \begin{aligned}
+   \sum_i g_i+D_j&\le G-\Delta(\Gamma),\\
+   \sum_i g_i&\le G-\Delta(\Gamma)-h_\Gamma(H)\le C+\tau .
+ \end{aligned}
+\end{equation}
+Indeed after the last digit give all inputs except the distinguished one. The entropy still available in the output is at least \(L-\ell(\Gamma)-h(t_j/m)\) in (i), and \(L-\ell(\Gamma)-h(t_j)\) in (ii). The distinguished coefficient is nonzero.
+
+The same upper bounds apply to the sums of the new \(J_i-u_i\) if at each step the groups are coupled conditionally on both histories, with each group's conditional law unchanged. To do this, couple the two digit contributions, then sample each group's input digits from the original conditional law given its contribution and history. Complete the two groups independently after the last step given their histories. This preserves each group's marginal, including independence within each group, and gives the stated remaining entropies. All initially revealed residues keep their original joint law. The bound on the full entropy is still \(L+G\) by support size.
+
+\paragraph{Counting the full steps.}
+We continue to use \(A_i\) computed with independent inputs. Equations~\eqn{twobudgets} give \(\sum A_i=O(R)\), since in (ii) \(D_j\le\log c_0\le\log H\le G+\tau\) by the initial condition and the second budget. Every full step has
+\[
+                       A_i\gg\tau .
+\]
+Otherwise \(\E d(P_i,P_i')\le2A_i\) and~\eqn{subgroup} applies. A proper subgroup of index \(s\) would give \(h_{t_{i-1}\Gamma}(s)\ll A_i\) by~\eqn{firstlaw}, contradicting the absence of~\eqn{cheap}. The whole group would give \(\log m-u_i\ll A_i\), contradicting the failure of the stopping test.
+
+Call a full step high if \(D_i=u_i\ge\log m-4T\). There are \(O(T/\tau)\) high steps in either case. To see this, set \(a=(\log m-5T)_+\), \(D_i'=\min(D_i,a)\). At a high step
+\[
+            A_i-\tfrac12|D_i'-D_{i-1}'|\gg\tau .
+\]
+Indeed either the clipped difference is zero, or clipping saves at least \(T\) from the absolute difference. All other summands are nonnegative. In (i) add the terminal difference from \(D_j\) to zero with cost \(D_j/2\), so the total cost is at most \(G\). If a high step occurs the clipped path reaches \(a\) and returns to zero. Thus the sum left over is at most \(G-a=O(T)\). In (ii) subtracting just \(D_j'/2\) from \(\sum A_i\) leaves at most \(C+2\tau+5T/2\). This proves the count.
+
+Use the remaining full steps, \(N\) in number, to apply Lemma~\ref{lem:cyclic}. At such a step \(u_i<\log m-4T\). If \(A_i\le T/2\), then \(h(P_i)\le\log m-3T\), and the quotient condition follows from~\eqn{firstlaw} and the absence of~\eqn{cheap}. If \(A_i>T/2\), we can omit the gain \(b(w)\) for a cost \(O((1+A_i)/\sqrt T)\). At all steps we always have the weighted average bound, by using conditionally independent input digits. Hence for arbitrary \(0\le w_i\le1\) the sum of the new \(J_i-u_i\) can be made at least
+\begin{equation}\eld{digitprofile}
+      \sum_i w_i(v_i-u_i)+\sum_i^* b(w_i)-O(R^{13/16}),
+\end{equation}
+where the star refers to those \(N\) steps. Indeed \(N\ll R/\tau\), and the total error is \(O(\sum\lambda_i+(N+\sum A_i)/\sqrt T)\). Also
+\begin{equation}\eld{digitmass}
+          h(t_j)=\sum_i^* D_i+O(R^{25/16}).
+\end{equation}
+Here \(E\le4G\) by keeping any two terms. The steps from~\eqn{cheap} cost \(O(TE/\tau)\), the high steps cost \(O(TR/\tau)\), and the initial and possible extra steps cost \(O(R)\). For these last bounds use \(D_i\le2\sum A_i=O(R)\) and \(u_i=D_i\) at every step of factor \(m\).
+
+If the search in (i) ends without a hit, \(D_j=0\) and \(h(t_j)=L-\ell(\Gamma)\), so \(N>0\). Start the weights at zero and raise them by \(1/N\) immediately after each starred step. The first sum in~\eqn{digitprofile} is \(\sum^* D_i/N\) by telescoping, and the second is \(\beta_N\ge N/2-O(1)\). The first budget in~\eqn{twobudgets} yields
+\[
+   G+O(R^{13/16})\ge
+     \frac{h(t_j)-O(R^{25/16})}{N}+\frac N2 .
+\]
+This implies~\eqn{noh} by the arithmetic--geometric mean inequality.
+
+If a hit occurs in (i), the extra step gives \(D_j\ge\log H-\tau\). Thus \(\sum_i g_i\le C+\tau\), just as in (ii), unless the search stopped at once, when there is nothing to prove. Use~\eqn{digitprofile} with constant \(w_i=w=R^{-1/16}\). In either situation
+\[
+           N b(w)\le C+\tau+wD_j+O(R^{13/16}).
+\]
+It follows that \(N=O(R/\log R)\) and \(h(t_j)=O(L/\log R)\) by~\eqn{digitmass}. In (ii) this rules out exhausting the input without a hit. Dropping the extra step in (i) can only reduce the entropy cost, as required.
+\end{proof}
+
+\subsection{Keeping the two bases at the same subgroup}
+The next step is to make the useful moduli agree on one choice of subgroup. Set \(B_0=Hc_0\). For every \(D\ge1\) coprime to \(H\),
+\begin{equation}\eld{lossH}
+     h_\Gamma(H)-h_{D\Gamma}(H)
+                      \le\Delta(HD\Gamma)-\Delta(\Gamma).
+\end{equation}
+Indeed given the \(\Gamma\)-labels, read \(Z\) modulo \(H\Gamma\), getting at least \(h_\Gamma(H)\) by~\eqn{primitive} from the other inputs. Then give all those inputs and read modulo \(D\Gamma\), getting \(h_\Gamma(D)\) from the distinguished input. The two residues give the refinement modulo \(HD\Gamma\). Subtract \(h_\Gamma(HD)\). Similarly if \(\gcd(D,c_0)=1\), then
+\begin{equation}\eld{lossc}
+     h_\Gamma(c_0)-h_{D\Gamma}(c_0)
+                      \le\Delta(c_0D\Gamma)-\Delta(\Gamma).
+\end{equation}
+Here read the distinguished input modulo \(c_0\Gamma\) through the output, then give it in full. The remaining tuple is primitive on the primes dividing \(D\).
+
+\begin{lemma}\label{lem:allmod}
+Fix \(C\ge1\) and assume \(G\le\min(R,\log H)+C\). There is \(K=K(C)\) such that if
+\[
+ \ell(\Gamma)\le L/3,\qquad
+ L-\ell(\Gamma)>G^2/2+K R^{29/16},
+\]
+then either a refinement \(\Lambda\subseteq\Gamma\) satisfies
+\begin{equation}\eld{surstep}
+ \ell(\Lambda)-\ell(\Gamma)\le K L/\log R,\qquad
+                    \Delta(\Lambda)\ge\Delta(\Gamma)+\tau ,
+\end{equation}
+or
+\begin{equation}\eld{almost}
+                 \log S-G+\Delta(\Gamma)\le K\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume no refinement within the indicated entropy cost increases \(\Delta\) by \(\tau\), taking \(K\) large enough for the bounds below. Apply Lemma~\ref{lem:search}(i) to find \(\Gamma_1\) with \(d_H(\Gamma_1)<\tau\). We can use Lemma~\ref{lem:search}(ii) there since \(\ell(\Gamma_1)\le L/2\).
+In particular \(\log H\le G+\tau\), since~\eqn{lossH} uses an initial contribution at least \(h_{\Gamma_1}(H)\) and the full distinguished input is still available. By~\eqn{lossH} the second alternative of~\eqn{secondbase} is impossible. Thus we obtain \(\Gamma_2\subseteq\Gamma_1\) with
+\[
+           d_H(\Gamma_2)\le2\tau,\qquad d_{c_0}(\Gamma_2)<\tau .
+\]
+Both searches cost \(O_C(L/\log R)\), and any further multiplier of size at most \(H^6\) costs only \(O(R)\). For every \(D\) coprime to \(B_0\), whenever the cost condition is met at \(B_0D\Gamma_2\),~\eqn{lossH} with \(c_0D\) and~\eqn{lossc} with \(D\) give
+\begin{equation}\eld{savebase}
+          d_{B_0}(D\Gamma_2)
+           =d_{c_0}(D\Gamma_2)+d_H(c_0D\Gamma_2)\le5\tau .
+\end{equation}
+Starting at \(\Gamma_2\), as long as there is a prime \(p\nmid B_0\) with \(h_{\Lambda}(p)\) less than a sufficiently small fixed constant at the current subgroup \(\Lambda\), pass to \(p\Lambda\). By~\eqn{subgroup} and the refinement argument each step decreases ordinary conditional entropy growth by at least a constant times its entropy cost. Thus all such steps together cost \(O(E)=O(R)\), even if the primes are large. They terminate because the indices increase, while the entropy bound excludes separating all the points. Denote the final subgroup by \(\Lambda\).
+
+We show \(d_m(\Lambda)\ll\tau\) for each \(m\le H\), with absolute constants. Work modulo \(M=\operatorname{lcm}(m,B_0)\) relative to \(\Lambda\). Let \(D\) be the largest divisor of \(m\) coprime to \(B_0\). On the quotient of order \(D\) the distinguished summand is a unit multiple of the input, and the sum of the others has conditional entropy at least \(h_\Lambda(D)\) by~\eqn{primitive}. Their mean distance after negating the second law is at most \(\tau\), by~\eqn{surplus}. Applying the triangle inequality through the second law gives mean distance at most \(2\tau\) between two independent conditional laws of the distinguished term. In~\eqn{subgroup} a proper subgroup would imply \(h_\Lambda(p)\ll\tau\) for a prime \(p\mid D\), contrary to the stopping rule if \(\tau_0\) is small. Hence \(d_D(\Lambda)\ll\tau\), also trivial for \(D=1\). By~\eqn{savebase},
+\[
+           d_{D B_0}(\Lambda)=d_D(\Lambda)+d_{B_0}(D\Lambda)\ll\tau .
+\]
+
+We detail the passage to higher prime powers to avoid accumulating an error per prime. Starting at \(N=D B_0\), multiply by one prime at a time to reach \(M\). At a step \(N\to pN\), write \(N=p^s N'\) with \(p\nmid N'\). Here \(p\mid B_0\), and the second smallest coefficient valuation \(r\) at \(p\) is at most \(s\). Indeed if \(p\mid H\) the distinguished coefficient has valuation at most \(s\), and otherwise \(p\mid c_0\) and \(r=v_p(c_0)\). Suppose inductively that \(d_N(\Lambda)\le1/32\), and write \(x=d_{pN}(\Lambda)-d_N(\Lambda)\).
+
+Choose a unit input and another of valuation \(r\). As in~\eqn{detect}, condition on the earlier input residues, except that for the second chosen input give only its first \(s-r\) digits at \(p\). They suffice to determine the earlier output. Give all unchosen inputs in full. The new output digit is a translate of a sum of two unit multiples of independent digits. The first has mean deficit \(x\). If \(r>0\) the second has mean deficit at most \(d_N(\Lambda)\), since this digit and all its conditioning residues are part of the input modulo \(N\) given the original label.
+
+If \(r=0\) the second deficit is also \(x\). To see that \(x\le1/8\), read instead the whole component modulo \(p^{s+1}\), giving the input residues modulo \(N'\) first. Its entropy gain over that of one conditional input is at most \(\tau\), by~\eqn{surplus} from \(N'\Lambda\) to \(pN\Lambda\). Retain the two units. As above the triangle inequality and~\eqn{subgroup} apply to one input on this whole component. A proper subgroup would give entropy \(O(\tau)\) on the first digit conditional on the \(N'\)-residue, whereas it is at least \(\log p-1/32\) by the induction assumption and \(s\ge1\). Hence the whole conditional component has deficit \(O(\tau)\), bounding \(x\) as claimed.
+
+In either case the contraction in the proof of~\eqn{detect} bounds the mean output deficit by \(x/2\). Hence
+\[
+             \Delta(pN\Lambda)-\Delta(N\Lambda)\ge x/2 .
+\]
+The sum of the increments on the left is less than \(\tau\). Thus every partial deficit is bounded by \(d_{D B_0}(\Lambda)+2\tau\le1/32\), closing the induction for small enough \(\tau_0\). In particular \(d_m(\Lambda)\le d_M(\Lambda)\ll\tau\). The label entropy at \(\Lambda\) is below \(L/2\), so~\eqn{fiberuniform} there and monotonicity of \(\Delta\) give~\eqn{almost}, increasing \(K\) if necessary.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:transition}}
+By~\eqn{largek}, for~\eqn{threshold} we can restrict to \(2\le k\le k_0\) for an absolute \(k_0\). Take a minimizing \(A\), so \(G\le\log S\le\log H+\log k_0\) by intervals. For fixed \(\epsilon>0\) and large \(n\) we have \(G\le(1-\epsilon/2)R\). Use Lemma~\ref{lem:allmod} with \(C=1+\log k_0\), starting at \(\Gamma=\Z\). At all stages with \(\ell(\Gamma)\le\epsilon L/4\) the lemma applies, and its proof gives
+\[
+                \Delta(\Gamma)\le G-\log H+\tau\le\log k_0+1 .
+\]
+Indeed the first search always gives \(\Gamma_1\) with \(h_{\Gamma_1}(H)\ge\log H-\tau\). The distinguished input remains available after reading this residue, giving \(G\ge\Delta(\Gamma_1)+h_{\Gamma_1}(H)\), and \(\Delta(\Gamma_1)\ge\Delta(\Gamma)\).
+
+Put \(z=\log S-G\ge0\). If \(z\ge 2K R^{-1/16}\), choose at each stage
+\[
+             \tau=\min\{\tau_0,(z+\Delta(\Gamma))/(2K)\}.
+\]
+Then~\eqn{almost} is impossible and~\eqn{surstep} increases \(z+\Delta\) by a fixed fraction of itself until \(\tau=\tau_0\), and thereafter by at least \(\tau_0\). The bound on \(\Delta\) therefore allows at most \(O(1+\max(0,\log(1/z)))\) stages. On the other hand, the entropy cost allows at least \(\lfloor\epsilon\log R/(4K)\rfloor\) stages. Thus \(z=O_\epsilon(R^{-c\epsilon})\) for an absolute \(c>0\), including the case of smaller initial \(z\). This proves~\eqn{threshold}.
+
+For two terms, assume \(G\le\min(R,\log S)\), since otherwise the lower bound is immediate. Apply Lemma~\ref{lem:search}(i) at \(\Z\) with \(C=1\). Either \(G\ge R-O(R^{13/16})\), or the hit gives \(G\ge\log H-\tau\ge\log S-\log2-\tau\). For the upper bound use intervals when \(\log S\le R\). Otherwise evaluate the polynomial box of Section~\ref{sec:box} at \(a/b\), taking \(d\) nearest to \(R\). Its largest side has length at most \(\exp((\log 2+o(1))R)<H\). No two inputs agree on evaluation. Indeed, a nonzero polynomial difference, after removing any power of the variable dividing it, would have nonzero constant and leading coefficients divisible by \(a,b\) respectively by the rational root theorem. Evaluation can only decrease the size of the formal shifted sum, so \(G\le R+o(1)\) at the minimum. This proves~\eqn{pairtransition} and the last assertion.\hfill\(\square\)
+
+\section{Bounding the minimal polynomial}\label{sec:height}
+We finish with a uniform consequence for an algebraic multiplier that is allowed to vary with \(A\). We use the primitive integral minimal polynomial, with positive leading coefficient, and write \(\|P\|_1\) for the sum of the absolute values of its coefficients.
+
+\begin{theorem}\label{thm:poly}
+Let \(A\) be as in Theorem~\ref{thm:field} and \(\xi\in\K^\times\). Put \(F=\log(|A+\xi A|/n)\). For an absolute \(c>0\), if
+\[
+                   E\big(F+E\log(2+E)\big)\le c L ,
+\]
+then \(\xi\) is algebraic, and its minimal polynomial \(P\) of degree \(d\) satisfies
+\begin{equation}\eld{polysize}
+                  d\ll E,\qquad
+                  \log\|P\|_1\ll F+E\log(2+d).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The degree assertion follows from Theorem~\ref{thm:field}. For \(\xi\in\Q\), apply Theorem~\ref{thm:rational} with the relatively prime numerator and denominator. Hence assume \(d\ge2\).
+
+Let \(X,X'\) be independent uniform inputs. Use labels \(I=X\bmod\Gamma,\ I'=X'\bmod\Gamma\) as in Section~\ref{sec:rational}, now minimizing
+\[
+       e_\Gamma+(E/F)f_\Gamma+\theta\hh(I),\qquad
+       f_\Gamma=\hh(X+\xi X'\mid I,I')-h(X),\qquad \theta=4E/L .
+\]
+Again take \(\Gamma\) generated by the within-class differences. Comparison with the constant label gives \(e_\Gamma\le2E\), \(f_\Gamma\le2F\), \(\hh(I)\le L/2\). Thus \(\Gamma\) is free of some finite rank \(r\ge1\). Set
+\[
+         \Delta=\{v\in\Gamma:\xi v\in\Gamma\},\qquad
+         B_m=\Gamma/(\xi-m)\Delta\quad(0\le m\le d,\ m\in\Z).
+\]
+For \(Y=X-x_I\), write \(U_m\) for its image in \(B_m\). For every quotient image \(V\) of \(U_m\), given \(I,I'\), the sum \(X+\xi X'\) determines \(V+mV'\). Indeed in a collision of the sum the difference of the second inputs belongs to \(\Delta\) and the difference of the first is \(-\xi\) times it. Consequently refinement by \(V\) decreases \(f_\Gamma\) by at least \(\hh(V+mV'\mid I,I')-h(V)\ge0\). The ordinary term decreases by at least \(e(V)\), just as in~\eqn{quotientcost}. Minimality gives \(e(V)\le\theta h(V)\) on all these quotients.
+
+To bound \(h(U_m)\), put \(K(s)=\hh(X-sX'\mid I,I')-h(X)\). We use
+\[
+    K(1)\le2K(-1),\qquad K(st)\le K(s)+K(t),\qquad
+    K(s+t)\le K(s)+K(t)+K(1).
+\]
+For the first two apply the entropy triangle inequality to \(X,-X',X''\) and \(X,sX',stX''\) respectively, with independent copies and all labels given. The second inequality is immediate if \(st=0\). For the last, take an independent copy \(W\), also labeled. The pair \((X-sX'-W,W-tX')\) determines \(X-(s+t)X'\) and retains at least \(h(X)\) entropy after that sum is given, by conditioning further on \(X,X'\). Also the entropy of \(X-sX'-W\) is at most \(h(X)+K(s)+K(1)\) with all labels given. Indeed the information about \(W\) in \(X-W\) can only decrease upon adding independent noise \(-sX'\). This proves the three inequalities.
+
+Since \(K(-1)=e_\Gamma\), binary expansion gives \(K(m)\ll E\log(2+m)\) by doubling and adding one. As \(K(-\xi)=f_\Gamma\), it follows that
+\[
+                   h(U_m)\le K(m-\xi)\ll F+E\log(2+d).
+\]
+For the first inequality, \(X+(\xi-m)X'\) with labels given determines \(U_m\), since \(\Gamma\cap(\xi-m)\Gamma=(\xi-m)\Delta\). Even given \(X\), the sum retains entropy \(h(X)\), since \(\xi\ne m\). Our hypothesis makes \(\theta h(U_m)\) sufficiently small. By Lemma~\ref{lem:quotient}, each \(B_m\) is finite and \(\log|B_m|\ll F+E\log(2+d)\).
+
+It follows that \(\Delta\) has full rank in \(\Gamma\). Take integer matrices \(M_0,M_1\) for its inclusion and multiplication by \(\xi\), respectively, from a basis of \(\Delta\) to a basis of \(\Gamma\). The polynomial \(D(z)=\det(zM_0-M_1)\) is nonzero, integral and divisible by \(P\) in \(\Z[z]\). Indeed the rational span of \(\Gamma\) is stable under \(\xi\), so its multiplication operator has minimal polynomial \(P\). Apply Cayley--Hamilton and Gauss's lemma. Thus
+\[
+                 |P(m)|\le |D(m)|=|B_m|\qquad(0\le m\le d).
+\]
+Interpolation on \(0,\ldots,d\) gives \(\|P\|_1\le(d+1)2^d\max_m|P(m)|\), since the coefficient norm of the \(m\)-th Lagrange polynomial is at most \(\prod_{j\ne m}(1+j)/|m-j|\le(d+1)\binom d m\). This proves~\eqn{polysize}.
+\end{proof}
+
+\paragraph{Further questions.}
+At the precision of~\eqn{main} we see the rounding of the dimension. At a finer scale each sum of two integer intervals saves one point over the sum of their lengths. Can one determine the next term from this effect? We also leave open the leading constants for fixed \(K>6\) outside the intervals of Theorem~\ref{thm:fixed}, and for general tuples with algebraic relations. Theorem~\ref{thm:transition} also leaves open the finer behavior in the window \(\log H=R+o(R)\).
+
+\appendix
+\section{Missing corners and colengths of products}\label{app:corner}
+An upper set \(U\subseteq\Z_{\ge0}^2\) is closed under adding nonnegative integer vectors. Write \(\lambda(U)\) for the size of its complement in this quadrant, assumed finite. Let \(\mathcal H(z)\) consist of all nonincreasing sequences of nonnegative integers, eventually zero, with \(\sum_i T(h_i)=z\), where \(T(h)=h(h+1)/2\). We regard sequences as padded with zeros. Write \(rU\) for the sum of \(r\) copies of \(U\).
+
+\begin{prop}\label{prop:corner}
+For given \(z_j\ge0\) and positive integers \(r_j\), \(1\le j\le k\),
+\begin{equation}\eld{mixedcorner}
+  \max_{\lambda(U_j)=z_j}\lambda\Big(\sum_j r_jU_j\Big)=
+  \max_{h^{(j)}\in\mathcal H(z_j)}
+     \sum_i T\Big(\sum_j r_j h_i^{(j)}\Big).
+\end{equation}
+In particular, the maximum of \(\lambda(rU)\) at \(\lambda(U)=z\) is
+\[
+               r^2 z-\binom r2 V(z)
+\]
+and one upper set attains it simultaneously for all \(r\ge1\).
+\end{prop}
+
+\begin{proof}
+Let \(h=\min\{x+y:(x,y)\in U\}\). For \(t\ge0\) let \(A_t\) be the set of first coordinates on the diagonal of degree \(h+t\) in \(U\), and let \(d_t=h+t+1-|A_t|\). Since \(A_t+\{0,1\}\subseteq A_{t+1}\), the \(d_t\)'s are nonincreasing and \(d_0\le h\). Define \(U'=\{(x,t)\in\Z_{\ge0}^2:x\ge d_t\}\). Then
+\[
+     \lambda(U)=T(h)+\lambda(U'),\qquad
+     \min_{(x,t)\in U'}(x+t)\le d_0\le h .
+\]
+Iterating produces a sequence in \(\mathcal H(\lambda(U))\). The iteration terminates since \(h\ge1\) until the upper set is the entire quadrant.
+
+For several inputs \(U_j\), allowing repetitions, write \(H=\sum_j h^{(j)}_1\). On the diagonal of degree \(H+t\), fix nonnegative integers \(t_j\) summing to \(t\). Adding the sets \(A_{t_j}^{(j)}\) gives at least \(\sum_j|A_{t_j}^{(j)}|-k+1\) distinct first coordinates. At most \(\sum_j d_{t_j}^{(j)}\) points are missing. The minimum of the latter quantity over all such choices is precisely the number missing in row \(t\) of \(\sum_j U'_j\). Consequently
+\[
+           \lambda\Big(\sum_j U_j\Big)
+                  \le T(H)+\lambda\Big(\sum_j U'_j\Big).
+\]
+Iterate, using the same sequence for repeated copies of each set.
+
+Conversely, build a set from any prescribed sequence, starting with the quadrant for the empty tail. Suppose the tail has been realized by \(U'\), with first occupied first coordinate on row zero equal to the first term of that tail, hence at most \(h\). Write \(d_t\) for its row deficits. Leave degrees below \(h\) empty and take \(A_t=\{d_t,\ldots,h+t\}\). This is an upper set, with first coordinate \(h\) first occupied on row zero, and its transform is \(U'\). For such choices every sum of diagonal intervals ends at the same right endpoint \(H+t\), so the preceding inequality is equality at every stage. Finally \(T(rh)=r^2 T(h)-\binom r2 h\), which proves the last assertion.
+\end{proof}
+
+For example \(V(5)=4\) and \(V(6)=3\), from \(5=3+1+1\) and \(6=T(3)\). This explains why~\eqn{collision} minimizes a triangular-number cost before choosing a rectangle. One can compute \(V\) from \(V(0)=0\) by the recursion \(V(z)=\min_{1\le T(h)\le z}(h+V(z-T(h)))\) with positive integer \(h\).
+
+\paragraph{An interpretation in dimension two.}
+The triangular numbers also occur in the classical Hoskin--Deligne formula for integrally closed ideals, see~\cite[Theorems 4.1 and 4.2]{HSV}. Here one can maximize directly over all ideals of given colengths, with no integral closure hypothesis.
+
+\begin{prop}\label{prop:ideal}
+Let \((D,\mathfrak m)\) be a two-dimensional regular local ring, and write \(\lambda(I)=\operatorname{length}_D(D/I)\). For \(\mathfrak m\)-primary ideals \(I_j\) with \(\lambda(I_j)=z_j>0\), the maximum of \(\lambda(\prod_j I_j^{r_j})\) is the right side of~\eqn{mixedcorner}. In particular, at colength \(z\) the maxima of \(\lambda(I^r)\) and the Hilbert--Samuel multiplicity \(e(I)\) are \(r^2 z-\binom r2 V(z)\) and \(2z-V(z)\), respectively. One ideal realizes all these maxima for the single-ideal problem.
+\end{prop}
+\begin{proof}
+Choose regular parameters \(x,y\). The associated graded ring for \(\mathfrak m\) is a polynomial ring in their initial forms over the residue field~\cite[Lemma 10.106.1]{Stacks}. Take lowest-degree forms of an ideal and then leading monomials in a fixed graded order. The colength is preserved, by taking the associated graded of the quotient and row reducing in each degree. Products of leading monomials are leading monomials of products. Hence the exponent upper set attached to a product contains the sum of the corresponding upper sets. Apply Proposition~\ref{prop:corner}.
+
+For equality, take the ideals generated by \(x^a y^b\) with exponents in the constructed upper sets. A monomial ideal has exactly the indicated complement size as colength. Indeed, modulo a sufficiently high power of \(\mathfrak m\), every element has a unique expansion in the parameter monomials with coefficients in a fixed system of residue representatives containing zero, by successive degrees. In adding multiples of the generators, replacing coefficients by their representatives sends any excess into strictly higher multiples of the same monomials. Thus only monomials in the upper set occur. This also applies to the products. Finally take the limit \(e(I)=\lim_{r\to\infty}2\lambda(I^r)/r^2\).
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Bloom}
+T. F. Bloom,
+\href{https://arxiv.org/abs/2501.11580}{A polynomial Freiman--Ruzsa inverse theorem for function fields},
+\emph{Discrete Analysis} (2025), Paper No.~24, 11 pp.
+\bibitem{Bukh}
+B. Bukh,
+\href{https://arxiv.org/abs/0711.1610}{Sums of dilates},
+\emph{Combin. Probab. Comput.} \textbf{17} (2008), 627--639.
+\bibitem{CL}
+D. Conlon and J. Lim,
+\href{https://arxiv.org/abs/2212.10128}{Sums of transcendental dilates},
+\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023), 2400--2406.
+\bibitem{CLalg}
+D. Conlon and J. Lim,
+\href{https://arxiv.org/abs/2508.18586}{Sums of algebraic dilates},
+arXiv:2508.18586 (2025).
+\bibitem{DeVos}
+M. DeVos,
+\href{https://arxiv.org/abs/1303.3539}{A short proof of Kneser's addition theorem for abelian groups},
+arXiv:1303.3539 (2013).
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\href{https://arxiv.org/abs/2311.05762}{On a conjecture of Marton},
+\emph{Ann. of Math.} \textbf{201} (2025), 515--549.
+\bibitem{GMT}
+B. Green, F. Manners and T. Tao,
+\href{https://arxiv.org/abs/2306.13403}{Sumsets and entropy revisited},
+\emph{Random Structures Algorithms} \textbf{66} (2025), e21252.
+\bibitem{GV}
+V. Guruswami and A. Velingker,
+\href{https://eccc.weizmann.ac.il/report/2014/165/download/}{An entropy sumset inequality and polynomially fast convergence to Shannon capacity over all alphabets},
+ECCC Report TR14-165 (2014).
+\bibitem{HSV}
+C. Huneke, I. Smirnov and J. Validashti,
+\href{https://arxiv.org/abs/1711.06951}{A generalization of an inequality of Lech relating multiplicity and colength},
+arXiv:1711.06951 (2017).
+\bibitem{Knothe}
+H. Knothe,
+\href{https://doi.org/10.1307/mmj/1028990175}{Contributions to the theory of convex bodies},
+\emph{Michigan Math. J.} \textbf{4} (1957), 39--52.
+\bibitem{KL}
+S. Konyagin and I. \L aba,
+\href{https://personal.math.ubc.ca/~ilaba/preprints/polyg_distances.pdf}{Distance sets of well-distributed planar sets for polygonal norms},
+\emph{Israel J. Math.} \textbf{152} (2006), 157--179.
+\bibitem{Petridis}
+G. Petridis,
+\href{https://arxiv.org/abs/1101.3507}{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+arXiv:1101.3507 (2011).
+\bibitem{PW}
+Y. Polyanskiy and Y. Wu,
+\href{https://arxiv.org/abs/1508.06025}{Strong data-processing inequalities for channels and Bayesian networks},
+arXiv:1508.06025 (2015).
+\bibitem{Raghavan}
+R. Raghavan,
+\href{https://arxiv.org/abs/2512.11217}{Improved bounds for the Freiman--Ruzsa theorem},
+arXiv:2512.11217v2 (2026).
+\bibitem{Rosenblatt}
+M. Rosenblatt,
+\href{https://doi.org/10.1214/aoms/1177729394}{Remarks on a multivariate transformation},
+\emph{Ann. Math. Statist.} \textbf{23} (1952), 470--472.
+\bibitem{Shakan}
+G. Shakan,
+\href{https://arxiv.org/abs/1402.4721}{Sum of many dilates},
+\emph{Combin. Probab. Comput.} \textbf{25} (2016), 460--469.
+\bibitem{SS}
+M. Sharma and S. Singh,
+\href{https://doi.org/10.1007/s12044-026-00855-8}{On folded and transcendental dilated sumsets},
+\emph{Proc. Indian Acad. Sci. Math. Sci.} \textbf{136} (2026), Paper No.~3.
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00NN}{Tag 00NN, Regular local rings}.
+\bibitem{Tao}
+T. Tao,
+\href{https://arxiv.org/abs/0906.4387}{Sumset and inverse sumset theorems for Shannon entropy},
+\emph{Combin. Probab. Comput.} \textbf{19} (2010), 603--639.
+\bibitem{Yan}
+X.-H. Yan,
+\href{https://arxiv.org/abs/2612.05519}{Sums of several linear transformations},
+arXiv:2612.05519 (2026).
+\end{thebibliography}
+\end{document}
